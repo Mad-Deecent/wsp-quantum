@@ -1,0 +1,265 @@
+{
+  "results": [
+    {
+      "split": "xbench",
+      "name": "base_deepseek_1.5b",
+      "n": 106,
+      "acc": 0.3302,
+      "correct": 35,
+      "wrong": 4,
+      "missing": 67,
+      "hit_max": 55,
+      "looping": 17,
+      "closed_think": 54,
+      "median_tokens": 4096,
+      "wall_s": 732.7,
+      "by_source": {
+        "MATH-500": {
+          "n": 50,
+          "correct": 31,
+          "acc": 0.62,
+          "hit_max": 15,
+          "looping": 7
+        },
+        "UGPhysics-QM": {
+          "n": 56,
+          "correct": 4,
+          "acc": 0.0714,
+          "hit_max": 40,
+          "looping": 10
+        }
+      }
+    },
+    {
+      "split": "xbench",
+      "name": "graft_all28_r1_a1.5",
+      "n": 106,
+      "acc": 0.4717,
+      "correct": 50,
+      "wrong": 20,
+      "missing": 36,
+      "hit_max": 39,
+      "looping": 11,
+      "closed_think": 70,
+      "median_tokens": 3054,
+      "wall_s": 774.1,
+      "by_source": {
+        "MATH-500": {
+          "n": 50,
+          "correct": 40,
+          "acc": 0.8,
+          "hit_max": 7,
+          "looping": 2
+        },
+        "UGPhysics-QM": {
+          "n": 56,
+          "correct": 10,
+          "acc": 0.1786,
+          "hit_max": 32,
+          "looping": 9
+        }
+      },
+      "paired_vs_base": {
+        "rescues": 16,
+        "regressions": 1,
+        "net": 15,
+        "mcnemar_p": 0.000275
+      }
+    },
+    {
+      "split": "gpqa198",
+      "name": "graft_all28_r1_a1.5",
+      "n": 198,
+      "acc": 0.2475,
+      "correct": 49,
+      "wrong": 60,
+      "missing": 89,
+      "hit_max": 104,
+      "looping": 39,
+      "closed_think": 95,
+      "median_tokens": 4096,
+      "wall_s": 1522.5,
+      "by_source": {
+        "GPQA-Diamond": {
+          "n": 198,
+          "correct": 49,
+          "acc": 0.2475,
+          "hit_max": 104,
+          "looping": 39
+        }
+      },
+      "paired_vs_base": {
+        "rescues": 44,
+        "regressions": 7,
+        "net": 37,
+        "mcnemar_p": 0.0
+      }
+    },
+    {
+      "split": "xbench",
+      "name": "graft_all28_r2_a1.5",
+      "n": 106,
+      "acc": 0.4811,
+      "correct": 51,
+      "wrong": 22,
+      "missing": 33,
+      "hit_max": 40,
+      "looping": 4,
+      "closed_think": 71,
+      "median_tokens": 3451,
+      "wall_s": 695.8,
+      "by_source": {
+        "MATH-500": {
+          "n": 50,
+          "correct": 40,
+          "acc": 0.8,
+          "hit_max": 9,
+          "looping": 1
+        },
+        "UGPhysics-QM": {
+          "n": 56,
+          "correct": 11,
+          "acc": 0.1964,
+          "hit_max": 31,
+          "looping": 3
+        }
+      },
+      "paired_vs_base": {
+        "rescues": 17,
+        "regressions": 1,
+        "net": 16,
+        "mcnemar_p": 0.000145
+      }
+    },
+    {
+      "split": "xbench",
+      "name": "graft_all28_r2_a2.0",
+      "n": 106,
+      "acc": 0.4811,
+      "correct": 51,
+      "wrong": 21,
+      "missing": 34,
+      "hit_max": 44,
+      "looping": 9,
+      "closed_think": 68,
+      "median_tokens": 3490,
+      "wall_s": 693.0,
+      "by_source": {
+        "MATH-500": {
+          "n": 50,
+          "correct": 40,
+          "acc": 0.8,
+          "hit_max": 11,
+          "looping": 5
+        },
+        "UGPhysics-QM": {
+          "n": 56,
+          "correct": 11,
+          "acc": 0.1964,
+          "hit_max": 33,
+          "looping": 4
+        }
+      },
+      "paired_vs_base": {
+        "rescues": 16,
+        "regressions": 0,
+        "net": 16,
+        "mcnemar_p": 3.1e-05
+      }
+    },
+    {
+      "split": "gpqa198",
+      "name": "graft_all28_r2_a2.0",
+      "n": 198,
+      "acc": 0.3131,
+      "correct": 62,
+      "wrong": 95,
+      "missing": 41,
+      "hit_max": 92,
+      "looping": 28,
+      "closed_think": 123,
+      "median_tokens": 3995,
+      "wall_s": 1631.8,
+      "by_source": {
+        "GPQA-Diamond": {
+          "n": 198,
+          "correct": 62,
+          "acc": 0.3131,
+          "hit_max": 92,
+          "looping": 28
+        }
+      },
+      "paired_vs_base": {
+        "rescues": 55,
+        "regressions": 5,
+        "net": 50,
+        "mcnemar_p": 0.0
+      }
+    },
+    {
+      "split": "gpqa198",
+      "name": "graft_all28_r2_a2.5",
+      "n": 198,
+      "acc": 0.2475,
+      "correct": 49,
+      "wrong": 112,
+      "missing": 37,
+      "hit_max": 114,
+      "looping": 50,
+      "closed_think": 98,
+      "median_tokens": 4096,
+      "wall_s": 1448.0,
+      "by_source": {
+        "GPQA-Diamond": {
+          "n": 198,
+          "correct": 49,
+          "acc": 0.2475,
+          "hit_max": 114,
+          "looping": 50
+        }
+      },
+      "paired_vs_base": {
+        "rescues": 47,
+        "regressions": 10,
+        "net": 37,
+        "mcnemar_p": 1e-06
+      }
+    },
+    {
+      "split": "xbench",
+      "name": "ref_nemotron_1.5b",
+      "n": 106,
+      "acc": 0.434,
+      "correct": 46,
+      "wrong": 9,
+      "missing": 51,
+      "hit_max": 57,
+      "looping": 14,
+      "closed_think": 53,
+      "median_tokens": 4096,
+      "wall_s": 676.7,
+      "by_source": {
+        "MATH-500": {
+          "n": 50,
+          "correct": 36,
+          "acc": 0.72,
+          "hit_max": 16,
+          "looping": 5
+        },
+        "UGPhysics-QM": {
+          "n": 56,
+          "correct": 10,
+          "acc": 0.1786,
+          "hit_max": 41,
+          "looping": 9
+        }
+      },
+      "paired_vs_base": {
+        "rescues": 14,
+        "regressions": 3,
+        "net": 11,
+        "mcnemar_p": 0.012726
+      }
+    }
+  ]
+}

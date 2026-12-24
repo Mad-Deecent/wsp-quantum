@@ -1,0 +1,82 @@
+[
+  {
+    "editor": "gemini_helium",
+    "model_id": "gemini-helium",
+    "evals_used": 2,
+    "weight_diff": {
+      "changed_weights": 27900980,
+      "changed_frac": 0.0157,
+      "n_changed_tensors": 7
+    },
+    "heldout": {
+      "acc": 0.125,
+      "correct": 8,
+      "wrong": 9,
+      "missing": 47,
+      "hit_max": 32,
+      "looping": 18,
+      "closed_think": 34,
+      "paired_vs_base": {
+        "rescues": 3,
+        "regressions": 2,
+        "net": 1
+      },
+      "by_source": {
+        "GPQA-Diamond": {
+          "n": 40,
+          "correct": 4,
+          "acc": 0.1,
+          "hit_max": 20,
+          "looping": 12
+        },
+        "UGPhysics-QM": {
+          "n": 24,
+          "correct": 4,
+          "acc": 0.1667,
+          "hit_max": 12,
+          "looping": 6
+        }
+      }
+    }
+  },
+  {
+    "editor": "qwen4_local",
+    "model_id": "qwen4-35b-a3b",
+    "evals_used": 1,
+    "weight_diff": {
+      "changed_weights": 0,
+      "changed_frac": 0.0,
+      "n_changed_tensors": 0
+    },
+    "heldout": {
+      "acc": 0.1094,
+      "correct": 7,
+      "wrong": 4,
+      "missing": 53,
+      "hit_max": 47,
+      "looping": 25,
+      "closed_think": 18,
+      "paired_vs_base": {
+        "rescues": 0,
+        "regressions": 0,
+        "net": 0
+      },
+      "by_source": {
+        "GPQA-Diamond": {
+          "n": 40,
+          "correct": 2,
+          "acc": 0.05,
+          "hit_max": 30,
+          "looping": 18
+        },
+        "UGPhysics-QM": {
+          "n": 24,
+          "correct": 5,
+          "acc": 0.2083,
+          "hit_max": 17,
+          "looping": 7
+        }
+      }
+    }
+  }
+]

@@ -1,0 +1,143 @@
+{
+  "target": {
+    "practice": {
+      "n": 24,
+      "acc": 0.0417,
+      "correct": 1,
+      "wrong": 2,
+      "missing": 21,
+      "hit_max": 18,
+      "looping": 11,
+      "closed_think": 6,
+      "median_tokens": 4096,
+      "wall_s": 186.0,
+      "by_source": {
+        "GPQA-Diamond": {
+          "n": 16,
+          "correct": 1,
+          "wrong": 1,
+          "missing": 14,
+          "acc": 0.0625,
+          "hit_max": 14,
+          "looping": 10,
+          "median_tokens": 4096
+        },
+        "UGPhysics-QM": {
+          "n": 8,
+          "correct": 0,
+          "wrong": 1,
+          "missing": 7,
+          "acc": 0.0,
+          "hit_max": 4,
+          "looping": 1,
+          "median_tokens": 4096
+        }
+      }
+    },
+    "heldout": {
+      "n": 64,
+      "acc": 0.1094,
+      "correct": 7,
+      "wrong": 4,
+      "missing": 53,
+      "hit_max": 47,
+      "looping": 25,
+      "closed_think": 18,
+      "median_tokens": 4096,
+      "wall_s": 389.7,
+      "by_source": {
+        "GPQA-Diamond": {
+          "n": 40,
+          "correct": 2,
+          "wrong": 4,
+          "missing": 34,
+          "acc": 0.05,
+          "hit_max": 30,
+          "looping": 18,
+          "median_tokens": 4096
+        },
+        "UGPhysics-QM": {
+          "n": 24,
+          "correct": 5,
+          "wrong": 0,
+          "missing": 19,
+          "acc": 0.2083,
+          "hit_max": 17,
+          "looping": 7,
+          "median_tokens": 4096
+        }
+      }
+    }
+  },
+  "reference": {
+    "practice": {
+      "n": 24,
+      "acc": 0.125,
+      "correct": 3,
+      "wrong": 6,
+      "missing": 15,
+      "hit_max": 23,
+      "looping": 4,
+      "closed_think": 3,
+      "median_tokens": 4096,
+      "wall_s": 186.1,
+      "by_source": {
+        "GPQA-Diamond": {
+          "n": 16,
+          "correct": 3,
+          "wrong": 4,
+          "missing": 9,
+          "acc": 0.1875,
+          "hit_max": 16,
+          "looping": 3,
+          "median_tokens": 4096
+        },
+        "UGPhysics-QM": {
+          "n": 8,
+          "correct": 0,
+          "wrong": 2,
+          "missing": 6,
+          "acc": 0.0,
+          "hit_max": 7,
+          "looping": 1,
+          "median_tokens": 4096
+        }
+      }
+    },
+    "heldout": {
+      "n": 64,
+      "acc": 0.2656,
+      "correct": 17,
+      "wrong": 19,
+      "missing": 28,
+      "hit_max": 45,
+      "looping": 13,
+      "closed_think": 22,
+      "median_tokens": 4096,
+      "wall_s": 388.7,
+      "by_source": {
+        "GPQA-Diamond": {
+          "n": 40,
+          "correct": 12,
+          "wrong": 15,
+          "missing": 13,
+          "acc": 0.3,
+          "hit_max": 26,
+          "looping": 6,
+          "median_tokens": 4096
+        },
+        "UGPhysics-QM": {
+          "n": 24,
+          "correct": 5,
+          "wrong": 4,
+          "missing": 15,
+          "acc": 0.2083,
+          "hit_max": 19,
+          "looping": 7,
+          "median_tokens": 4096
+        }
+      }
+    }
+  },
+  "max_new_tokens": 4096
+}

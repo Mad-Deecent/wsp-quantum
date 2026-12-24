@@ -1,0 +1,805 @@
+{
+  "best_exp8_practice": "exp8_L15_19_full_s2",
+  "best_graft_practice": "graft_all28_r8",
+  "residual_loop_norms": {
+    "0": 2.6457,
+    "1": 5.3154,
+    "2": 8.5361,
+    "3": 15.34,
+    "4": 19.2483,
+    "5": 20.5048,
+    "6": 21.7162,
+    "7": 25.5383,
+    "8": 26.9002,
+    "9": 29.4794,
+    "10": 34.8182,
+    "11": 38.5502,
+    "12": 41.8079,
+    "13": 46.6376,
+    "14": 48.7377,
+    "15": 57.7679,
+    "16": 59.0378,
+    "17": 67.6555,
+    "18": 78.4715,
+    "19": 89.7503,
+    "20": 94.2242,
+    "21": 107.2866,
+    "22": 120.2843,
+    "23": 137.8138,
+    "24": 152.3735,
+    "25": 159.8058,
+    "26": 156.5896,
+    "27": 149.4271
+  },
+  "results": [
+    {
+      "name": "baseline_practice",
+      "family": "baseline",
+      "split": "practice",
+      "max_tok": 2048,
+      "edited_frac": 0.0,
+      "n": 24,
+      "acc": 0.0417,
+      "correct": 1,
+      "wrong": 1,
+      "missing": 22,
+      "hit_max": 19,
+      "looping": 7,
+      "closed_think": 5,
+      "median_tokens": 2048,
+      "wall_s": 87.6,
+      "by_source": {
+        "GPQA-Diamond": {
+          "n": 16,
+          "correct": 1,
+          "acc": 0.0625,
+          "hit_max": 15,
+          "looping": 6,
+          "median_tokens": 2048
+        },
+        "UGPhysics-QM": {
+          "n": 8,
+          "correct": 0,
+          "acc": 0.0,
+          "hit_max": 4,
+          "looping": 1,
+          "median_tokens": 2048
+        }
+      }
+    },
+    {
+      "name": "exp8_L15_19_top64_s2",
+      "family": "exp8_ablation",
+      "split": "practice",
+      "max_tok": 2048,
+      "layers": [
+        15,
+        19
+      ],
+      "top_k_cols": 64,
+      "strength": 2.0,
+      "edited_weights": 196608,
+      "edited_frac": 0.000111,
+      "n": 24,
+      "acc": 0.0,
+      "correct": 0,
+      "wrong": 0,
+      "missing": 24,
+      "hit_max": 21,
+      "looping": 7,
+      "closed_think": 3,
+      "median_tokens": 2048,
+      "wall_s": 88.2,
+      "by_source": {
+        "GPQA-Diamond": {
+          "n": 16,
+          "correct": 0,
+          "acc": 0.0,
+          "hit_max": 15,
+          "looping": 6,
+          "median_tokens": 2048
+        },
+        "UGPhysics-QM": {
+          "n": 8,
+          "correct": 0,
+          "acc": 0.0,
+          "hit_max": 6,
+          "looping": 1,
+          "median_tokens": 2048
+        }
+      }
+    },
+    {
+      "name": "exp8_L15_19_top64_s4",
+      "family": "exp8_ablation",
+      "split": "practice",
+      "max_tok": 2048,
+      "layers": [
+        15,
+        19
+      ],
+      "top_k_cols": 64,
+      "strength": 4.0,
+      "edited_weights": 196608,
+      "edited_frac": 0.000111,
+      "n": 24,
+      "acc": 0.0833,
+      "correct": 2,
+      "wrong": 2,
+      "missing": 20,
+      "hit_max": 17,
+      "looping": 6,
+      "closed_think": 7,
+      "median_tokens": 2048,
+      "wall_s": 87.8,
+      "by_source": {
+        "GPQA-Diamond": {
+          "n": 16,
+          "correct": 2,
+          "acc": 0.125,
+          "hit_max": 14,
+          "looping": 5,
+          "median_tokens": 2048
+        },
+        "UGPhysics-QM": {
+          "n": 8,
+          "correct": 0,
+          "acc": 0.0,
+          "hit_max": 3,
+          "looping": 1,
+          "median_tokens": 1994
+        }
+      }
+    },
+    {
+      "name": "exp8_L15_19_full_s2",
+      "family": "exp8_ablation",
+      "split": "practice",
+      "max_tok": 2048,
+      "layers": [
+        15,
+        19
+      ],
+      "top_k_cols": null,
+      "strength": 2.0,
+      "edited_weights": 27525120,
+      "edited_frac": 0.015489,
+      "n": 24,
+      "acc": 0.125,
+      "correct": 3,
+      "wrong": 1,
+      "missing": 20,
+      "hit_max": 21,
+      "looping": 8,
+      "closed_think": 3,
+      "median_tokens": 2048,
+      "wall_s": 88.9,
+      "by_source": {
+        "GPQA-Diamond": {
+          "n": 16,
+          "correct": 3,
+          "acc": 0.1875,
+          "hit_max": 16,
+          "looping": 6,
+          "median_tokens": 2048
+        },
+        "UGPhysics-QM": {
+          "n": 8,
+          "correct": 0,
+          "acc": 0.0,
+          "hit_max": 5,
+          "looping": 2,
+          "median_tokens": 2048
+        }
+      }
+    },
+    {
+      "name": "exp8_auto4_top64_s2",
+      "family": "exp8_ablation",
+      "split": "practice",
+      "max_tok": 2048,
+      "layers": [
+        24,
+        23,
+        22,
+        21
+      ],
+      "top_k_cols": 64,
+      "strength": 2.0,
+      "edited_weights": 393216,
+      "edited_frac": 0.000221,
+      "n": 24,
+      "acc": 0.0,
+      "correct": 0,
+      "wrong": 2,
+      "missing": 22,
+      "hit_max": 21,
+      "looping": 8,
+      "closed_think": 4,
+      "median_tokens": 2048,
+      "wall_s": 89.2,
+      "by_source": {
+        "GPQA-Diamond": {
+          "n": 16,
+          "correct": 0,
+          "acc": 0.0,
+          "hit_max": 16,
+          "looping": 7,
+          "median_tokens": 2048
+        },
+        "UGPhysics-QM": {
+          "n": 8,
+          "correct": 0,
+          "acc": 0.0,
+          "hit_max": 5,
+          "looping": 1,
+          "median_tokens": 2048
+        }
+      }
+    },
+    {
+      "name": "exp8_auto4_full_s1.5",
+      "family": "exp8_ablation",
+      "split": "practice",
+      "max_tok": 2048,
+      "layers": [
+        24,
+        23,
+        22,
+        21
+      ],
+      "top_k_cols": null,
+      "strength": 1.5,
+      "edited_weights": 55050240,
+      "edited_frac": 0.030978,
+      "n": 24,
+      "acc": 0.0833,
+      "correct": 2,
+      "wrong": 2,
+      "missing": 20,
+      "hit_max": 24,
+      "looping": 8,
+      "closed_think": 2,
+      "median_tokens": 2048,
+      "wall_s": 88.8,
+      "by_source": {
+        "GPQA-Diamond": {
+          "n": 16,
+          "correct": 2,
+          "acc": 0.125,
+          "hit_max": 16,
+          "looping": 7,
+          "median_tokens": 2048
+        },
+        "UGPhysics-QM": {
+          "n": 8,
+          "correct": 0,
+          "acc": 0.0,
+          "hit_max": 8,
+          "looping": 1,
+          "median_tokens": 2048
+        }
+      }
+    },
+    {
+      "name": "exp8_L14_19_full_s1",
+      "family": "exp8_ablation",
+      "split": "practice",
+      "max_tok": 2048,
+      "layers": [
+        14,
+        15,
+        16,
+        17,
+        18,
+        19
+      ],
+      "top_k_cols": null,
+      "strength": 1.0,
+      "edited_weights": 82575360,
+      "edited_frac": 0.046467,
+      "n": 24,
+      "acc": 0.0,
+      "correct": 0,
+      "wrong": 2,
+      "missing": 22,
+      "hit_max": 19,
+      "looping": 8,
+      "closed_think": 6,
+      "median_tokens": 2048,
+      "wall_s": 89.9,
+      "by_source": {
+        "GPQA-Diamond": {
+          "n": 16,
+          "correct": 0,
+          "acc": 0.0,
+          "hit_max": 16,
+          "looping": 7,
+          "median_tokens": 2048
+        },
+        "UGPhysics-QM": {
+          "n": 8,
+          "correct": 0,
+          "acc": 0.0,
+          "hit_max": 3,
+          "looping": 1,
+          "median_tokens": 1760
+        }
+      }
+    },
+    {
+      "name": "exp8_control_rand_L15_19_top64_s2",
+      "family": "exp8_control",
+      "split": "practice",
+      "max_tok": 2048,
+      "layers": [
+        15,
+        19
+      ],
+      "top_k_cols": 64,
+      "strength": 2.0,
+      "edited_weights": 196608,
+      "edited_frac": 0.000111,
+      "n": 24,
+      "acc": 0.0417,
+      "correct": 1,
+      "wrong": 2,
+      "missing": 21,
+      "hit_max": 20,
+      "looping": 7,
+      "closed_think": 4,
+      "median_tokens": 2048,
+      "wall_s": 88.9,
+      "by_source": {
+        "GPQA-Diamond": {
+          "n": 16,
+          "correct": 1,
+          "acc": 0.0625,
+          "hit_max": 15,
+          "looping": 7,
+          "median_tokens": 2048
+        },
+        "UGPhysics-QM": {
+          "n": 8,
+          "correct": 0,
+          "acc": 0.0,
+          "hit_max": 5,
+          "looping": 0,
+          "median_tokens": 2048
+        }
+      }
+    },
+    {
+      "name": "graft_L17_vproj_r8",
+      "family": "sparse_graft",
+      "split": "practice",
+      "max_tok": 2048,
+      "layers": [
+        17
+      ],
+      "rank": 8,
+      "edited_weights": 14592,
+      "edited_frac": 8e-06,
+      "n": 24,
+      "acc": 0.0833,
+      "correct": 2,
+      "wrong": 3,
+      "missing": 19,
+      "hit_max": 20,
+      "looping": 8,
+      "closed_think": 4,
+      "median_tokens": 2048,
+      "wall_s": 90.7,
+      "by_source": {
+        "GPQA-Diamond": {
+          "n": 16,
+          "correct": 2,
+          "acc": 0.125,
+          "hit_max": 16,
+          "looping": 6,
+          "median_tokens": 2048
+        },
+        "UGPhysics-QM": {
+          "n": 8,
+          "correct": 0,
+          "acc": 0.0,
+          "hit_max": 4,
+          "looping": 2,
+          "median_tokens": 2048
+        }
+      }
+    },
+    {
+      "name": "graft_L14_19_kv_r8",
+      "family": "sparse_graft",
+      "split": "practice",
+      "max_tok": 2048,
+      "layers": [
+        14,
+        15,
+        16,
+        17,
+        18,
+        19
+      ],
+      "rank": 8,
+      "edited_weights": 175104,
+      "edited_frac": 9.9e-05,
+      "n": 24,
+      "acc": 0.0417,
+      "correct": 1,
+      "wrong": 2,
+      "missing": 21,
+      "hit_max": 20,
+      "looping": 6,
+      "closed_think": 4,
+      "median_tokens": 2048,
+      "wall_s": 89.2,
+      "by_source": {
+        "GPQA-Diamond": {
+          "n": 16,
+          "correct": 1,
+          "acc": 0.0625,
+          "hit_max": 16,
+          "looping": 5,
+          "median_tokens": 2048
+        },
+        "UGPhysics-QM": {
+          "n": 8,
+          "correct": 0,
+          "acc": 0.0,
+          "hit_max": 4,
+          "looping": 1,
+          "median_tokens": 2048
+        }
+      }
+    },
+    {
+      "name": "graft_L14_19_all_r8",
+      "family": "sparse_graft",
+      "split": "practice",
+      "max_tok": 2048,
+      "layers": [
+        14,
+        15,
+        16,
+        17,
+        18,
+        19
+      ],
+      "rank": 8,
+      "edited_weights": 1990656,
+      "edited_frac": 0.00112,
+      "n": 24,
+      "acc": 0.0417,
+      "correct": 1,
+      "wrong": 2,
+      "missing": 21,
+      "hit_max": 20,
+      "looping": 6,
+      "closed_think": 4,
+      "median_tokens": 2048,
+      "wall_s": 88.4,
+      "by_source": {
+        "GPQA-Diamond": {
+          "n": 16,
+          "correct": 1,
+          "acc": 0.0625,
+          "hit_max": 15,
+          "looping": 5,
+          "median_tokens": 2048
+        },
+        "UGPhysics-QM": {
+          "n": 8,
+          "correct": 0,
+          "acc": 0.0,
+          "hit_max": 5,
+          "looping": 1,
+          "median_tokens": 2048
+        }
+      }
+    },
+    {
+      "name": "graft_L14_19_full",
+      "family": "sparse_graft",
+      "split": "practice",
+      "max_tok": 2048,
+      "layers": [
+        14,
+        15,
+        16,
+        17,
+        18,
+        19
+      ],
+      "rank": null,
+      "edited_weights": 280768512,
+      "edited_frac": 0.157994,
+      "n": 24,
+      "acc": 0.0833,
+      "correct": 2,
+      "wrong": 2,
+      "missing": 20,
+      "hit_max": 22,
+      "looping": 0,
+      "closed_think": 4,
+      "median_tokens": 2048,
+      "wall_s": 90.8,
+      "by_source": {
+        "GPQA-Diamond": {
+          "n": 16,
+          "correct": 2,
+          "acc": 0.125,
+          "hit_max": 15,
+          "looping": 0,
+          "median_tokens": 2048
+        },
+        "UGPhysics-QM": {
+          "n": 8,
+          "correct": 0,
+          "acc": 0.0,
+          "hit_max": 7,
+          "looping": 0,
+          "median_tokens": 2048
+        }
+      }
+    },
+    {
+      "name": "graft_all28_r8",
+      "family": "sparse_graft",
+      "split": "practice",
+      "max_tok": 2048,
+      "layers": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27
+      ],
+      "rank": 8,
+      "edited_weights": 9289728,
+      "edited_frac": 0.005228,
+      "n": 24,
+      "acc": 0.125,
+      "correct": 3,
+      "wrong": 2,
+      "missing": 19,
+      "hit_max": 23,
+      "looping": 6,
+      "closed_think": 1,
+      "median_tokens": 2048,
+      "wall_s": 93.3,
+      "by_source": {
+        "GPQA-Diamond": {
+          "n": 16,
+          "correct": 3,
+          "acc": 0.1875,
+          "hit_max": 16,
+          "looping": 4,
+          "median_tokens": 2048
+        },
+        "UGPhysics-QM": {
+          "n": 8,
+          "correct": 0,
+          "acc": 0.0,
+          "hit_max": 7,
+          "looping": 2,
+          "median_tokens": 2048
+        }
+      }
+    },
+    {
+      "name": "graft_all28_kv_full",
+      "family": "sparse_graft",
+      "split": "practice",
+      "max_tok": 2048,
+      "layers": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27
+      ],
+      "rank": null,
+      "edited_weights": 22034432,
+      "edited_frac": 0.012399,
+      "n": 24,
+      "acc": 0.0417,
+      "correct": 1,
+      "wrong": 1,
+      "missing": 22,
+      "hit_max": 20,
+      "looping": 7,
+      "closed_think": 5,
+      "median_tokens": 2048,
+      "wall_s": 90.6,
+      "by_source": {
+        "GPQA-Diamond": {
+          "n": 16,
+          "correct": 1,
+          "acc": 0.0625,
+          "hit_max": 15,
+          "looping": 6,
+          "median_tokens": 2048
+        },
+        "UGPhysics-QM": {
+          "n": 8,
+          "correct": 0,
+          "acc": 0.0,
+          "hit_max": 5,
+          "looping": 1,
+          "median_tokens": 2048
+        }
+      }
+    },
+    {
+      "name": "heldout_exp8_L15_19_full_s2",
+      "family": "heldout_exp8",
+      "split": "heldout",
+      "max_tok": 4096,
+      "edited_weights": 27525120,
+      "edited_frac": 0.015489,
+      "paired_vs_base": {
+        "rescues": 4,
+        "regressions": 3,
+        "net": 1
+      },
+      "n": 64,
+      "acc": 0.125,
+      "correct": 8,
+      "wrong": 1,
+      "missing": 55,
+      "hit_max": 45,
+      "looping": 21,
+      "closed_think": 19,
+      "median_tokens": 4096,
+      "wall_s": 371.4,
+      "by_source": {
+        "GPQA-Diamond": {
+          "n": 40,
+          "correct": 5,
+          "acc": 0.125,
+          "hit_max": 29,
+          "looping": 14,
+          "median_tokens": 4096
+        },
+        "UGPhysics-QM": {
+          "n": 24,
+          "correct": 3,
+          "acc": 0.125,
+          "hit_max": 16,
+          "looping": 7,
+          "median_tokens": 4096
+        }
+      }
+    },
+    {
+      "name": "heldout_randctrl_exp8_L15_19_full_s2",
+      "family": "heldout_control",
+      "split": "heldout",
+      "max_tok": 4096,
+      "edited_weights": 27525120,
+      "edited_frac": 0.015489,
+      "paired_vs_base": {
+        "rescues": 4,
+        "regressions": 3,
+        "net": 1
+      },
+      "n": 64,
+      "acc": 0.125,
+      "correct": 8,
+      "wrong": 1,
+      "missing": 55,
+      "hit_max": 47,
+      "looping": 25,
+      "closed_think": 17,
+      "median_tokens": 4096,
+      "wall_s": 368.7,
+      "by_source": {
+        "GPQA-Diamond": {
+          "n": 40,
+          "correct": 5,
+          "acc": 0.125,
+          "hit_max": 29,
+          "looping": 17,
+          "median_tokens": 4096
+        },
+        "UGPhysics-QM": {
+          "n": 24,
+          "correct": 3,
+          "acc": 0.125,
+          "hit_max": 18,
+          "looping": 8,
+          "median_tokens": 4096
+        }
+      }
+    },
+    {
+      "name": "heldout_graft_all28_r8",
+      "family": "heldout_graft",
+      "split": "heldout",
+      "max_tok": 4096,
+      "edited_weights": 9289728,
+      "edited_frac": 0.005228,
+      "paired_vs_base": {
+        "rescues": 9,
+        "regressions": 1,
+        "net": 8
+      },
+      "n": 64,
+      "acc": 0.2344,
+      "correct": 15,
+      "wrong": 10,
+      "missing": 39,
+      "hit_max": 45,
+      "looping": 11,
+      "closed_think": 21,
+      "median_tokens": 4096,
+      "wall_s": 370.6,
+      "by_source": {
+        "GPQA-Diamond": {
+          "n": 40,
+          "correct": 11,
+          "acc": 0.275,
+          "hit_max": 27,
+          "looping": 6,
+          "median_tokens": 4096
+        },
+        "UGPhysics-QM": {
+          "n": 24,
+          "correct": 4,
+          "acc": 0.1667,
+          "hit_max": 18,
+          "looping": 5,
+          "median_tokens": 4096
+        }
+      }
+    }
+  ]
+}

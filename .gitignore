@@ -1,0 +1,6 @@
+work/
+*.log
+__pycache__/
+*.pyc
+*.part
+*.safetensors

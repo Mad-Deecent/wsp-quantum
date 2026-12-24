@@ -1,0 +1,105 @@
+{
+  "n": 198,
+  "results": [
+    {
+      "name": "base_deepseek_1.5b",
+      "n": 198,
+      "acc": 0.0606,
+      "correct": 12,
+      "wrong": 13,
+      "missing": 173,
+      "hit_max": 165,
+      "looping": 99,
+      "closed_think": 33,
+      "median_tokens": 4096,
+      "wall_s": 1277.7,
+      "edited_frac": 0.0
+    },
+    {
+      "name": "graft_all28_r1",
+      "n": 198,
+      "acc": 0.1869,
+      "correct": 37,
+      "wrong": 52,
+      "missing": 109,
+      "hit_max": 123,
+      "looping": 42,
+      "closed_think": 82,
+      "median_tokens": 4096,
+      "wall_s": 1271.6,
+      "edited_weights": 1211392,
+      "edited_frac": 0.000682,
+      "alpha": 1.0,
+      "paired_vs_base": {
+        "rescues": 30,
+        "regressions": 5,
+        "net": 25,
+        "mcnemar_p": 2.2e-05
+      }
+    },
+    {
+      "name": "graft_all28_r2",
+      "n": 198,
+      "acc": 0.1717,
+      "correct": 34,
+      "wrong": 44,
+      "missing": 120,
+      "hit_max": 136,
+      "looping": 43,
+      "closed_think": 68,
+      "median_tokens": 4096,
+      "wall_s": 1345.7,
+      "edited_weights": 2365440,
+      "edited_frac": 0.001331,
+      "alpha": 1.0,
+      "paired_vs_base": {
+        "rescues": 30,
+        "regressions": 8,
+        "net": 22,
+        "mcnemar_p": 0.000472
+      }
+    },
+    {
+      "name": "graft_all28_r2_a1.5",
+      "n": 198,
+      "acc": 0.2828,
+      "correct": 56,
+      "wrong": 65,
+      "missing": 77,
+      "hit_max": 115,
+      "looping": 30,
+      "closed_think": 92,
+      "median_tokens": 4096,
+      "wall_s": 1334.1,
+      "edited_weights": 2365440,
+      "edited_frac": 0.001331,
+      "alpha": 1.5,
+      "paired_vs_base": {
+        "rescues": 52,
+        "regressions": 8,
+        "net": 44,
+        "mcnemar_p": 0.0
+      }
+    },
+    {
+      "name": "ref_nemotron_1.5b",
+      "n": 198,
+      "acc": 0.2576,
+      "correct": 51,
+      "wrong": 62,
+      "missing": 85,
+      "hit_max": 136,
+      "looping": 36,
+      "closed_think": 71,
+      "median_tokens": 4096,
+      "wall_s": 1387.2,
+      "edited_frac": 1.0,
+      "paired_vs_base": {
+        "rescues": 46,
+        "regressions": 7,
+        "net": 39,
+        "mcnemar_p": 0.0
+      }
+    }
+  ]
+}

@@ -1,0 +1,101 @@
+{
+  "n": 198,
+  "results": [
+    {
+      "name": "compose_nem_r1_1.2_plus_dler_r1_1.0",
+      "n": 198,
+      "acc": 0.2626,
+      "correct": 52,
+      "wrong": 72,
+      "missing": 74,
+      "hit_max": 53,
+      "looping": 25,
+      "closed_think": 151,
+      "median_tokens": 2795,
+      "wall_s": 1411.7,
+      "edited_frac": 0.00136,
+      "paired_vs_base": {
+        "rescues": 43,
+        "regressions": 3,
+        "net": 40,
+        "mcnemar_p": 0.0
+      },
+      "paired_vs_ref_nemotron": {
+        "rescues": 28,
+        "regressions": 27,
+        "net": 1,
+        "mcnemar_p": 1.0
+      },
+      "paired_vs_r2_a2.0": {
+        "rescues": 16,
+        "regressions": 26,
+        "net": -10,
+        "mcnemar_p": 0.164149
+      }
+    },
+    {
+      "name": "compose_nem_r2_1.5_plus_dler_r2_1.0",
+      "n": 198,
+      "acc": 0.3737,
+      "correct": 74,
+      "wrong": 115,
+      "missing": 9,
+      "hit_max": 13,
+      "looping": 22,
+      "closed_think": 187,
+      "median_tokens": 2472,
+      "wall_s": 1392.6,
+      "edited_frac": 0.00266,
+      "paired_vs_base": {
+        "rescues": 65,
+        "regressions": 3,
+        "net": 62,
+        "mcnemar_p": 0.0
+      },
+      "paired_vs_ref_nemotron": {
+        "rescues": 39,
+        "regressions": 16,
+        "net": 23,
+        "mcnemar_p": 0.002667
+      },
+      "paired_vs_r2_a2.0": {
+        "rescues": 24,
+        "regressions": 12,
+        "net": 12,
+        "mcnemar_p": 0.065245
+      }
+    },
+    {
+      "name": "dler_r2_a1.5",
+      "n": 198,
+      "acc": 0.197,
+      "correct": 39,
+      "wrong": 55,
+      "missing": 104,
+      "hit_max": 49,
+      "looping": 34,
+      "closed_think": 161,
+      "median_tokens": 2665,
+      "wall_s": 1512.0,
+      "edited_frac": 0.00133,
+      "paired_vs_base": {
+        "rescues": 34,
+        "regressions": 7,
+        "net": 27,
+        "mcnemar_p": 2.5e-05
+      },
+      "paired_vs_ref_nemotron": {
+        "rescues": 23,
+        "regressions": 35,
+        "net": -12,
+        "mcnemar_p": 0.148006
+      },
+      "paired_vs_r2_a2.0": {
+        "rescues": 18,
+        "regressions": 41,
+        "net": -23,
+        "mcnemar_p": 0.003794
+      }
+    }
+  ]
+}

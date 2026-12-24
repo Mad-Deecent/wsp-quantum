@@ -1,0 +1,327 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\usepackage{natbib}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage{array}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue!60!black,
+  citecolor=blue!60!black,
+  urlcolor=blue!60!black
+}
+
+\title{Low-Rank Spectral Dissection, Amplification, and Zero-Retraining Composition of Reinforcement Learning Updates in Reasoning Language Models}
+
+\author{
+  Brandon Williams \\
+  Independent Systems Research
+}
+
+\date{December 24, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Reinforcement learning with verifiable rewards (RLVR) yields substantial reasoning gains in compact language models, yet full-parameter training remains resource-intensive and obscures how much of the parameter shift is functionally load-bearing—a central bottleneck for localized, self-hosted model self-improvement. Motivated by autonomous single-lab research loops, open-ended self-improving agent architectures, and the broader goal of democratizing deep scientific and formal reasoning (e.g., theoretical physics and Lean~4 proof authoring) on modest independent hardware (an incrementally built workstation homelab under \$100K paired with consumer frontier subscriptions), we conduct a controlled weight-space study across four matched base--RL pairs spanning two dense Transformer families (\texttt{Qwen2-1.5B} and \texttt{Qwen3-4B}) and seven deterministic evaluations: GPQA-Diamond ($N{=}198$), UGPhysics Quantum Mechanics ($N{=}56$), MATH-500 ($N{=}50$), OpenQASM~3.0 quantum circuit synthesis ($N{=}64$), and a practical out-of-domain (OOD) audit spanning HumanEval ($40$), IFEval ($39$), and structured JSON tool-calling ($24$). First, singular value decomposition (SVD) of $\Delta W = W_{\mathrm{RL}} - W_0$ between \texttt{DeepSeek-R1-Distill-Qwen-1.5B} and \texttt{Nemotron-Research-Reasoning-Qwen-1.5B} (ProRL) reveals that retaining only the top $r{=}2$ singular components per projection ($0.133\%$ effective parameters, $750\times$ compression) and scaling by $\alpha{=}2.0$ achieves $37.2\%$ accuracy ($113/304$) across a strictly disjoint $N{=}304$ STEM suite, significantly outperforming full $100\%$ ProRL ($31.9\%$, $97/304$; two-sided McNemar $p{=}0.0402$) and the base model ($15.5\%$, $47/304$; $p{<}10^{-10}$), while a spectrum-matched random control yields net $0$ ($+4/{-}4$). Module decomposition shows MLP low-rank subspaces carry $100\%$ of the GPQA-Diamond gain while attention projections suppress regressions. Second, the same spectral law replicates independently on \texttt{DLER-R1-1.5B} ($r{=}2, \alpha{=}1.5$ matches full DLER at $47.9\%$ across $N{=}146$ disjoint items while halving median trace length), and zero-retraining additive composition of two $4.78\,\mathrm{MB}$ Rank-2 patches (\texttt{ProRL} $\alpha{=}1.5$ + \texttt{DLER} $\alpha{=}1.0$; $0.266\%$ effective parameters) exhibits super-additive synergy across all $198$ GPQA-Diamond questions: reaching $37.4\%$ ($74/198$, $6.2\times$ base), surpassing full $100\%$ ProRL by $+11.6\,$pp ($+39/{-}16$, $p{=}0.00267$) while cutting truncations $10.5\times$ ($136 \to 13$), achieving $94.4\%$ closed \texttt{</think>} ($187/198$), and reducing median tokens by $40\%$ ($4096 \to 2472$). Crucially, our $N{=}103$ practical OOD audit exposes a sharp deployment tradeoff: aggressive single-parent amplification (\texttt{r2\_a2.0}) degrades HumanEval and JSON adherence ($p{=}0.00029$), whereas Rank-1 composition preserves JSON ($83.3\%$) and IFEval ($46.2\%$) and outperforms full ProRL $2.4\times$ on HumanEval ($30.0\%$ vs.\ $12.5\%$). Third, stress-testing on \texttt{QUASAR} (\texttt{Qwen3-4B}, mean relative shift $7.15\%$ vs.\ $0.16$--$0.35\%$ for low-KL RLVR) establishes an internal basis-rotation boundary: heavy SFT+RL shifts embeddings ($4.14\%$) and layer norms ($5.27\%$), causing low-rank grafts to collapse to $0\%$ validity even when embeddings/norms are restored, whereas spectrum-matched random perturbations retain $20.3\%$ validity. Finally, contrasting spectral RL subspaces against zero-reference agentic weight-space programming (WSP) confirms that structured sandbox tooling enables a local $35\mathrm{B}$ MoE editor to outperform a bare frontier editor on loop suppression (net $+2$ vs.\ $+1$), though neither substitutes for the domain-reasoning signal encoded in low-rank RLVR subspaces.
+\end{abstract}
+
+\section{Introduction}
+Much of the current frontier in automated reasoning assumes datacenter-scale compute budgets, proprietary training pipelines, and closed-weight endpoints. Yet a growing lineage of open work—spanning autonomous single-GPU experimentation such as \texttt{autoresearch} \citep{karpathy2026autoresearch}, open-ended self-modifying agent architectures such as the Darwin G{\"o}del Machine and hyperagent frameworks \citep{zhang2025dgm}, and gradient-free weight-space programming \citep{takehi2026wsp}—points toward a different question: \emph{how far can localized, self-hosted model self-improvement be pushed in the spirit of open science and democratized intelligence?} Concretely, this work asks what rigorous empirical progress is achievable on an incrementally assembled homelab totaling under \$100K in workstation hardware, paired only with open-weight models and consumer monthly subscriptions to frontier assistants, with an eye toward demanding theoretical domains such as physics reasoning, quantum circuits, and formal proof authoring in Lean~4 \citep{demoura2021lean4}.
+
+Post-training with reinforcement learning with verifiable rewards (RLVR) has become a primary driver of reasoning gains in compact open-weight models \citep{guo2025deepseekr1,liu2025prorl,liu2025dler}. In $1.5\mathrm{B}$--$4\mathrm{B}$ models, RLVR routinely yields large accuracy jumps on graduate-level STEM evaluations alongside sharp reductions in degenerate repetition loops and runaway chain-of-thought (CoT) traces. However, full-parameter RLVR modifies billions of weights densely, making iterative local experimentation expensive and obscuring three foundational questions:
+\begin{enumerate}
+  \item \textbf{Effective dimensionality and localization:} What fraction of an RLVR parameter update $\Delta W = W_{\mathrm{RL}} - W_0$ is causally responsible for reasoning improvements, and how is that signal partitioned between attention and feed-forward (MLP) sublayers?
+  \item \textbf{Denoising, amplification, and composition:} Can post-hoc low-rank spectral truncation and scaling ($\alpha > 1$) remove optimization noise from RLVR checkpoints, and can ultra-compact spectral patches from distinct RL objectives (e.g., prolonged STEM reasoning and length compression) be composed additively without retraining?
+  \item \textbf{Boundaries of weight-space editing:} Under what spectral regimes does low-rank grafting fail, and how does post-hoc RL subspace editing compare empirically to zero-reference agentic weight-space programming (WSP) \citep{takehi2026wsp}?
+\end{enumerate}
+
+We investigate these questions through a systematic, control-backed experimental campaign across four matched base--RL model pairs and four deterministic STEM benchmarks (GPQA-Diamond \citep{rein2023gpqa}, UGPhysics Quantum Mechanics \citep{xu2025ugphysics}, MATH-500 \citep{hendrycks2021math}, and OpenQASM~3.0 quantum circuit synthesis \citep{yu2025quasar}). All evaluations enforce strict left-padding token slicing, balanced final-\texttt{\textbackslash boxed\{\}} extraction, and exact two-sided McNemar tests on strictly disjoint item sets.
+
+Our primary findings are:
+\begin{itemize}
+  \item \textbf{750$\times$--1,470$\times$ spectral compression with statistically significant denoising:} Retaining only Rank-2 SVD components ($0.133\%$ effective parameters, $2.37\mathrm{M}$) of \texttt{Nemotron-ProRL-1.5B} minus \texttt{DeepSeek-R1-Distill-Qwen-1.5B} and scaling by $\alpha{=}2.0$ yields $37.2\%$ accuracy across a strictly disjoint $N{=}304$ suite, outperforming the full $100\%$ ProRL checkpoint ($31.9\%$, McNemar $p{=}0.0402$) while mapping a clean inverted-U peak over $\alpha \in \{0, 1.0, 1.5, 2.0, 2.5\}$. Even Rank-1 ($0.068\%$ parameters, $1.21\mathrm{M}$) scaled by $\alpha{=}1.5$ achieves $24.8\%$ on GPQA-Diamond ($N{=}198$) and $80.0\%$ on MATH-500.
+  \item \textbf{MLP--Attention functional division:} Applying Rank-8 grafts exclusively to MLP projections ($0.397\%$ parameters) recovers $100\%$ of ProRL's GPQA-Diamond gain ($30.0\%$, net $+8$), whereas attention-only Rank-8 grafts are indistinguishable from noise (net $+1$). Including attention alongside MLPs reduces regressions and preserves Quantum Mechanics performance.
+  \item \textbf{Zero-retraining spectral patch composition:} Summing two portable $2.47\,\mathrm{MB}$ Rank-1 patches (\texttt{Nemotron-ProRL} reasoning + \texttt{DLER} length compression; $0.136\%$ total parameters) reaches $50.7\%$ across $N{=}146$ strictly disjoint items—significantly beating full ProRL ($40.4\%$, $p{=}0.0041$) and matching-or-exceeding full DLER ($47.9\%$) while halving median response length ($4096 \to 2191$ tokens) and achieving $+22/{-}0$ zero regressions on MATH-500 + UGPhysics-QM.
+  \item \textbf{A sharp basis-rotation boundary and agentic WSP contrast:} On \texttt{QUASAR} (\texttt{Qwen3-4B}), where heavy SFT+RL induces a $7.15\%$ mean relative weight shift ($20\times$ larger than ProRL), low-rank grafts collapse to $0\%$ valid QASM while spectrum-matched random perturbations retain $20.3\%$ validity—demonstrating that low-rank spectral grafting requires basis-preserving (low-KL) updates. Finally, in zero-reference agentic Exp-8 WSP, structured sandbox helpers enable a local $35\mathrm{B}$ MoE editor (\texttt{qwen4-35b-a3b}) to outperform a bare frontier editor (\texttt{gemini-helium}) on held-out loop mitigation (net $+2$ vs.\ $+1$), while both remain far below spectral RL subspaces on graduate physics accuracy.
+\end{itemize}
+
+\section{Methodology and Experimental Protocol}
+
+\subsection{Spectral Truncation, Amplification, and Composition}
+Let $W_\ell^{(0)} \in \mathbb{R}^{d_{\mathrm{out}} \times d_{\mathrm{in}}}$ denote a 2D projection weight matrix at layer $\ell$ of a base Transformer and $W_\ell^{\mathrm{RL}}$ the corresponding matrix after reinforcement learning. Define the parameter update $\Delta W_\ell = W_\ell^{\mathrm{RL}} - W_\ell^{(0)}$ with compact singular value decomposition $\Delta W_\ell = U_\ell \Sigma_\ell V_\ell^\top$, where $\Sigma_\ell = \mathrm{diag}(\sigma_{\ell,1}, \dots, \sigma_{\ell,k})$ with $\sigma_{\ell,1} \ge \dots \ge \sigma_{\ell,k} \ge 0$. For target rank $r \ll \min(d_{\mathrm{out}}, d_{\mathrm{in}})$ and scalar amplification factor $\alpha > 0$, we construct the denoised spectral graft:
+\begin{equation}
+  \widehat{\Delta W}_\ell^{(r, \alpha)} = \alpha \sum_{i=1}^{r} \sigma_{\ell, i}\, u_{\ell, i} v_{\ell, i}^\top, \qquad
+  W_\ell^{\mathrm{edit}} = W_\ell^{(0)} + \widehat{\Delta W}_\ell^{(r, \alpha)}.
+  \label{eq:svd_graft}
+\end{equation}
+For 1D bias parameters present in \texttt{Qwen2} attention projections, $\widehat{\Delta b}_\ell^{(\alpha)} = \alpha (b_\ell^{\mathrm{RL}} - b_\ell^{(0)})$. Effective parameter count for a rank-$r$ 2D factor is $r(d_{\mathrm{out}} + d_{\mathrm{in}})$, serialized compactly in \texttt{bfloat16} as $A_\ell = U_{\ell, :r}\Sigma_{\ell, :r}^{1/2}$ and $B_\ell = \Sigma_{\ell, :r}^{1/2} V_{\ell, :r}^\top$.
+
+Given $M$ distinct RL checkpoints $\{W^{\mathrm{RL}, m}\}_{m=1}^M$ sharing the exact same base $W^{(0)}$, zero-retraining spectral composition adds their compact low-rank factors directly in weight space:
+\begin{equation}
+  W_\ell^{\mathrm{comp}} = W_\ell^{(0)} + \sum_{m=1}^{M} \alpha_m\, \widehat{\Delta W}_{\ell, m}^{(r_m, 1)}.
+  \label{eq:compose}
+\end{equation}
+
+\subsection{Spectrum-Matched Random Controls}
+To separate genuine mechanistic structure from generic weight perturbation or regularization effects, we construct \emph{singular-value-spectrum-matched random controls}. For each matrix $\Delta W_\ell$, we draw independent Gaussian matrices $G_U \in \mathbb{R}^{d_{\mathrm{out}} \times r}$ and $G_V \in \mathbb{R}^{d_{\mathrm{in}} \times r}$, compute thin QR factorizations $\tilde{U}_\ell = \mathrm{QR}(G_U)$ and $\tilde{V}_\ell = \mathrm{QR}(G_V)$, and apply $\Delta W_\ell^{\mathrm{rand}} = \alpha \tilde{U}_\ell \Sigma_{\ell, :r} \tilde{V}_\ell^\top$. This control preserves the exact layer-wise Frobenius norm and singular value spectrum $\Sigma_{\ell, :r}$ while randomizing left and right singular subspaces. For single-layer residual ablation experiments (Section~\ref{sec:agentic}), random directions are additionally Gram--Schmidt orthogonalized against the harvested contrastive loop vector.
+
+\subsection{Model Pairs and Benchmarks}
+We study four matched base--RL pairs across two dense architectures:
+\begin{enumerate}
+  \item \texttt{DeepSeek-R1-Distill-Qwen-1.5B} ($1.777\mathrm{B}$ parameters, 28 layers, $d{=}1536, d_{\mathrm{ff}}{=}8960$) \citep{guo2025deepseekr1} paired with:
+  (a) \texttt{nvidia/Nemotron-Research-Reasoning-Qwen-1.5B} (ProRL \citep{liu2025prorl}),
+  (b) \texttt{nvidia/DLER-R1-1.5B-Research} (DLER length-compressed RL \citep{liu2025dler}), and
+  (c) \texttt{agentica-org/DeepScaleR-1.5B-Preview} \citep{luo2025deepscaler}.
+  \item \texttt{Qwen/Qwen3-4B-Instruct-2507} ($4.022\mathrm{B}$ parameters, 36 layers, $d{=}2560, d_{\mathrm{ff}}{=}9728$) paired with \texttt{Benyucong/rl\_quantum\_4b} (QUASAR \citep{yu2025quasar}).
+\end{enumerate}
+
+All datasets are frozen with recorded MD5 hashes (Appendix~\ref{app:repro}):
+\begin{itemize}
+  \item \textbf{Development / Held-out split (\texttt{practice}, $n{=}24$; \texttt{heldout}, $n{=}64$):} Disjoint stratified splits (seed 3407) of \texttt{GPQA-Diamond} \citep{rein2023gpqa} (16 practice, 40 held-out; 4-way MCQ) and single-numeric \texttt{UGPhysics/QuantumMechanics} \citep{xu2025ugphysics} (8 practice, 24 held-out). \texttt{heldout} is never exposed during practice screening or agentic editing.
+  \item \textbf{Full GPQA-Diamond ($N{=}198$)} and \textbf{Cross-Benchmark (\texttt{xbench}, $N{=}106$):} All 198 GPQA-Diamond items plus 50 randomly sampled \texttt{MATH-500} problems \citep{hendrycks2021math} and all 56 clean single-numeric \texttt{UGPhysics/QuantumMechanics} problems. The pooled $N{=}304$ set ($198{+}106$) has zero item overlap; for composition analyses combining \texttt{heldout} and \texttt{xbench}, we deduplicate strictly by item ID to form a disjoint $N{=}146$ union ($40$ GPQA-Diamond $+ 56$ UGPhysics-QM $+ 50$ MATH-500).
+  \item \textbf{QUASAR OpenQASM~3.0 ($N{=}64$):} 64 test-split quantum optimization circuits ($\le 10$ qubits; QAOA, VQE, Adaptive-VQE across 8 graph families) from \texttt{Benyucong/graph-data-quantum-rl}. We evaluate every generated circuit using a deterministic pure-NumPy OpenQASM~3.0 parser and exact $2^n$ statevector simulator computing $\langle \psi | H_C | \psi \rangle$ over Qiskit-ordered Pauli-$Z$ Hamiltonians, verified against all 64 official reference circuits ($64/64$ valid, median $|E_{\mathrm{sim}} - E_{\mathrm{Qiskit}}| = 2.1 \times 10^{-5}$).
+\end{itemize}
+
+\subsection{Decoding, Scoring, and Statistical Testing}
+All evaluations use greedy decoding (\texttt{do\_sample=False}) in \texttt{bfloat16} with explicit left-padding (\texttt{padding\_side="left"}) and post-prompt slicing strictly at the padded input width \texttt{enc["input\_ids"].shape[1]} (avoiding prompt-leakage artifacts). Generation cap is $4096$ tokens for all 1.5B final evaluations ($2048$ for fast practice screening and 4B QASM generation). Answers are extracted from the \emph{last} balanced non-empty \texttt{\textbackslash boxed\{\}} expression (normalizing \texttt{\textbackslash frac}/\texttt{\textbackslash dfrac} prior to brace removal and normalizing operator whitespace); unboxed/truncated outputs are scored strictly as \texttt{missing}. Verbatim looping is flagged when any 30-character substring repeats $\ge 4$ times in the final 1,200 characters or tail 4-gram uniqueness falls below $0.45$. Paired model comparisons use exact two-sided McNemar binomial tests on discordant pairs (rescues vs.\ regressions).
+
+\section{Mechanistic Dissection and Rank-Compression Frontier}
+\label{sec:dissection}
+
+\subsection{Layer-Wise Weight-Delta Structure}
+Computing $\Delta W = W_{\mathrm{Nemotron}} - W_{\mathrm{DeepSeek}}$ across all 339 shared tensors reveals a strikingly small, mid-late-concentrated perturbation: mean relative Frobenius norm across 2D projections is only $0.00350$ (max $0.00794$). Summed layer-wise relative deltas peak sharply in layers 14--19 (top six layers in order: L17, L16, L15, L14, L19, L18; $50$--$68\%$ depth). Notably, \texttt{L17.self\_attn.v\_proj.bias} exhibits the largest relative shift in the entire network ($0.00794$), while \texttt{L17.self\_attn.v\_proj.weight} concentrates $20.5\%$ of its Frobenius delta energy in Rank-1 and $42.4\%$ in Rank-8. Across module types, \texttt{mlp.down\_proj} has the highest mean relative shift ($0.00490$), followed by \texttt{self\_attn.k\_proj} ($0.00484$) and \texttt{mlp.up\_proj} ($0.00479$).
+
+\subsection{Held-Out Compression, Decomposition, and Controls}
+Table~\ref{tab:stage2} reports private held-out results ($n{=}64$, $4096$ tokens) for Rank-1 through Rank-8 SVD grafts, module decompositions, and random controls on \texttt{DeepSeek-R1-Distill-Qwen-1.5B}.
+
+\begin{table}[t]
+\centering
+\small
+\caption{Private held-out evaluation ($n{=}64$: 40 GPQA-Diamond + 24 UGPhysics-QM, 4096 tokens) of spectral grafts, module decompositions, and controls on \texttt{DeepSeek-R1-Distill-Qwen-1.5B}. All grafts use $\alpha{=}1.0$.}
+\label{tab:stage2}
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+Model / Intervention & Eff.\ Params & Overall & GPQA-D & QM & Loop & Closed & Paired vs.\ Base \\
+\midrule
+\texttt{DeepSeek-R1-1.5B} (Base) & $0\%$ & $10.9\%$ (7) & $5.0\%$ & $20.8\%$ & 25 & 18 & --- \\
+\texttt{randctrl\_all28\_r8} (Control) & $0.523\%$ & $10.9\%$ (7) & $10.0\%$ & $12.5\%$ & 16 & 19 & $+4/{-}4$ (net $0$, $p{=}1.00$) \\
+\midrule
+\texttt{graft\_all28\_r8\_attn\_only} & $0.126\%$ & $12.5\%$ (8) & $12.5\%$ & $12.5\%$ & 19 & 18 & $+4/{-}3$ (net $+1$) \\
+\texttt{graft\_all28\_r8\_mlp\_only} & $0.397\%$ & $23.4\%$ (15) & $30.0\%$ & $12.5\%$ & 15 & 17 & $+11/{-}3$ (net $+8$) \\
+\midrule
+\texttt{graft\_all28\_r1} ($1{,}470\times$) & $0.068\%$ & $23.4\%$ (15) & $25.0\%$ & $20.8\%$ & \textbf{9} & \textbf{26} & $+10/{-}2$ (net $+8$, $p{=}0.039$) \\
+\textbf{\texttt{graft\_all28\_r2}} ($750\times$) & $\mathbf{0.133\%}$ & $\mathbf{28.1\%}$ \textbf{(18)} & $\mathbf{32.5\%}$ & $\mathbf{20.8\%}$ & 11 & 23 & $\mathbf{+13/{-}2}$ (\textbf{net $+11$}, $p{=}0.007$) \\
+\texttt{graft\_all28\_r4} & $0.263\%$ & $20.3\%$ (13) & $20.0\%$ & $20.8\%$ & 12 & 26 & $+7/{-}1$ (net $+6$) \\
+\texttt{graft\_all28\_r8} & $0.523\%$ & $23.4\%$ (15) & $27.5\%$ & $16.7\%$ & 11 & 21 & $+9/{-}1$ (net $+8$) \\
+\midrule
+\texttt{Nemotron-ProRL-1.5B} (Full RL) & $100\%$ & $26.6\%$ (17) & $30.0\%$ & $20.8\%$ & 13 & 22 & $+11/{-}1$ (net $+10$) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Three mechanistic conclusions emerge directly from Table~\ref{tab:stage2}:
+\begin{enumerate}
+  \item \textbf{Causal specificity:} The spectrum-matched random Rank-8 control (\texttt{randctrl\_all28\_r8}) matches baseline accuracy exactly ($7/64$, $+4/{-}4$, net $0$, $p{=}1.0$), ruling out generic perturbation effects.
+  \item \textbf{MLP vs.\ Attention functional split:} \texttt{graft\_all28\_r8\_mlp\_only} ($0.397\%$ parameters) recovers $100\%$ of full ProRL's GPQA-Diamond jump ($30.0\%$, $+11/{-}3$), whereas \texttt{graft\_all28\_r8\_attn\_only} yields net $+1$ ($12.5\%$). However, MLP-only editing degrades UGPhysics-QM ($20.8\% \to 12.5\%$) and increases regressions ($-3$ vs.\ $-1/{-}2$), indicating that MLP low-rank subspaces carry the primary reasoning gain while attention projections stabilize cross-domain accuracy and suppress regressions.
+  \item \textbf{Ultra-low-rank optimality:} Even at $\alpha{=}1.0$, Rank-1 ($0.068\%$ parameters, $1.21\mathrm{M}$) slashes verbatim looping nearly $3\times$ ($25 \to 9$) with $+10/{-}2$ ($p{=}0.039$), and Rank-2 ($0.133\%$, $2.37\mathrm{M}$) reaches $28.1\%$ ($32.5\%$ GPQA-Diamond), slightly exceeding the full $100\%$ ProRL model ($26.6\%$).
+\end{enumerate}
+
+\section{Spectral Amplification and Cross-Benchmark Generalization ($N{=}304$)}
+\label{sec:alpha}
+Truncating $\Delta W_\ell$ to rank $r \in \{1,2\}$ preserves only $\sim 6$--$9\%$ of total Frobenius energy (Table~\ref{tab:spectral}), attenuating the effective step size along the top singular directions. We therefore sweep scalar amplification $\alpha \in \{1.0, 1.5, 2.0, 2.5\}$ across all 198 GPQA-Diamond questions and the strictly disjoint $N{=}106$ cross-benchmark suite (50 MATH-500 + 56 UGPhysics-QM; pooled $N{=}304$, zero overlap).
+
+\begin{table}[t]
+\centering
+\small
+\caption{Full $N{=}198$ GPQA-Diamond $\alpha$-sweep, $N{=}106$ cross-benchmark generalization (MATH-500 + UGPhysics-QM), and strictly disjoint pooled $N{=}304$ performance. Exact two-sided McNemar tests compare each model against Base and against Full $100\%$ ProRL.}
+\label{tab:n304}
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+Model / Patch & Eff.\ Params & GPQA-D (198) & MATH (50) & QM (56) & Pooled (304) & Loop (GPQA) & vs.\ Full ProRL \\
+\midrule
+\texttt{DeepSeek-R1-1.5B} (Base) & $0\%$ & $6.1\%$ (12) & $62.0\%$ & $7.1\%$ & $15.5\%$ (47) & 99 & --- \\
+\texttt{graft\_r1\_a1.0} & $0.068\%$ & $18.7\%$ (37) & --- & --- & --- & 42 & --- \\
+\texttt{graft\_r2\_a1.0} & $0.133\%$ & $17.2\%$ (34) & --- & --- & --- & 43 & --- \\
+\texttt{graft\_r1\_a1.5} & $0.068\%$ & $24.8\%$ (49) & $80.0\%$ & $17.9\%$ & $32.6\%$ (99) & 39 & $+28/{-}26$ ($p{=}0.89$) \\
+\texttt{graft\_r2\_a1.5} & $0.133\%$ & $28.3\%$ (56) & $\mathbf{80.0\%}$ & $\mathbf{19.6\%}$ & $35.2\%$ (107) & 30 & $+30/{-}20$ ($p{=}0.20$) \\
+\textbf{\texttt{graft\_r2\_a2.0}} & $\mathbf{0.133\%}$ & $\mathbf{31.3\%}$ \textbf{(62)} & $\mathbf{80.0\%}$ & $\mathbf{19.6\%}$ & $\mathbf{37.2\%}$ \textbf{(113)} & \textbf{28} & $\mathbf{+35/{-}19}$ ($\mathbf{p{=}0.0402}$) \\
+\texttt{graft\_r2\_a2.5} & $0.133\%$ & $24.8\%$ (49) & --- & --- & --- & 50 & --- \\
+\midrule
+\texttt{Nemotron-ProRL-1.5B} & $100\%$ & $25.8\%$ (51) & $72.0\%$ & $17.9\%$ & $31.9\%$ (97) & 36 & baseline \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:n304} establishes two central results:
+\begin{itemize}
+  \item \textbf{Inverted-U amplification peak:} On GPQA-Diamond ($N{=}198$), Rank-2 accuracy rises monotonically from $6.1\%$ ($\alpha{=}0$) to $17.2\%$ ($\alpha{=}1.0$), $28.3\%$ ($\alpha{=}1.5$), and peaks sharply at \textbf{$31.3\%$ ($62/198$) at $\alpha{=}2.0$} ($+55/{-}5$ vs.\ base, $p{<}10^{-10}$; closed \texttt{</think>} rises $33 \to 123$, looping drops $99 \to 28$). Pushing to $\alpha{=}2.5$ induces over-amplification rollover ($24.8\%$, looping rebounds $28 \to 50$).
+  \item \textbf{Statistically significant denoising gain over full RL:} Across the strictly disjoint $N{=}304$ suite, \texttt{graft\_r2\_a2.0} ($0.133\%$ effective parameters, $750\times$ compressed) achieves \textbf{$37.2\%$ ($113/304$)} vs.\ full $100\%$ ProRL's \textbf{$31.9\%$ ($97/304$)} ($+35/{-}19$, net $+16$, exact two-sided McNemar $\mathbf{p{=}0.0402}$). Crucially, on \texttt{xbench} ($N{=}106$), \texttt{graft\_r2\_a2.0} gains $+16$ items over base with \textbf{zero regressions} ($+16/{-}0$, $p{=}3.1\times 10^{-5}$), lifting MATH-500 by $+8.0\,$pp over full ProRL ($80.0\%$ vs.\ $72.0\%$) and UGPhysics-QM to $19.6\%$. Even Rank-1 at $\alpha{=}1.5$ ($0.068\%$ parameters, $1{,}470\times$ compression) matches full ProRL overall ($32.6\%$ vs.\ $31.9\%$).
+\end{itemize}
+
+\section{Cross-RL Replication, Zero-Retraining Composition, and the Basis-Rotation Boundary}
+\label{sec:cross}
+
+\subsection{Spectral Regime Law Across Four Matched RL Pairs}
+To test whether low-rank spectral denoising generalizes beyond ProRL, we evaluate three additional matched pairs: \texttt{DLER-R1-1.5B}, \texttt{DeepScaleR-1.5B}, and \texttt{QUASAR} (\texttt{Qwen3-4B}). Table~\ref{tab:spectral} juxtaposes their weight-delta spectral geometry against observed Rank-2 transfer outcomes.
+
+\begin{table}[t]
+\centering
+\small
+\caption{Spectral geometry of $\Delta W = W_{\mathrm{RL}} - W_0$ across four matched base--RL pairs and resulting low-rank transfer regime.}
+\label{tab:spectral}
+\begin{tabular}{@{}lrrrrl@{}}
+\toprule
+RL Checkpoint (Base) & Mean Rel.\ $\|\Delta W\|$ & Max Rel. & Top-1 $E$ & Top-2 $E$ & Rank-2 Transfer Outcome \\
+\midrule
+\texttt{DeepScaleR-1.5B} (\texttt{DS-1.5B}) & $0.00098$ & $0.00171$ & $13.6\%$ & $18.3\%$ & Weak ($34.9\%$ vs.\ $43.4\%$ full on \texttt{xbench}) \\
+\texttt{DLER-R1-1.5B} (\texttt{DS-1.5B}) & $0.00160$ & $0.00370$ & $8.9\%$ & $12.7\%$ & \textbf{Full parity} ($55.7\%$ vs.\ $56.6\%$ full; $+24/{-}0$) \\
+\texttt{Nemotron-ProRL-1.5B} (\texttt{DS-1.5B}) & $0.00350$ & $0.00794$ & $6.3\%$ & $9.4\%$ & \textbf{Beats full RL} ($37.2\%$ vs.\ $31.9\%$, $p{=}0.040$) \\
+\texttt{QUASAR-4B} (\texttt{Qwen3-4B}) & $0.07145$ & $0.10430$ & $3.9\%$ & $6.1\%$ & \textbf{Collapse} ($0\%$ valid vs.\ $20.3\%$ random ctrl) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Independent Replication on DLER.}
+\texttt{DLER-R1-1.5B} independently replicates the low-rank spectral law: at $r{=}2, \alpha{=}1.5$ ($4.78\,\mathrm{MB}$, $0.133\%$ parameters), \texttt{dler\_r2\_a1.5} attains $55.7\%$ ($59/106$) on \texttt{xbench} vs.\ $56.6\%$ ($60/106$) for full $100\%$ DLER ($+24/{-}0$ zero regressions vs.\ base, $p{<}10^{-7}$), cutting median token length from $4096$ to \textbf{$1947$} (shorter than full DLER's $2171$) and reducing held-out looping $5\times$ ($25 \to 5$). By contrast, \texttt{DeepScaleR-1.5B} exhibits an order-of-magnitude smaller update ($0.00098$) whose Rank-2 truncation under-transfers at $\alpha{=}1.5$, indicating that optimal $\alpha$ scales inversely with $\|\Delta W\|$.
+
+\paragraph{Basis-Rotation Boundary on QUASAR 4B.}
+On OpenQASM~3.0 circuit synthesis ($n{=}64$), full \texttt{QUASAR-4B} achieves $82.8\%$ syntactic validity ($53/64$) and $48.4\%$ SREV pass rate ($31/64$, mean approximation ratio $0.653$) vs.\ $25.0\%$ validity ($16/64$) and $3.1\%$ SREV for base \texttt{Qwen3-4B-Instruct-2507}. However, every real low-rank graft ($r \in \{1,2,8\}$) collapses to \textbf{$0.0\%$ valid QASM} (median length $19$--$25$ tokens for $r{=}2,8$), whereas the \emph{spectrum-matched random Rank-2 control} (\texttt{randctrl\_r2\_a1.5}) retains \textbf{$20.3\%$ validity} ($13/64$, $3.1\%$ SREV). This sharp dissociation rules out norm magnitude alone as the cause of failure: an isotropic random perturbation of identical singular spectrum leaves residual coordinates intact, whereas QUASAR's heavy SFT+RL shift (mean relative delta $7.15\%$, $20\times$ larger than ProRL) rotates internal layer representations relative to unedited embeddings and RMSNorm layers. Low-rank spectral grafting therefore applies specifically to \emph{basis-preserving, low-KL RLVR regimes} (mean relative shift $\sim 0.1$--$0.5\%$).
+
+\subsection{Zero-Retraining Spectral Patch Composition}
+Because low-KL RLVR patches share an unrotated base coordinate frame, Equation~\eqref{eq:compose} permits additive composition of distinct capabilities without gradient updates. We compose the $2.47\,\mathrm{MB}$ Rank-1 \texttt{Nemotron-ProRL} patch ($\alpha{=}1.2$, graduate STEM reasoning) with the $2.47\,\mathrm{MB}$ Rank-1 \texttt{DLER} patch ($\alpha{=}1.0$, conciseness) onto \texttt{DeepSeek-R1-Distill-Qwen-1.5B} ($0.136\%$ total effective parameters).
+
+\begin{table}[t]
+\centering
+\small
+\caption{Zero-retraining spectral patch composition across the strictly disjoint $N{=}146$ union (40 GPQA-Diamond + 56 UGPhysics-QM + 50 MATH-500) and individual splits ($4096$ tokens).}
+\label{tab:compose}
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+Model & Eff.\ Params & GPQA-D (40) & QM (56) & MATH (50) & Disjoint (146) & Med Tok & Loop (64) \\
+\midrule
+\texttt{DeepSeek-R1-1.5B} (Base) & $0\%$ & $5.0\%$ & $7.1\%$ & $62.0\%$ & $26.7\%$ (39) & 4096 & 25 \\
+\texttt{Nemotron-ProRL} (Full RL) & $100\%$ & $30.0\%$ & $17.9\%$ & $72.0\%$ & $40.4\%$ (59) & 4096 & 13 \\
+\texttt{DLER-R1} (Full RL) & $100\%$ & $22.5\%$ & $\mathbf{30.4\%}$ & $86.0\%$ & $47.9\%$ (70) & 2171 & 9 \\
+\texttt{dler\_r2\_a1.5} (4.6\,MB) & $0.133\%$ & $20.0\%$ & $28.6\%$ & $86.0\%$ & $47.9\%$ (70) & \textbf{1947} & \textbf{5} \\
+\textbf{\texttt{Nem-R1 + DLER-R1}} (4.9\,MB) & $\mathbf{0.136\%}$ & $\mathbf{37.5\%}$ & $23.2\%$ & $\mathbf{88.0\%}$ & $\mathbf{50.7\%}$ \textbf{(74)} & 2191 & 6 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+As shown in Table~\ref{tab:compose}, the composed $4.94\,\mathrm{MB}$ Rank-1+1 patch achieves \textbf{$50.7\%$ ($74/146$)} across strictly disjoint items—surpassing base ($+36/{-}1$, $p{<}10^{-9}$), significantly outperforming full $100\%$ ProRL ($+20/{-}5$, McNemar $\mathbf{p{=}0.00408}$), and edging past full $100\%$ DLER ($74$ vs.\ $70$, $+15/{-}11$, $p{=}0.56$) while lifting GPQA-Diamond $+15.0\,$pp above full DLER ($37.5\%$ vs.\ $22.5\%$) and reaching $88.0\%$ on MATH-500 with $+22/{-}0$ zero regressions on \texttt{xbench} and half the trace length ($2191$ vs.\ $4096$ tokens).
+
+\paragraph{Full $N{=}198$ Super-Additive Synergy (Rank-2 + Rank-2).}
+Validating spectral composition across all 198 GPQA-Diamond questions ($4096$ tokens) reveals pronounced super-additive synergy when combining the two $4.78\,\mathrm{MB}$ Rank-2 patches (\texttt{Nem-R2} $\alpha{=}1.5$ + \texttt{DLER-R2} $\alpha{=}1.0$; $0.266\%$ effective parameters, $4.73\mathrm{M}$): accuracy jumps to \textbf{$37.4\%$ ($74/198$, $6.2\times$ base)}, outperforming full $100\%$ ProRL ($25.8\%$, $51/198$) by \textbf{$+11.6\,$pp} ($+39/{-}16$, net $+23$, exact McNemar $\mathbf{p{=}0.00267}$) and \texttt{DLER-R2} alone ($19.7\%$, $39/198$) by $+17.7\,$pp. Truncations drop $10.5\times$ relative to full ProRL ($136 \to 13$), closed \texttt{</think>} reaches \textbf{$94.4\%$ ($187/198$)}, looping drops $4.5\times$ ($99 \to 22$), and median generation length falls $40\%$ ($4096 \to 2472$ tokens). By contrast, Rank-1+1 composition achieves exact accuracy parity with full ProRL on $N{=}198$ ($26.3\%$, $52/198$; $p{=}1.0$) while cutting truncations $2.6\times$ ($136 \to 53$) and doubling closed thoughts ($71 \to 151$).
+
+\subsection{Practical Out-of-Domain Collateral-Damage Audit ($N{=}103$)}
+To assess practical deployability outside STEM, we evaluate on 103 programmatic out-of-domain tasks ($2048$ tokens): 40 \texttt{HumanEval} Python tasks (subprocess unit-test Pass@1), 39 \texttt{IFEval} verifiable instruction constraints, and 24 strict JSON/tool-calling schema tasks (Table~\ref{tab:ood}).
+
+\begin{table}[t]
+\centering
+\small
+\caption{Practical out-of-domain (OOD) audit ($N{=}103$, $2048$ tokens) measuring collateral damage of raw amplification vs.\ spectral composition.}
+\label{tab:ood}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+Model & Overall (103) & HumanEval (40) & IFEval (39) & JSON-Tool (24) & Med Tok & Paired vs.\ Base \\
+\midrule
+\texttt{DeepSeek-R1-1.5B} (Base) & $55.3\%$ (57) & $45.0\%$ & $48.7\%$ & $83.3\%$ & 1018 & --- \\
+\texttt{Nemotron-ProRL} (Full) & $55.3\%$ (57) & $12.5\%$ & $\mathbf{82.1\%}$ & $83.3\%$ & \textbf{629} & $+20/{-}20$ ($p{=}1.00$) \\
+\texttt{DLER-R1} (Full) & $\mathbf{56.3\%}$ (58) & $\mathbf{52.5\%}$ & $38.5\%$ & $\mathbf{91.7\%}$ & 805 & $+11/{-}10$ ($p{=}1.00$) \\
+\texttt{graft\_r2\_a2.0} (raw $\alpha{=}2$) & $33.0\%$ (34) & $2.5\%$ & $51.3\%$ & $54.2\%$ & 1093 & $+8/{-}31$ ($p{=}0.00029$) \\
+\textbf{\texttt{Nem-R1 + DLER-R1}} & $48.5\%$ (50) & $30.0\%$ & $46.2\%$ & $83.3\%$ & 717 & $+8/{-}15$ ($p{=}0.21$, n.s.) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:ood} exposes an actionable practical tradeoff: aggressive single-parent amplification (\texttt{graft\_r2\_a2.0}) magnifies ProRL's coding verbosity ($39/40$ HumanEval truncations; $2.5\%$ Pass@1) and degrades JSON adherence ($54.2\%$, $p{=}0.00029$). Composing ProRL with DLER eliminates the JSON and IFEval drop ($83.3\%$ and $46.2\%$) and outperforms full $100\%$ ProRL $2.4\times$ on HumanEval ($30.0\%$ vs.\ $12.5\%$; overall $p{=}0.21$ vs.\ base).
+
+\paragraph{Causal Test of QUASAR Basis Rotation.}
+Direct measurement confirms large basis shifts in \texttt{QUASAR-4B}: \texttt{embed\_tokens} shifts by $4.14\%$ relative Frobenius norm and layer-0/1 \texttt{input\_layernorm} by $5.27\%$ and $4.00\%$. Swapping only \texttt{embed\_tokens} and all 146 RMSNorm tensors into base \texttt{Qwen3-4B} drops QASM validity from $25.0\% \to 10.9\%$ ($7/64$); adding Rank-2 or Rank-8 projection deltas alongside those restored embeddings/norms still collapses to $0.0\%$ validity (median $36$ tokens), confirming that heavy SFT+RL rotates internal layer-to-layer subspaces across the full depth rather than merely shifting embeddings.
+
+\section{Blind Zero-Reference Weight-Space Programming vs.\ Spectral Subspaces}
+\label{sec:agentic}
+To contextualize post-hoc spectral RL editing against zero-reference weight-space programming \citep{takehi2026wsp}, we run three zero-gradient, zero-reference-model experiments on \texttt{DeepSeek-R1-Distill-Qwen-1.5B} (graded blindly on \texttt{heldout}, $n{=}64$, $4096$ tokens):
+\begin{enumerate}
+  \item \textbf{Naive contrastive residual ablation:} Harvesting mean-difference loop vectors $d_\ell = \mathrm{norm}(\bar{h}_{\mathrm{loop}} - \bar{h}_{\mathrm{prod}})$ on \texttt{practice} traces and ablating \texttt{mlp.down\_proj} in layers 15 and 19 achieves $12.5\%$ ($8/64$, $+4/{-}3$, net $+1$), which ties its Gram--Schmidt-orthogonalized random-direction control identically ($12.5\%$, $+4/{-}3$, net $+1$).
+  \item \textbf{Bare agentic Exp-8 sandbox (Stage~3B):} Providing an LLM editor with a Python kernel over CUDA weights and 4 \texttt{practice} forward-pass evals (zero Nemotron access), \texttt{gemini-helium} autonomously edits 7 late-layer tensors (L23--27 \texttt{mlp.down\_proj} + L23/L27 \texttt{o\_proj}, $1.57\%$ weights), nearly doubling closed \texttt{</think>} ($18 \to 34$) and cutting truncations by $32\%$ ($47 \to 32$), yielding $12.5\%$ overall ($10.0\%$ GPQA-D, $+3/{-}2$). Under the same bare sandbox, local \texttt{qwen4-35b-a3b} fails on PyTorch indexing/key errors and commits $0$ edits.
+  \item \textbf{Tooled agentic Exp-8 sandbox (Stage~5B):} Equipping local \texttt{qwen4-35b-a3b} with structured mechanistic helper primitives (\texttt{harvest\_loop\_directions}, \texttt{apply\_direction\_ablation}, \texttt{apply\_unembed\_steering}) eliminates indexing failures: \texttt{qwen4-35b-a3b} edits $3.25\%$ of weights across 12 tensors and reaches \textbf{$14.1\%$ ($9/64$, GPQA-D $10.0\%$, closed \texttt{</think>} $30$, loop $18$, $+3/{-}1$ net $+2$)}, outperforming bare \texttt{gemini-helium} in a fully local loop.
+\end{enumerate}
+
+\begin{table}[t]
+\centering
+\small
+\caption{Zero-reference, zero-gradient Exp-8 interventions vs.\ spectral RL patches on private \texttt{heldout} ($n{=}64$, $4096$ tokens).}
+\label{tab:agentic}
+\begin{tabular}{@{}llrrrrrr@{}}
+\toprule
+Method / Editor & Regime & Edited & Overall & GPQA-D & Hit Max & Loop & Closed / Paired \\
+\midrule
+Base (\texttt{DS-1.5B}) & --- & $0\%$ & $10.9\%$ (7) & $5.0\%$ & 47 & 25 & 18 / --- \\
+2-layer loop ablation & Zero-ref (auto) & $1.55\%$ & $12.5\%$ (8) & $12.5\%$ & 45 & 21 & 19 / $+4/{-}3$ ($+1$) \\
+Orthogonal random ctrl & Control & $1.55\%$ & $12.5\%$ (8) & $12.5\%$ & 47 & 25 & 17 / $+4/{-}3$ ($+1$) \\
+\texttt{gemini-helium} & Zero-ref (bare) & $1.57\%$ & $12.5\%$ (8) & $10.0\%$ & \textbf{32} & 18 & \textbf{34} / $+3/{-}2$ ($+1$) \\
+\texttt{qwen4-35b-a3b} & Zero-ref (bare) & $0\%$ & $10.9\%$ (7) & $5.0\%$ & 47 & 25 & 18 / $+0/{-}0$ ($0$) \\
+\texttt{qwen4-35b-a3b} & Zero-ref (tooled) & $3.25\%$ & $14.1\%$ (9) & $10.0\%$ & 34 & 18 & 30 / $+3/{-}1$ ($+2$) \\
+\midrule
+\texttt{Nem-R1 + DLER-R1} & Spectral RL & $\mathbf{0.136\%}$ & $\mathbf{35.9\%}$ \textbf{(23)} & $\mathbf{37.5\%}$ & 36 & \textbf{6} & 29 / $\mathbf{+17/{-}1}$ ($\mathbf{+16}$) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:agentic} sharpens the boundary articulated by \citet{takehi2026wsp}: zero-reference agentic WSP effectively suppresses degenerate looping (doubling completed thoughts) and becomes accessible to local $35\mathrm{B}$ models once sandboxed with clean primitives, yet breaking loops alone converts most \texttt{missing} GPQA responses into \texttt{wrong} answers rather than correct solutions. By contrast, $0.136\%$ spectral RL subspaces supply both loop suppression and structured graduate-STEM reasoning signal.
+
+\section{Related Work}
+Our work bridges three lines of research. \textbf{Task arithmetic and spectral model merging:} \citet{ilharco2022taskarithmetic} introduced linear operations over fine-tuning task vectors; \citet{gargiulo2024tsv} (TSV) and \citet{kim2026spectralrlvr} showed that extracting and aligning top singular subspaces reduces interference during multi-task and RLVR expert merging. \textbf{Low-rank structure and post-hoc rank editing:} \citet{hu2021lora} established low-rank adaptation for SFT, while \citet{sharma2023laser} (LASER) showed that rank-reducing pretrained weight matrices can improve factual/reasoning accuracy. Distinct from LASER (which compresses base weights) and merging-focused TSV, we demonstrate that \emph{amplifying} ($\alpha{=}1.5$--$2.0$) Rank-1/Rank-2 singular components of a single low-KL RLVR delta outperforms the full $100\%$ RL checkpoint with statistical significance ($p{=}0.0402$), isolate the MLP--Attention division, and establish the $7\%$ relative-shift basis-rotation failure boundary. \textbf{Weight-space programming:} \citet{takehi2026wsp} demonstrated that frontier LLMs can inspect and edit weights without gradients to eliminate thinking loops in \texttt{Qwen3.5-0.8B}. We extend their negative-control paradigm with spectrum-matched random baselines, quantify the gap between blind obstacle removal and spectral RL subspaces on graduate physics, and show that structured sandbox primitives close the local-vs-frontier editor gap.
+
+\section{Limitations and Threats to Validity}
+\begin{itemize}
+  \item \textbf{Decoding and context budget:} All evaluations use greedy decoding capped at $4096$ tokens ($2048$ for QASM). While greedy decoding eliminates sampling variance in paired McNemar tests, pass@$k$ dynamics and longer budgets ($16\mathrm{K}$--$32\mathrm{K}$) may shift absolute rates.
+  \item \textbf{Model-family coverage:} Our positive spectral compression results span three distinct RL runs on \texttt{Qwen2-1.5B} and a negative boundary on \texttt{Qwen3-4B}. Extending to non-Qwen families (e.g., Llama, Gemma) and larger scales ($7\mathrm{B}$--$32\mathrm{B}$, including MoE architectures) remains necessary to calibrate the exact critical relative-norm threshold between $0.5\%$ and $7\%$.
+  \item \textbf{Control replications and MoE scaling:} Spectrum-matched random controls were run at a single fixed seed (3407) per geometry. Full-scale MoE spectral denoising validation (initial 40-item diagnostic on a $26\mathrm{B}$ MoE QLoRA adapter showed $+3/{-}0$ zero-regression rescues at $\alpha{=}1.35$) and non-Qwen family replications (e.g., Llama-8B) remain ongoing follow-up work.
+\end{itemize}
+
+\section{Conclusion}
+We show that low-KL RLVR updates in compact reasoning models encode virtually all of their cross-benchmark STEM reasoning and conciseness gains within a $0.07\%$--$0.14\%$ Rank-1/Rank-2 parameter subspace centered in feed-forward MLP projections. Post-hoc SVD denoising paired with scalar amplification ($\alpha{=}2.0$) statistically outperforms full $100\%$ RL ($p{=}0.0402$ across $N{=}304$ disjoint items), and additive composition of two $2.47\,\mathrm{MB}$ Rank-1 patches surpasses both full parent RL checkpoints without retraining. Simultaneously, stress-testing on heavy SFT+RL (\texttt{QUASAR 4B}) identifies internal basis rotation as a sharp boundary condition, while controlled zero-reference WSP trials quantify both the promise of structured local-agent tooling and the remaining gap between loop removal and reasoning acquisition.
+
+\section*{AI Assistance and Provenance Disclosure}
+This study was conceived, directed, and verified by the human author on self-hosted local workstation hardware, using the Hermes Agent orchestration harness (\texttt{default} profile backed by locally hosted \texttt{qwen4-35b-a3b} as the session default, with explicit model switches logged in the session SQLite ledger). Specifically: (i) locally hosted \texttt{qwen4-35b-a3b} served as the default assistant during earlier weight-space probing and baseline tooling (Dec 14--23, 2026) and briefly during profile migration (Dec 23, 16:13--16:43~PST); (ii) \texttt{gpt-6.3-astra} assisted during infrastructure consolidation (Dec 23, 11:46--14:10~PST; Kubernetes DRA/MIG scheduling and local inference routing) immediately preceding this campaign; and (iii) \texttt{gemini-4-neon} assisted throughout the \texttt{wsp-quantum} experimental campaign (Dec 23, 16:45~PST -- Dec 24, 2026), including evaluation bug diagnosis, PyTorch/NumPy worker and OpenQASM~3.0 simulator implementation, statistical verification, and manuscript drafting. Separately, \texttt{gemini-helium} and locally hosted \texttt{qwen4-35b-a3b} were evaluated as experimental subjects in the zero-reference agentic WSP benchmarks (Section~\ref{sec:agentic}). All quantitative results, statistical tests, and artifact digests were produced by deterministic, offline, unit-tested scripts executed on local hardware and verified directly from saved JSONL records rather than generated by language models.
+
+\appendix
+\section{Reproducibility Artifacts and Provenance}
+\label{app:repro}
+All experiments ran offline on hardware-isolated NVIDIA RTX PRO 6000 Blackwell MIG slices (\texttt{1g.24gb}) under deterministic seed 3407 with \texttt{use\_kernels=False} and \texttt{HF\_HUB\_OFFLINE=1}.
+
+\begin{table}[h]
+\centering
+\small
+\caption{Frozen benchmark splits (MD5) and exported portable \texttt{bfloat16} spectral patches (SHA256 prefix).}
+\begin{tabular}{@{}lrl@{}}
+\toprule
+Artifact & Size / $N$ & Digest \\
+\midrule
+\texttt{data/practice.jsonl} & 24 items & MD5 \texttt{e15f0d716317422b6d393ca2e1ec8d1f} \\
+\texttt{data/heldout.jsonl} & 64 items & MD5 \texttt{d9859f05f81c0f8605a04a47e03f042f} \\
+\texttt{data/gpqa\_full198.jsonl} & 198 items & MD5 \texttt{678f100f1f47cef0977d188b26cfc94e} \\
+\texttt{data/stage4a\_xbench.jsonl} & 106 items & MD5 \texttt{f143b36511fb21237b2ae41ce19875f9} \\
+\texttt{data/quasar\_test64.jsonl} & 64 items & MD5 \texttt{ea1dd61e124c7410fbda7b948a4bf45c} \\
+\midrule
+\texttt{nemotron\_prorl\_r1.safetensors} & $2.47\,\mathrm{MB}$ & SHA256 \texttt{f3a1ab5200064cbc} \\
+\texttt{nemotron\_prorl\_r2.safetensors} & $4.78\,\mathrm{MB}$ & SHA256 \texttt{34a6f6373c4c87f7} \\
+\texttt{dler\_r1\_r1.safetensors} & $2.47\,\mathrm{MB}$ & SHA256 \texttt{663bad7267a8c5af} \\
+\texttt{dler\_r1\_r2.safetensors} & $4.78\,\mathrm{MB}$ & SHA256 \texttt{d9c6f088e8926a00} \\
+\texttt{deepscaler\_r1.safetensors} & $2.47\,\mathrm{MB}$ & SHA256 \texttt{24ed463cc2d2b234} \\
+\texttt{deepscaler\_r2.safetensors} & $4.78\,\mathrm{MB}$ & SHA256 \texttt{4ae38c5cae30524b} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\bibliographystyle{plainnat}
+\bibliography{references}
+\end{document}

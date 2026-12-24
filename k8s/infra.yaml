@@ -1,0 +1,31 @@
+apiVersion: resource.k8s.io/v1
+kind: ResourceClaimTemplate
+metadata:
+  name: wsp-mig-1g24gb
+  namespace: wsp-experiments
+spec:
+  metadata: {}
+  spec:
+    devices:
+      requests:
+        - name: gpu
+          exactly:
+            allocationMode: ExactCount
+            count: 1
+            deviceClassName: mig.nvidia.com
+            selectors:
+              - cel:
+                  expression: device.attributes["gpu.nvidia.com"].profile == "1g.24gb"
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: wsp-work
+  namespace: wsp-experiments
+spec:
+  accessModes:
+    - ReadWriteOnce
+  storageClassName: nfs-nvme
+  resources:
+    requests:
+      storage: 30Gi
