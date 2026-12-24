@@ -1,0 +1,255 @@
+{
+  "ood_results": [
+    {
+      "arm": "base_deepseek_1.5b",
+      "n": 103,
+      "passed": 57,
+      "acc": 0.5534,
+      "hit_max": 31,
+      "closed_think": 77,
+      "median_tokens": 1018,
+      "wall_s": 269.7,
+      "by_source": {
+        "HumanEval": {
+          "n": 40,
+          "passed": 18,
+          "acc": 0.45,
+          "hit_max": 21,
+          "median_tokens": 2048
+        },
+        "IFEval": {
+          "n": 39,
+          "passed": 19,
+          "acc": 0.4872,
+          "hit_max": 10,
+          "median_tokens": 785
+        },
+        "JSON-ToolCall": {
+          "n": 24,
+          "passed": 20,
+          "acc": 0.8333,
+          "hit_max": 0,
+          "median_tokens": 374
+        }
+      }
+    },
+    {
+      "arm": "graft_r2_a2.0",
+      "n": 103,
+      "passed": 34,
+      "acc": 0.3301,
+      "hit_max": 42,
+      "closed_think": 62,
+      "median_tokens": 1093,
+      "wall_s": 275.6,
+      "by_source": {
+        "HumanEval": {
+          "n": 40,
+          "passed": 1,
+          "acc": 0.025,
+          "hit_max": 39,
+          "median_tokens": 2048
+        },
+        "IFEval": {
+          "n": 39,
+          "passed": 20,
+          "acc": 0.5128,
+          "hit_max": 1,
+          "median_tokens": 679
+        },
+        "JSON-ToolCall": {
+          "n": 24,
+          "passed": 13,
+          "acc": 0.5417,
+          "hit_max": 2,
+          "median_tokens": 566
+        }
+      },
+      "paired_vs_base": {
+        "rescues": 8,
+        "regressions": 31,
+        "net": -23,
+        "mcnemar_p": 0.000294
+      }
+    },
+    {
+      "arm": "compose_nem_r1_1.2_plus_dler_r1_1.0",
+      "n": 103,
+      "passed": 50,
+      "acc": 0.4854,
+      "hit_max": 28,
+      "closed_think": 76,
+      "median_tokens": 717,
+      "wall_s": 229.7,
+      "by_source": {
+        "HumanEval": {
+          "n": 40,
+          "passed": 12,
+          "acc": 0.3,
+          "hit_max": 28,
+          "median_tokens": 2048
+        },
+        "IFEval": {
+          "n": 39,
+          "passed": 18,
+          "acc": 0.4615,
+          "hit_max": 0,
+          "median_tokens": 578
+        },
+        "JSON-ToolCall": {
+          "n": 24,
+          "passed": 20,
+          "acc": 0.8333,
+          "hit_max": 0,
+          "median_tokens": 291
+        }
+      },
+      "paired_vs_base": {
+        "rescues": 8,
+        "regressions": 15,
+        "net": -7,
+        "mcnemar_p": 0.21004
+      }
+    },
+    {
+      "arm": "ref_nemotron_1.5b",
+      "n": 103,
+      "passed": 57,
+      "acc": 0.5534,
+      "hit_max": 36,
+      "closed_think": 72,
+      "median_tokens": 629,
+      "wall_s": 241.9,
+      "by_source": {
+        "HumanEval": {
+          "n": 40,
+          "passed": 5,
+          "acc": 0.125,
+          "hit_max": 36,
+          "median_tokens": 2048
+        },
+        "IFEval": {
+          "n": 39,
+          "passed": 32,
+          "acc": 0.8205,
+          "hit_max": 0,
+          "median_tokens": 445
+        },
+        "JSON-ToolCall": {
+          "n": 24,
+          "passed": 20,
+          "acc": 0.8333,
+          "hit_max": 0,
+          "median_tokens": 391
+        }
+      },
+      "paired_vs_base": {
+        "rescues": 20,
+        "regressions": 20,
+        "net": 0,
+        "mcnemar_p": 1.0
+      }
+    },
+    {
+      "arm": "ref_dler_1.5b",
+      "n": 103,
+      "passed": 58,
+      "acc": 0.5631,
+      "hit_max": 22,
+      "closed_think": 90,
+      "median_tokens": 805,
+      "wall_s": 240.9,
+      "by_source": {
+        "HumanEval": {
+          "n": 40,
+          "passed": 21,
+          "acc": 0.525,
+          "hit_max": 21,
+          "median_tokens": 2048
+        },
+        "IFEval": {
+          "n": 39,
+          "passed": 15,
+          "acc": 0.3846,
+          "hit_max": 1,
+          "median_tokens": 664
+        },
+        "JSON-ToolCall": {
+          "n": 24,
+          "passed": 22,
+          "acc": 0.9167,
+          "hit_max": 0,
+          "median_tokens": 320
+        }
+      },
+      "paired_vs_base": {
+        "rescues": 11,
+        "regressions": 10,
+        "net": 1,
+        "mcnemar_p": 1.0
+      }
+    }
+  ],
+  "quasar_causal": {
+    "basis_keys_count": 146,
+    "sample_basis_rel": {
+      "model.embed_tokens.weight": 0.04138,
+      "model.layers.0.self_attn.q_norm.weight": 0.00352,
+      "model.layers.0.self_attn.k_norm.weight": 0.00155,
+      "model.layers.0.input_layernorm.weight": 0.0527,
+      "model.layers.0.post_attention_layernorm.weight": 0.00813,
+      "model.layers.1.self_attn.q_norm.weight": 0.00116,
+      "model.layers.1.self_attn.k_norm.weight": 0.00066,
+      "model.layers.1.input_layernorm.weight": 0.04004,
+      "model.layers.1.post_attention_layernorm.weight": 0.00198,
+      "model.layers.2.self_attn.q_norm.weight": 0.00131
+    },
+    "results": [
+      {
+        "name": "quasar_embed_norm_only",
+        "n": 64,
+        "valid_qasm_rate": 0.1094,
+        "valid_qasm_n": 7,
+        "srev_pass_rate": 0.0156,
+        "srev_pass_n": 1,
+        "mean_approx_ratio": 0.0582,
+        "median_tokens": 1608,
+        "wall_s": 698.8
+      },
+      {
+        "name": "quasar_r2_plus_embed_norm",
+        "n": 64,
+        "valid_qasm_rate": 0.0,
+        "valid_qasm_n": 0,
+        "srev_pass_rate": 0.0,
+        "srev_pass_n": 0,
+        "mean_approx_ratio": 0.0,
+        "median_tokens": 36,
+        "wall_s": 271.0
+      },
+      {
+        "name": "quasar_r8_plus_embed_norm",
+        "n": 64,
+        "valid_qasm_rate": 0.0,
+        "valid_qasm_n": 0,
+        "srev_pass_rate": 0.0,
+        "srev_pass_n": 0,
+        "mean_approx_ratio": 0.0,
+        "median_tokens": 36,
+        "wall_s": 111.0
+      },
+      {
+        "name": "quasar_r64_plus_embed_norm",
+        "n": 64,
+        "valid_qasm_rate": 0.0,
+        "valid_qasm_n": 0,
+        "srev_pass_rate": 0.0,
+        "srev_pass_n": 0,
+        "mean_approx_ratio": 0.0,
+        "median_tokens": 2048,
+        "wall_s": 673.5
+      }
+    ]
+  },
+  "exported_dir": "./work/exported/DeepSeek-R1-1.5B-Spectral-NemDLER-R1"
+}
