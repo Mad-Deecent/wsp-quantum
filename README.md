@@ -60,10 +60,12 @@ spectral subspaces of that delta can stand in for the full checkpoint.
   DeepSeek-Prover-V2-7B (Lean 4, a true RL pair in a third family); optional
   Apache-2.0 Goedel-Prover-V2-8B replication.
 - **LoRA-space spectral denoising diagnostics** (26B MoE QLoRA adapter, 40-item
-  diagnostic slice): Rank-2 truncation + mild amplification currently nets +8/−0
-  zero-regression rescues vs +3/−0 for full-rank amplification — early evidence the
-  low-rank law holds in adapter space. Caveats on the record: the two arms differ in α
-  (not a clean controlled pair), and the Rank-4 arm is still in flight.
+  diagnostic slice) — complete, all three arms banked: Rank-2 + α=1.5 nets +8/−0
+  (acc 0.40), full-rank + α=1.35 nets +3/−0 (0.275), and Rank-4 + α=1.5 is a wash
+  (+2/−2, the diagnostic's first regressions; acc 0.20 = base level). The rank
+  response is non-monotonic with an optimum near rank 2 — directionally consistent
+  with the full-model boundary law, but α×rank is uncrossed and n=40 is a diagnostic
+  slice. Per-arm records ship as `results/spectral_diag40_summary.json`.
 - **Tradeoff mapping:** bounding cross-domain degradation (rank × α × module scope)
   and testing whether gradient-based repair (domain-targeted LoRA) can recover
   degraded capabilities without undoing the spectral gain.
