@@ -234,6 +234,7 @@ All experiments ran offline on hardware-isolated NVIDIA RTX PRO 6000 Blackwell M
 | `data/gpqa_full198.jsonl` | 198 items | MD5 `678f100f1f47cef0977d188b26cfc94e` |
 | `data/stage4a_xbench.jsonl` | 106 items | MD5 `f143b36511fb21237b2ae41ce19875f9` |
 | `data/quasar_test64.jsonl` | 64 items | MD5 `ea1dd61e124c7410fbda7b948a4bf45c` |
+| `data/ood_suite.jsonl` | 103 items | MD5 `93f872abff1366b8f10184bb760ee0c6` |
 | `nemotron_prorl_r1.safetensors` | 2.47 MB | SHA256 `f3a1ab5200064cbc` |
 | `nemotron_prorl_r2.safetensors` | 4.78 MB | SHA256 `34a6f6373c4c87f7` |
 | `dler_r1_r1.safetensors` | 2.47 MB | SHA256 `663bad7267a8c5af` |
