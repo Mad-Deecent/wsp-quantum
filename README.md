@@ -22,6 +22,12 @@ spectral subspaces of that delta can stand in for the full checkpoint.
 > _Last updated: 2026-12-24. Track changes via the commit history and the `results/`
 > directory; the paper (`paper/preprint.md`, `paper/main.tex`) is updated in lockstep._
 
+## Timeline & regime
+
+- **Origin:** WSP identification probes (kernel-assisted weight-edit feasibility), mid-December 2026 (~Dec 15–16).
+- **Current regime:** began **December 23, 2026**, on homelab serving/training infrastructure finalized that day: model catalogue, capability-based DRA GPU profiles, Dynamo/vLLM serving behind Agent Router. Every stage and result reported here was produced on that stack from that date forward.
+- **Comparability** comes from the frozen ruler and per-run regime records (`STATUS.md` / `NOW.md`), not elapsed time.
+
 ## What's here
 
 | Path | Contents |

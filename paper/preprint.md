@@ -4,6 +4,8 @@
 *Independent Systems Research — Preprint Draft (December 24, 2026)*  
 *(LaTeX arXiv source + BibTeX: `paper/main.tex`, `paper/references.bib`)*
 
+*Regime: the experiments reported here began December 23, 2026, on homelab serving and training infrastructure finalized that day (model catalogue, capability-based DRA profiles, Dynamo/vLLM serving behind Agent Router); the program's conceptual origin (WSP identification probes) dates to mid-December 2026. Per-run regime and ruler records are archived alongside each stage.*
+
 ---
 
 ## Abstract
