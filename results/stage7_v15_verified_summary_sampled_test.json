@@ -1,0 +1,368 @@
+{
+  "experiment": "stage7_v15_sampled_pass_at_4",
+  "model_pair": "DeepSeek-Prover-V1.5-SFT -> DeepSeek-Prover-V1.5-RL",
+  "split": "miniF2F-test",
+  "n_items": 244,
+  "k_samples": 4,
+  "temperature": 0.6,
+  "top_p": 0.95,
+  "max_new_tok": 1024,
+  "seed": 3407,
+  "verifier": "local minif2f_verifier.py (Lean v4.9.0, Mathlib v4.9.0, maxHeartbeats=200000, timeout_s=60, #print axioms gate)",
+  "inputs_untouched": true,
+  "input_sha256_before": "5eedbd2c3268cd84072f9fa496aa166c69987bf54b0f982d979f3c2ac4331dd4",
+  "input_sha256_after": "5eedbd2c3268cd84072f9fa496aa166c69987bf54b0f982d979f3c2ac4331dd4",
+  "bad_axioms_total_on_valid": 0,
+  "note": "Uniform local Lean v4.9.0 backend across all 5 arms (earlier partial fanout attempt quarantined due to client id-suffix bug breaking #print axioms). randctrl_all30_r8 is rank-8 (0.271% eff. params), half the rank of graft_all30_r16 (0.542%).",
+  "arms": {
+    "sft_ref": {
+      "n_items": 244,
+      "k_samples": 4,
+      "n_samples": 976,
+      "valid_samples": 330,
+      "avg_at_4": 0.338115,
+      "pass_at_4_count": 106,
+      "pass_at_4": 0.434426,
+      "solved_count_dist_0_to_4": [
+        138,
+        16,
+        9,
+        28,
+        53
+      ],
+      "bad_axioms_on_valid": 0,
+      "bad_axioms_reason": 0,
+      "forbidden_token": 3,
+      "timeouts_60s": 4,
+      "hit_eos": 964,
+      "hit_max": 12,
+      "median_tokens": 61.0,
+      "edited_frac": 0.0,
+      "gen_wall_s": 876.5,
+      "pass_at_4_mcnemar_vs": {
+        "randctrl_all30_r8": {
+          "n_paired": 244,
+          "rescues": 8,
+          "regressions": 7,
+          "net": 1,
+          "mcnemar_p": 1.0
+        },
+        "rl_ref": {
+          "n_paired": 244,
+          "rescues": 7,
+          "regressions": 11,
+          "net": -4,
+          "mcnemar_p": 0.480682
+        }
+      },
+      "avg_at_4_paired_vs": {
+        "randctrl_all30_r8": {
+          "n_items": 244,
+          "n_samples": 976,
+          "delta_valid": -3,
+          "delta_pp": -0.307,
+          "items_up": 27,
+          "items_down": 31,
+          "sign_p": 0.694004,
+          "paired_perm_p_20k": 0.846258
+        },
+        "rl_ref": {
+          "n_items": 244,
+          "n_samples": 976,
+          "delta_valid": -36,
+          "delta_pp": -3.689,
+          "items_up": 23,
+          "items_down": 40,
+          "sign_p": 0.042957,
+          "paired_perm_p_20k": 0.011749
+        }
+      }
+    },
+    "graft_all30_r1": {
+      "n_items": 244,
+      "k_samples": 4,
+      "n_samples": 976,
+      "valid_samples": 331,
+      "avg_at_4": 0.339139,
+      "pass_at_4_count": 109,
+      "pass_at_4": 0.446721,
+      "solved_count_dist_0_to_4": [
+        135,
+        16,
+        20,
+        17,
+        56
+      ],
+      "bad_axioms_on_valid": 0,
+      "bad_axioms_reason": 0,
+      "forbidden_token": 0,
+      "timeouts_60s": 4,
+      "hit_eos": 967,
+      "hit_max": 9,
+      "median_tokens": 69.0,
+      "edited_frac": 0.000339,
+      "gen_wall_s": 849.6,
+      "pass_at_4_mcnemar_vs": {
+        "sft_ref": {
+          "n_paired": 244,
+          "rescues": 8,
+          "regressions": 5,
+          "net": 3,
+          "mcnemar_p": 0.581055
+        },
+        "randctrl_all30_r8": {
+          "n_paired": 244,
+          "rescues": 7,
+          "regressions": 3,
+          "net": 4,
+          "mcnemar_p": 0.34375
+        },
+        "rl_ref": {
+          "n_paired": 244,
+          "rescues": 7,
+          "regressions": 8,
+          "net": -1,
+          "mcnemar_p": 1.0
+        }
+      },
+      "avg_at_4_paired_vs": {
+        "sft_ref": {
+          "n_items": 244,
+          "n_samples": 976,
+          "delta_valid": 1,
+          "delta_pp": 0.102,
+          "items_up": 32,
+          "items_down": 26,
+          "sign_p": 0.511842,
+          "paired_perm_p_20k": 1.0
+        },
+        "randctrl_all30_r8": {
+          "n_items": 244,
+          "n_samples": 976,
+          "delta_valid": -2,
+          "delta_pp": -0.205,
+          "items_up": 23,
+          "items_down": 27,
+          "sign_p": 0.671811,
+          "paired_perm_p_20k": 0.918254
+        },
+        "rl_ref": {
+          "n_items": 244,
+          "n_samples": 976,
+          "delta_valid": -35,
+          "delta_pp": -3.586,
+          "items_up": 22,
+          "items_down": 39,
+          "sign_p": 0.039617,
+          "paired_perm_p_20k": 0.013649
+        }
+      }
+    },
+    "graft_all30_r16": {
+      "n_items": 244,
+      "k_samples": 4,
+      "n_samples": 976,
+      "valid_samples": 360,
+      "avg_at_4": 0.368852,
+      "pass_at_4_count": 112,
+      "pass_at_4": 0.459016,
+      "solved_count_dist_0_to_4": [
+        132,
+        12,
+        15,
+        22,
+        63
+      ],
+      "bad_axioms_on_valid": 0,
+      "bad_axioms_reason": 0,
+      "forbidden_token": 1,
+      "timeouts_60s": 4,
+      "hit_eos": 963,
+      "hit_max": 13,
+      "median_tokens": 77.0,
+      "edited_frac": 0.005424,
+      "gen_wall_s": 1000.0,
+      "pass_at_4_mcnemar_vs": {
+        "sft_ref": {
+          "n_paired": 244,
+          "rescues": 9,
+          "regressions": 3,
+          "net": 6,
+          "mcnemar_p": 0.145996
+        },
+        "randctrl_all30_r8": {
+          "n_paired": 244,
+          "rescues": 10,
+          "regressions": 3,
+          "net": 7,
+          "mcnemar_p": 0.092285
+        },
+        "rl_ref": {
+          "n_paired": 244,
+          "rescues": 8,
+          "regressions": 6,
+          "net": 2,
+          "mcnemar_p": 0.790527
+        }
+      },
+      "avg_at_4_paired_vs": {
+        "sft_ref": {
+          "n_items": 244,
+          "n_samples": 976,
+          "delta_valid": 30,
+          "delta_pp": 3.074,
+          "items_up": 38,
+          "items_down": 19,
+          "sign_p": 0.016348,
+          "paired_perm_p_20k": 0.011849
+        },
+        "randctrl_all30_r8": {
+          "n_items": 244,
+          "n_samples": 976,
+          "delta_valid": 27,
+          "delta_pp": 2.766,
+          "items_up": 34,
+          "items_down": 17,
+          "sign_p": 0.024093,
+          "paired_perm_p_20k": 0.017149
+        },
+        "rl_ref": {
+          "n_items": 244,
+          "n_samples": 976,
+          "delta_valid": -6,
+          "delta_pp": -0.615,
+          "items_up": 22,
+          "items_down": 29,
+          "sign_p": 0.401062,
+          "paired_perm_p_20k": 0.637918
+        }
+      }
+    },
+    "randctrl_all30_r8": {
+      "n_items": 244,
+      "k_samples": 4,
+      "n_samples": 976,
+      "valid_samples": 333,
+      "avg_at_4": 0.341189,
+      "pass_at_4_count": 105,
+      "pass_at_4": 0.430328,
+      "solved_count_dist_0_to_4": [
+        139,
+        15,
+        10,
+        22,
+        58
+      ],
+      "bad_axioms_on_valid": 0,
+      "bad_axioms_reason": 0,
+      "forbidden_token": 0,
+      "timeouts_60s": 4,
+      "hit_eos": 968,
+      "hit_max": 8,
+      "median_tokens": 63.0,
+      "edited_frac": 0.002712,
+      "gen_wall_s": 864.6,
+      "pass_at_4_mcnemar_vs": {
+        "sft_ref": {
+          "n_paired": 244,
+          "rescues": 7,
+          "regressions": 8,
+          "net": -1,
+          "mcnemar_p": 1.0
+        },
+        "rl_ref": {
+          "n_paired": 244,
+          "rescues": 7,
+          "regressions": 12,
+          "net": -5,
+          "mcnemar_p": 0.359283
+        }
+      },
+      "avg_at_4_paired_vs": {
+        "sft_ref": {
+          "n_items": 244,
+          "n_samples": 976,
+          "delta_valid": 3,
+          "delta_pp": 0.307,
+          "items_up": 31,
+          "items_down": 27,
+          "sign_p": 0.694004,
+          "paired_perm_p_20k": 0.846258
+        },
+        "rl_ref": {
+          "n_items": 244,
+          "n_samples": 976,
+          "delta_valid": -33,
+          "delta_pp": -3.381,
+          "items_up": 23,
+          "items_down": 39,
+          "sign_p": 0.055897,
+          "paired_perm_p_20k": 0.0099
+        }
+      }
+    },
+    "rl_ref": {
+      "n_items": 244,
+      "k_samples": 4,
+      "n_samples": 976,
+      "valid_samples": 366,
+      "avg_at_4": 0.375,
+      "pass_at_4_count": 110,
+      "pass_at_4": 0.45082,
+      "solved_count_dist_0_to_4": [
+        134,
+        10,
+        10,
+        24,
+        66
+      ],
+      "bad_axioms_on_valid": 0,
+      "bad_axioms_reason": 0,
+      "forbidden_token": 0,
+      "timeouts_60s": 7,
+      "hit_eos": 967,
+      "hit_max": 9,
+      "median_tokens": 86.0,
+      "edited_frac": 1.0,
+      "gen_wall_s": 980.7,
+      "pass_at_4_mcnemar_vs": {
+        "sft_ref": {
+          "n_paired": 244,
+          "rescues": 11,
+          "regressions": 7,
+          "net": 4,
+          "mcnemar_p": 0.480682
+        },
+        "randctrl_all30_r8": {
+          "n_paired": 244,
+          "rescues": 12,
+          "regressions": 7,
+          "net": 5,
+          "mcnemar_p": 0.359283
+        }
+      },
+      "avg_at_4_paired_vs": {
+        "sft_ref": {
+          "n_items": 244,
+          "n_samples": 976,
+          "delta_valid": 36,
+          "delta_pp": 3.689,
+          "items_up": 40,
+          "items_down": 23,
+          "sign_p": 0.042957,
+          "paired_perm_p_20k": 0.011749
+        },
+        "randctrl_all30_r8": {
+          "n_items": 244,
+          "n_samples": 976,
+          "delta_valid": 33,
+          "delta_pp": 3.381,
+          "items_up": 39,
+          "items_down": 23,
+          "sign_p": 0.055897,
+          "paired_perm_p_20k": 0.0099
+        }
+      }
+    }
+  }
+}
