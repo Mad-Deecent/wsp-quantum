@@ -1,0 +1,109 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: wsp-quantum-track-b1-verification
+  namespace: wsp-experiments
+  labels: {app: wsp-quantum-track-b1-verification}
+spec:
+  backoffLimit: 0
+  activeDeadlineSeconds: 28800
+  ttlSecondsAfterFinished: 86400
+  template:
+    metadata:
+      labels: {app: wsp-quantum-track-b1-verification}
+    spec:
+      restartPolicy: Never
+      serviceAccountName: research
+      nodeSelector: {kubernetes.io/hostname: <gpu-node>}
+      tolerations:
+        - {key: nvidia.com/gpu, operator: Exists, effect: NoSchedule}
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 1000
+        runAsGroup: 1000
+        fsGroup: 1000
+        fsGroupChangePolicy: OnRootMismatch
+        seccompProfile: {type: RuntimeDefault}
+      containers:
+        - name: worker
+          image: docker.io/unsloth/unsloth@sha256:16383ed66066efe49cf1523f5b15c0effaeabd7fa6c4690c9c6f9f4910dedafe
+          command: ["/bin/bash", "-c"]
+          args:
+            - |
+              set -euo pipefail
+              PY=/opt/unsloth-venv/bin/python
+              echo "=== TRACK B.1 VERIFICATION START $(date -u +%FT%TZ) ==="
+              mkdir -p /work/track_b1 /work/tmp
+
+              # [1/4] Synthetic CLI unit tests (real subprocesses against wsp_patch.py)
+              echo "[1/4] Synthetic CLI unit tests..."
+              "$PY" -u /code/track_b1_synthetic_test.py
+
+              # [2/4] Census pair 1 -- own python process; RAM frees when it exits
+              echo "[2/4] census pair 1: Qwen2.5-7B -> Open-Reasoner-Zero-7B ..."
+              "$PY" -u /code/wsp_patch.py census \
+                /work/models/Qwen2.5-7B \
+                /work/models/Open-Reasoner-Zero-7B \
+                --svd \
+                -o /work/track_b1/census_pair1_qwen25_to_orz.json
+
+              # [3/4] Census pair 2 -- separate process, so pair 1 memory is already freed
+              echo "[3/4] census pair 2: Qwen2.5-7B -> Qwen-2.5-7B-SimpleRL-Zoo ..."
+              "$PY" -u /code/wsp_patch.py census \
+                /work/models/Qwen2.5-7B \
+                /work/models/Qwen-2.5-7B-SimpleRL-Zoo \
+                --svd \
+                -o /work/track_b1/census_pair2_qwen25_to_simplerlzoo.json
+
+              # [4/4] Attach PII-scrubbed infra_profile to both JSONs + write summary
+              echo "[4/4] Attaching infra_profile + writing summary..."
+              "$PY" -u /code/attach_infra_profile.py
+              "$PY" -u - <<'SUMMARY_EOF'
+              import json
+              from datetime import datetime, timezone
+              from pathlib import Path
+              d = Path("/work/track_b1")
+              def slim(c, pair, base, ref):
+                  cc = c.get("config_check", {})
+                  return {
+                      "pair": pair, "base_model": base, "ref_model": ref,
+                      "mean_rel_fro": c.get("mean_rel_fro"),
+                      "readiness": c.get("readiness"),
+                      "config_checked": cc.get("checked"),
+                      "config_mismatches": cc.get("mismatches"),
+                  }
+              summary = {
+                  "generated_at_utc": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+                  "job": "wsp-quantum-track-b1-verification",
+                  "pairs": [
+                      slim(json.loads((d / "census_pair1_qwen25_to_orz.json").read_text()),
+                           "qwen25_to_orz", "/work/models/Qwen2.5-7B", "/work/models/Open-Reasoner-Zero-7B"),
+                      slim(json.loads((d / "census_pair2_qwen25_to_simplerlzoo.json").read_text()),
+                           "qwen25_to_simplerlzoo", "/work/models/Qwen2.5-7B", "/work/models/Qwen-2.5-7B-SimpleRL-Zoo"),
+                  ],
+              }
+              (d / "census_summary.json").write_text(json.dumps(summary, indent=2) + "\n")
+              print("WROTE /work/track_b1/census_summary.json")
+              SUMMARY_EOF
+
+              echo "=== TRACK B.1 VERIFICATION COMPLETE $(date -u +%FT%TZ) ==="
+              ls -lh /work/track_b1/
+          env:
+            - {name: HF_HOME, value: /work/hf}
+            - {name: HF_HUB_OFFLINE, value: "1"}
+            - {name: TRANSFORMERS_OFFLINE, value: "1"}
+            - {name: TMPDIR, value: /work/tmp}
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities: {drop: ["ALL"]}
+          resources:
+            requests: {cpu: "4", memory: 32Gi, ephemeral-storage: 512Mi}
+            limits: {cpu: "12", memory: 96Gi, ephemeral-storage: 4Gi}
+          volumeMounts:
+            - {name: code, mountPath: /code, readOnly: true}
+            - {name: work, mountPath: /work}
+      volumes:
+        - name: code
+          configMap: {name: wsp-track-b1-code}
+        - name: work
+          persistentVolumeClaim: {claimName: wsp-work}

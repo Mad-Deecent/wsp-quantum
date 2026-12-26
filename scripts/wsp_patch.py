@@ -206,11 +206,13 @@ def _extract_patch_tensors(base_sd: dict, ref_sd: dict, scope: str, rank: int | 
             if is_randctrl:
                 raise ValueError("--complement invalid for randctrl")
             recon = d - (Us * Ss) @ Vhs
-            out[f"{k}::full"] = recon.to(torch.bfloat16)
+            out[f"{k}::full"] = recon.to(torch.bfloat16).contiguous()
             edited += d.numel()
         else:
-            out[f"{k}::US"] = (Us * Ss).to(torch.bfloat16)
-            out[f"{k}::Vh"] = Vhs.to(torch.bfloat16)
+            # Slices/transposes of SVD factors (incl. randctrl qV.T) are
+            # non-contiguous views; pack before safetensors save_file().
+            out[f"{k}::US"] = (Us * Ss).to(torch.bfloat16).contiguous()
+            out[f"{k}::Vh"] = Vhs.to(torch.bfloat16).contiguous()
             edited += Us.numel() + Vhs.numel()
     return out, edited
 
@@ -310,7 +312,7 @@ def _cmd_apply(args: argparse.Namespace) -> None:
             bsd[k] = (bsd[k].float() + args.alpha * d).to(bsd[k].dtype)
     out_p = Path(args.output)
     out_p.parent.mkdir(parents=True, exist_ok=True)
-    save_file(bsd, str(out_p))
+    save_file({k: v.contiguous() for k, v in bsd.items()}, str(out_p))
     print(f"APPLIED {len(deltas)} deltas (alpha={args.alpha}) -> {out_p}")
 
 
@@ -344,7 +346,7 @@ def _cmd_compose(args: argparse.Namespace) -> None:
             bsd[k] = (bsd[k].float() + d).to(bsd[k].dtype)
     out_p = Path(args.output)
     out_p.parent.mkdir(parents=True, exist_ok=True)
-    save_file(bsd, str(out_p))
+    save_file({k: v.contiguous() for k, v in bsd.items()}, str(out_p))
     print(f"COMPOSED {len(dlist)} patches via op={args.op} ({len(merged)} keys) -> {out_p}")
 
 

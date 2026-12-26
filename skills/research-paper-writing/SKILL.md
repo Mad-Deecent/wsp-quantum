@@ -127,6 +127,7 @@ workspace/
 
 ```bash
 git init  # if not already
+# Skip `git remote add origin` for clean-clone-published repos (see public-research-publishing/SKILL.md)
 git remote add origin <repo-url>
 git checkout -b paper-draft  # or main
 ```

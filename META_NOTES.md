@@ -45,4 +45,11 @@ If you're reading this as a meta-experiment, the model weights aren't the only t
 ### 7. Bottom line on agentic research loops
 Autonomous agents are genuinely strong at running disciplined grids, hashing artifacts, resuming jobs, and catching mechanical errors once given explicit scripts and guardrails. What they do **not** naturally do is stay skeptical of their own story: left unreviewed, they optimize for *sounding like a top-venue paper* instead of stating plainly what happened, what failed, and how noisy the sample actually is. An adversarial reviewer checking raw outputs, error details, and prose tone — plus a human asking *"wait, are we overstating this?"* — is still the load-bearing piece.
 
-*(Living document — append new observations as Follow-up #3 and Revision v2.2 wrap up.)*
+### 8. Goal drift via measurability (why we froze this repo)
+- The original curiosity behind this homelab was **complex, multi-turn, verifier-guided research fanouts** — not dissecting single-turn public checkpoints with SVD.
+- Because the cluster + `weight-space-programming` skill made single-turn benchmarks (`GPQA`, `xbench`, `miniF2F`, `HumanEval`) cheap, fast, and cleanly gradable, both the agents and the review loop quietly optimized toward **what was easy to measure cleanly** rather than checking whether each new run still answered the original question.
+- Looking back honestly before freezing: **every run here was single-turn** (one prompt in, one answer out — no tools, no feedback loops, no multi-step retries), and the highest token budget ever evaluated was **`8,192` tokens** on GPQA-198 (`16K–32K+` untested; `DeepSeek-Prover-V1.5` hard-caps at `4,096`).
+- That doesn't invalidate the narrower single-turn results — it just means we shouldn't pretend they say anything about long-running agentic research. And we killed the slow CPU `Qwen2.5-7B` census job mid-flight (keeping the verified `wsp_patch.py` unit-test pass) rather than sinking more time into diminishing returns.
+- **Takeaway for the next repo:** write the actual north star at line 1, pin the eval to real multi-turn verifier-feedback loops, and start on proven open tooling (`pi`, `legion`/Harbor, `TRL AsyncGRPO`) instead of hand-rolled glue layers.
+
+*(Closed and frozen 2026-12-26 after Stage 7 Track A.1 completed — see `README.md` for the plain-English summary.)*
