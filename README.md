@@ -29,6 +29,7 @@ It's also a bit of a meta-experiment: giving my local AIs an objective and infra
 |---|---|
 | `paper/` | Preprint (`preprint.md`; LaTeX `main.tex`) + `references.bib` |
 | `META_NOTES.md` | Unvarnished human field notes from the meta-experiment |
+| `skills/` | Anonymized agent skills used in this campaign (incl. the upstream paper-writing skill — see [skills/README.md](skills/README.md)) |
 | `data/` | Frozen benchmark splits — MD5-pinned in paper Appendix A |
 | `results/` | Verified per-stage JSON summaries: the source of every paper number |
 | `scripts/` | Deterministic, offline experiment workers (eval, SVD, graft, stats) |

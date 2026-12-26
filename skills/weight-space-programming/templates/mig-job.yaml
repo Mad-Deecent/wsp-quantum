@@ -1,0 +1,63 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: __JOB_NAME__
+  namespace: __NAMESPACE__
+spec:
+  backoffLimit: 0
+  activeDeadlineSeconds: 5400
+  ttlSecondsAfterFinished: 86400
+  template:
+    spec:
+      restartPolicy: Never
+      serviceAccountName: __SERVICE_ACCOUNT__
+      nodeSelector:
+        kubernetes.io/hostname: <gpu-node>
+      tolerations:
+        - key: nvidia.com/gpu
+          operator: Exists
+          effect: NoSchedule
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 1000
+        runAsGroup: 1000
+        fsGroup: 1000
+        seccompProfile:
+          type: RuntimeDefault
+      resourceClaims:
+        - name: gpu
+          resourceClaimTemplateName: __CLAIM_TEMPLATE__
+      containers:
+        - name: worker
+          image: docker.io/unsloth/unsloth@sha256:16383ed66066efe49cf1523f5b15c0effaeabd7fa6c4690c9c6f9f4910dedafe
+          command: ["/opt/unsloth-venv/bin/python", "-u", "/code/__WORKER_SCRIPT__"]
+          env:
+            - {name: HF_HOME, value: /work/hf}
+            - {name: HF_HUB_OFFLINE, value: "1"}
+            - {name: TRANSFORMERS_OFFLINE, value: "1"}
+            - {name: TMPDIR, value: /work/tmp}
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop: ["ALL"]
+          resources:
+            claims: [{name: gpu}]
+            requests:
+              cpu: "2"
+              memory: 12Gi
+              ephemeral-storage: 512Mi
+            limits:
+              cpu: "6"
+              memory: 48Gi
+              ephemeral-storage: 4Gi
+          volumeMounts:
+            - {name: code, mountPath: /code, readOnly: true}
+            - {name: data, mountPath: /data, readOnly: true}
+            - {name: work, mountPath: /work}
+      volumes:
+        - name: code
+          configMap: {name: __CODE_CM__}
+        - name: data
+          configMap: {name: __DATA_CM__}
+        - name: work
+          persistentVolumeClaim: {claimName: __WORK_PVC__}

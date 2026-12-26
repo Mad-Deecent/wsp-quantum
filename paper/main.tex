@@ -41,7 +41,7 @@ Post-training with reinforcement learning with verifiable rewards (RLVR) has bec
   \item \textbf{Boundaries of weight-space editing:} Under what spectral regimes does low-rank grafting fail, and how does post-hoc RL subspace editing compare empirically to zero-reference agentic weight-space programming (WSP) \citep{takehi2026wsp}?
 \end{enumerate}
 
-We investigate these questions through a systematic, control-backed experimental campaign across four matched base--RL model pairs and four deterministic STEM benchmarks (GPQA-Diamond \citep{rein2023gpqa}, UGPhysics Quantum Mechanics \citep{xu2025ugphysics}, MATH-500 \citep{hendrycks2021math}, and OpenQASM~3.0 quantum circuit synthesis \citep{yu2025quasar}). All evaluations enforce strict left-padding token slicing, balanced final-\texttt{\textbackslash boxed\{\}} extraction, and exact two-sided McNemar tests on strictly disjoint item sets.
+We investigate these questions through a systematic, control-backed experimental campaign across five matched base--RL model pairs spanning three dense architectures (\texttt{Qwen2-1.5B}, \texttt{Qwen3-4B}, and \texttt{Llama-7B}) and eight deterministic evaluations (STEM: GPQA-Diamond \citep{rein2023gpqa}, UGPhysics Quantum Mechanics \citep{xu2025ugphysics}, MATH-500 \citep{hendrycks2021math}; OpenQASM~3.0 \citep{yu2025quasar}; Lean~4 \texttt{miniF2F-test} \citep{zheng2021minif2f}; and the $N{=}103$ OOD audit). All evaluations enforce strict left-padding token slicing, balanced final-\texttt{\textbackslash boxed\{\}} extraction, and exact two-sided McNemar tests on strictly disjoint item sets.
 
 Our primary findings are:
 \begin{itemize}
@@ -72,7 +72,7 @@ Given $M$ distinct RL checkpoints $\{W^{\mathrm{RL}, m}\}_{m=1}^M$ sharing the e
 To separate genuine mechanistic structure from generic weight perturbation or regularization effects, we construct \emph{singular-value-spectrum-matched random controls}. For each matrix $\Delta W_\ell$, we draw independent Gaussian matrices $G_U \in \mathbb{R}^{d_{\mathrm{out}} \times r}$ and $G_V \in \mathbb{R}^{d_{\mathrm{in}} \times r}$, compute thin QR factorizations $\tilde{U}_\ell = \mathrm{QR}(G_U)$ and $\tilde{V}_\ell = \mathrm{QR}(G_V)$, and apply $\Delta W_\ell^{\mathrm{rand}} = \alpha \tilde{U}_\ell \Sigma_{\ell, :r} \tilde{V}_\ell^\top$. This control preserves the exact layer-wise Frobenius norm and singular value spectrum $\Sigma_{\ell, :r}$ while randomizing left and right singular subspaces. For single-layer residual ablation experiments (Section~\ref{sec:agentic}), random directions are additionally Gram--Schmidt orthogonalized against the harvested contrastive loop vector.
 
 \subsection{Model Pairs and Benchmarks}
-We study four matched base--RL pairs across two dense architectures:
+We first study four matched base--RL pairs across two dense architectures (with the fifth pair, \texttt{DeepSeek-Prover-V1.5-SFT} $\to$ \texttt{RL} on \texttt{Llama-7B}, evaluated in Section~\ref{sec:stage7}):
 \begin{enumerate}
   \item \texttt{DeepSeek-R1-Distill-Qwen-1.5B} ($1.777\mathrm{B}$ parameters, 28 layers, $d{=}1536, d_{\mathrm{ff}}{=}8960$) \citep{guo2025deepseekr1} paired with:
   (a) \texttt{nvidia/Nemotron-Research-Reasoning-Qwen-1.5B} (ProRL \citep{liu2025prorl}),
@@ -167,13 +167,13 @@ Table~\ref{tab:n304} establishes two central results:
 \section{Cross-RL Replication, Zero-Retraining Composition, and the Basis-Rotation Boundary}
 \label{sec:cross}
 
-\subsection{Observed Spectral Regimes Across Four Matched RL Pairs}
+\subsection{Observed Spectral Regimes Across Four Early Matched Pairs}
 To test whether low-rank spectral denoising generalizes beyond ProRL, we evaluate three additional matched pairs: \texttt{DLER-R1-1.5B}, \texttt{DeepScaleR-1.5B}, and \texttt{QUASAR} (\texttt{Qwen3-4B}). Table~\ref{tab:spectral} juxtaposes their weight-delta spectral geometry against observed Rank-2 transfer outcomes.
 
 \begin{table}[t]
 \centering
 \small
-\caption{Spectral geometry of $\Delta W = W_{\mathrm{RL}} - W_0$ across four matched base--RL pairs and resulting low-rank transfer regime.}
+\caption{Spectral geometry of $\Delta W = W_{\mathrm{RL}} - W_0$ across the four \texttt{Qwen2}/\texttt{Qwen3} base--RL pairs and resulting low-rank transfer regime (fifth pair, \texttt{Llama-7B} \texttt{Prover-V1.5}, is in Section~\ref{sec:stage7}).}
 \label{tab:spectral}
 \begin{tabular}{@{}lrrrrl@{}}
 \toprule

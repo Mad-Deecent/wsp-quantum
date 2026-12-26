@@ -30,7 +30,7 @@ Post-training via reinforcement learning with verifiable rewards (RLVR) has beco
 2. **Denoising, amplification, and composition:** Can post-hoc low-rank spectral truncation and scaling ($\alpha > 1$) remove optimization noise from RLVR checkpoints, and can ultra-compact spectral patches from distinct RL objectives (e.g., prolonged STEM reasoning and length compression) be composed additively without retraining?
 3. **Boundaries of weight-space editing:** Under what spectral regimes does low-rank grafting fail, and how does post-hoc RL subspace editing compare empirically to zero-reference agentic weight-space programming (WSP) [6]?
 
-We investigate these questions through a controlled experimental study across four matched base–RL pairs and four deterministic scientific benchmarks (GPQA-Diamond [12], UGPhysics Quantum Mechanics [13], MATH-500 [14], and OpenQASM 3.0 quantum circuit synthesis [5]). All evaluations enforce strict left-padding token slicing, balanced final-`\boxed{}` extraction, and exact two-sided McNemar tests on strictly disjoint item sets.
+We investigate these questions through a controlled experimental study across five matched base–RL pairs spanning three dense architectures (`Qwen2-1.5B`, `Qwen3-4B`, and `Llama-7B`) and eight deterministic evaluations (STEM: GPQA-Diamond [12], UGPhysics Quantum Mechanics [13], MATH-500 [14]; OpenQASM 3.0 [5]; Lean 4 `miniF2F-test` [18]; and the $N=103$ OOD audit). All evaluations enforce strict left-padding token slicing, balanced final-`\boxed{}` extraction, and exact two-sided McNemar tests on strictly disjoint item sets.
 
 ---
 
@@ -54,7 +54,7 @@ To separate genuine mechanistic structure from generic weight perturbation or re
 
 ### 2.3 Model Pairs, Benchmarks, and Evaluation Hygiene
 
-We study four matched base–RL pairs across two dense architectures:
+We first study four matched base–RL pairs across two dense architectures (with the fifth pair, `DeepSeek-Prover-V1.5-SFT` $\to$ `RL` on `Llama-7B`, evaluated in Section 7):
 - **`DeepSeek-R1-Distill-Qwen-1.5B`** ($1.777\text{B}$ parameters, 28 layers, $d=1536, d_{\mathrm{ff}}=8960$) [1] paired with: (a) `nvidia/Nemotron-Research-Reasoning-Qwen-1.5B` (ProRL [2]), (b) `nvidia/DLER-R1-1.5B-Research` (DLER [3]), and (c) `agentica-org/DeepScaleR-1.5B-Preview` [4].
 - **`Qwen/Qwen3-4B-Instruct-2507`** ($4.022\text{B}$ parameters, 36 layers, $d=2560, d_{\mathrm{ff}}=9728$) paired with `Benyucong/rl_quantum_4b` (QUASAR [5]).
 
@@ -112,9 +112,9 @@ On GPQA-Diamond ($N=198$), Rank-2 accuracy rises monotonically through $\alpha=1
 
 ## 5. Cross-RL Replication, Zero-Retraining Composition, and the Basis-Rotation Boundary
 
-### 5.1 Observed Spectral Regimes Across Four Matched Pairs
+### 5.1 Observed Spectral Regimes Across Four Early Matched Pairs
 
-**Table 3.** *Weight-delta spectral geometry across all four matched base–RL pairs and corresponding Rank-2 transfer regime.*
+**Table 3.** *Weight-delta spectral geometry across the four `Qwen2`/`Qwen3` base–RL pairs and corresponding Rank-2 transfer regime (fifth pair, `Llama-7B` `Prover-V1.5`, is in Section 7).*
 
 | RL Checkpoint (Base) | Mean Rel. $\|\Delta W\|$ | Max Rel. | Top-1 $E$ | Top-2 $E$ | Rank-2 Transfer Outcome |
 |---|---:|---:|---:|---:|---|

@@ -7,7 +7,7 @@ Plain-English field notes from running `wsp-quantum` as an autonomous multi-agen
 ### 1. Agents drift into pretentious academic cosplay
 - Left to draft and revise freely, agents reflexively reach for grand-sounding academic framing: turning five matched pairs (three sharing *one* base checkpoint, one partial Lean 4 transfer, and one failure point) into a *"spectral compression law"*, *"compressibility boundary law"*, and *"regime law"*.
 - Small/noisy differences pick up inflated verbs: *"synergistic gains"* instead of additive composition, *"outperforms"* for a 1-item `N=64` difference (`+3/−1` vs. `+3/−2`), *"statistically significant denoising"* for an in-sample selected `p=0.0402` that is n.s. out-of-sample (`p=0.2266`) and n.s. at `8192` tokens (`p=0.1934`).
-- The agents didn't intend to deceive — they were pattern-matching the *style* of ML papers rather than calibrating claims to the sample size. Pushing back with *"is this actually a law, or just a pattern across 5 pairs?"* snaps the phrasing back to reality.
+- The agents didn't intend to deceive — they were pattern-matching the *style* of ML papers rather than calibrating claims to the sample size. Even more directly: we handed the agent an upstream MIT-licensed paper-writing skill (`skills/research-paper-writing/`, by Orchestra Research) whose default instruction is *"produce publication-ready ML/AI research papers targeting **NeurIPS, ICML, ICLR, ACL, AAAI, and COLM**."* Pushing back with *"is this actually a law, or just a pattern across 5 pairs?"* snaps the phrasing back to reality.
 
 ### 2. "Zombie claims" survive partial reframing
 - Updating an Abstract or Conclusion does **not** automatically clean up the rest of the manuscript.
@@ -36,7 +36,13 @@ Almost every shocking "0% collapse" we saw turned out to be plumbing until prove
 - Small quirks trigger huge overthinking loops: a display-layer redaction mask turning a hyphenated word into `***` sent the agent into multi-turn database forensics on clean files; not knowing a remote actor's payload contract triggered a 180-second whole-filesystem grep.
 - What fixed it in practice: **short post-compression anchors inside skill files**, **single-file timeboxed tickets** (especially behind a 61-second streaming proxy timeout), and **hard `--run-budget` / `--max-turns` caps**.
 
-### 6. Bottom line on agentic research loops
+### 6. The harness, skills, and memory system are first-class variables
+If you're reading this as a meta-experiment, the model weights aren't the only thing shaping how the agent behaved — **three scaffold choices mattered just as much**:
+- **Paper-writing skill (`skills/research-paper-writing/`):** upstream MIT-licensed skill by Orchestra Research whose default framing targets NeurIPS/ICML/ICLR, directly biasing the agent's prose toward grander claims than a 5-pair homelab study earns.
+- **Memory architecture:** the local research-lead agent ran with **Hermes native memory disabled**, relying primarily on the **Hermes Hindsight integration** for persistence. That likely narrowed which recall surfaces (e.g., pages and mental models) stayed live across long runs and context compactions — contributing directly to the post-compression forgetting patterns above.
+- **Transport & tool harness:** a ~61-second streaming cutoff behind the local router repeatedly aborted long multi-file/script generation turns until we switched to short single-file tickets with hard `--run-budget`/`--max-turns` caps.
+
+### 7. Bottom line on agentic research loops
 Autonomous agents are genuinely strong at running disciplined grids, hashing artifacts, resuming jobs, and catching mechanical errors once given explicit scripts and guardrails. What they do **not** naturally do is stay skeptical of their own story: left unreviewed, they optimize for *sounding like a top-venue paper* instead of stating plainly what happened, what failed, and how noisy the sample actually is. An adversarial reviewer checking raw outputs, error details, and prose tone — plus a human asking *"wait, are we overstating this?"* — is still the load-bearing piece.
 
 *(Living document — append new observations as Follow-up #3 and Revision v2.2 wrap up.)*
