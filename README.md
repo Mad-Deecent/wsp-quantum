@@ -64,20 +64,14 @@ spectral subspaces of that delta can stand in for the full checkpoint.
 
 ## In progress / next
 
-- **Stage 7 — family breadth (Lean 4 formal reasoning):**
+- **Stage 7 — Lean 4 formal reasoning (`DeepSeek-Prover-V1.5-SFT` → `V1.5-RL`, COMPLETE & PUBLISHED):**
+  - *Blind `miniF2F-test` (`N=244`, single-pass greedy `pass@1`, `max_new_tok=1024`, Lean `v4.9.0`, `maxHeartbeats=200000`, `#print axioms` clean, `BAD_AXIOMS=0` — not comparable to `RMaxTS` 63.5%):* `sft_ref` **78/244 (31.97%)**, `randctrl_all30_r8` **80/244 (32.79%, +3/−1 vs SFT, p=0.6250)**, all **9/9** real SVD grafts **83–89/244 (29.4%–64.7% of RL's +17 gain; `r1` 86/244 +10/−2 p=0.0386 nominal, `r16` 89/244 +19/−8 p=0.0522, `r8_attn` 85/244 +9/−2, `r8_mlp` 84/244 +14/−8)**, `rl_ref` **95/244 (38.93%, +21/−4 vs SFT p=0.00091, +19/−4 vs randctrl p=0.00260)**. No graft overshoots `rl_ref`, no single graft survives multiple-comparison correction or clears `randctrl_r8` individually at p<0.05. See `results/stage7_v15_verified_summary_test.json` and `results/stage7_v15_delta_w_census.json`.
   - *Invalidated / boundary data:* `DeepSeek-Prover-V1.5-Base` ↔ `DeepSeek-Prover-V2-7B`
     on the matched GPQA+UGPhysics MCQ ruler is **boundary data only** (not a reasoning-transfer
     result): baseline `hit_eos=0/64` (`missing=33/64`), graft arms collapsed on format/stop-token
     artifacts (`missing=51–59/64`), and the pair mixes 4K→64K YaRN RoPE extension + 671B-distill
-    SFT + RL. See `work/stage7/stage7_verdict.json` (`INVALIDATED_AS_REASONING_TRANSFER_BOUNDARY_DATA_ONLY`).
-  - *Active pivot:* `DeepSeek-Prover-V1.5-SFT` → `DeepSeek-Prover-V1.5-RL` (identical
-    `LlamaForCausalLM` 30L/4096h/`max_pos=4096`, pure RLVR delta) on `miniF2F-lean4` under
-    Lean `v4.9.0` + Mathlib `v4.9.0` (finite heartbeat budget + `#print axioms` gate rejecting
-    `sorryAx`/custom axioms; `miniF2F-valid` for sanity, `miniF2F-test` `N=244` blind).
-    Sanity job `wsp-quantum-stage7-v15-sanity` launched 2026-12-25 22:12 PST (valid split,
-    N=32, `MAX_NEW_TOK=1024`; claim allocated+reserved on a 2g.48gb slice); CPU Lean
-    verification via `scripts/verify_stage7_v15.py` after generation completes. The
-    invalidated V1.5-Base↔V2-7B verdict is exported as `results/stage7_verdict_invalidated.json`.
+    SFT + RL. See `results/stage7_verdict_invalidated.json`.
+  - *Revision v2 framing:* Reframed paper around the two-axis **Pareto frontier (accuracy-vs-token-budget efficiency) + low-rank compressibility** thesis, separating in-sample GPQA-198 selection from out-of-sample `xbench` (`N=106`, `r2_a2.0` vs ProRL `+8/−3, p=0.2266`, n.s.).
   - *Deferred:* Llama-3.1-8B ↔ DeepSeek-R1-Distill-Llama-8B (*distillation* delta, not RLVR)
     and optional Apache-2.0 Goedel-Prover-V2-8B replication.
 - **LoRA-space spectral denoising diagnostics** (26B MoE QLoRA adapter, 40-item
