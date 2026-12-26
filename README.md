@@ -19,7 +19,7 @@ spectral subspaces of that delta can stand in for the full checkpoint.
 > explicit about which findings build on published prior art, what is new here, and
 > where improving one capability via weight-space editing can degrade others.
 >
-> _Last updated: 2026-12-24. Track changes via the commit history and the `results/`
+> _Last updated: 2026-12-25. Track changes via the commit history and the `results/`
 > directory; the paper (`paper/preprint.md`, `paper/main.tex`) is updated in lockstep._
 
 ## Timeline & regime
@@ -54,17 +54,32 @@ spectral subspaces of that delta can stand in for the full checkpoint.
 - **Boundary law and OOD audit (Stages 4B, 6A, 6B).** Heavy SFT+RL (QUASAR Qwen3-4B,
   7.15% relative weight shift) rotates internal bases — low-rank grafts collapse even
   at Rank-64. Aggressive single-parent amplification degrades practical out-of-domain
-  behavior (HumanEval Pass@1 2.5%, JSON adherence 54.2%; p=0.00029); Rank-1
-  composition mitigates but does not eliminate that tradeoff. Both are reported in
+  behavior (overall OOD suite +8/-31 vs. base, p=0.00029; JSON adherence 54.2% = 13/24 vs. 20/24, p=0.0654; HumanEval Pass@1 30.0% vs. base 60.0%
+  at the standard 4096-token cap, p=0.0018 — the 2.5% figure was the 2048-token
+  audit cap, where 39/40 items truncated); spectral composition removes the
+  JSON/IFEval regressions, and its 2048-cap HumanEval deficit proves to be
+  truncation (Rank-2 composition 4/40 → 25/40 at 4096; indistinguishable from
+  base, N=40 underpowered — no equivalence claim). Both are reported in
   full rather than curated away.
 
 ## In progress / next
 
-- **Stage 7 — family breadth** (pairs shape-verified against upstream `config.json`;
-  not yet run): Llama-3.1-8B ↔ DeepSeek-R1-Distill-Llama-8B — with the honest caveat
-  that this is a *distillation* delta, not RLVR — and DeepSeek-Prover-V1.5-Base ↔
-  DeepSeek-Prover-V2-7B (Lean 4, a true RL pair in a third family); optional
-  Apache-2.0 Goedel-Prover-V2-8B replication.
+- **Stage 7 — family breadth (Lean 4 formal reasoning):**
+  - *Invalidated / boundary data:* `DeepSeek-Prover-V1.5-Base` ↔ `DeepSeek-Prover-V2-7B`
+    on the matched GPQA+UGPhysics MCQ ruler is **boundary data only** (not a reasoning-transfer
+    result): baseline `hit_eos=0/64` (`missing=33/64`), graft arms collapsed on format/stop-token
+    artifacts (`missing=51–59/64`), and the pair mixes 4K→64K YaRN RoPE extension + 671B-distill
+    SFT + RL. See `work/stage7/stage7_verdict.json` (`INVALIDATED_AS_REASONING_TRANSFER_BOUNDARY_DATA_ONLY`).
+  - *Active pivot:* `DeepSeek-Prover-V1.5-SFT` → `DeepSeek-Prover-V1.5-RL` (identical
+    `LlamaForCausalLM` 30L/4096h/`max_pos=4096`, pure RLVR delta) on `miniF2F-lean4` under
+    Lean `v4.9.0` + Mathlib `v4.9.0` (finite heartbeat budget + `#print axioms` gate rejecting
+    `sorryAx`/custom axioms; `miniF2F-valid` for sanity, `miniF2F-test` `N=244` blind).
+    Sanity job `wsp-quantum-stage7-v15-sanity` launched 2026-12-25 22:12 PST (valid split,
+    N=32, `MAX_NEW_TOK=1024`; claim allocated+reserved on a 2g.48gb slice); CPU Lean
+    verification via `scripts/verify_stage7_v15.py` after generation completes. The
+    invalidated V1.5-Base↔V2-7B verdict is exported as `results/stage7_verdict_invalidated.json`.
+  - *Deferred:* Llama-3.1-8B ↔ DeepSeek-R1-Distill-Llama-8B (*distillation* delta, not RLVR)
+    and optional Apache-2.0 Goedel-Prover-V2-8B replication.
 - **LoRA-space spectral denoising diagnostics** (26B MoE QLoRA adapter, 40-item
   diagnostic slice) — complete, all three arms banked: Rank-2 + α=1.5 nets +8/−0
   (acc 0.40), full-rank + α=1.35 nets +3/−0 (0.275), and Rank-4 + α=1.5 is a wash

@@ -251,5 +251,5 @@
       }
     ]
   },
-  "exported_dir": "./work/exported/DeepSeek-R1-1.5B-Spectral-NemDLER-R1"
+  "exported_dir": "../work/exported/DeepSeek-R1-1.5B-Spectral-NemDLER-R1"
 }

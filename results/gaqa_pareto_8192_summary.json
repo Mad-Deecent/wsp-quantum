@@ -1,0 +1,84 @@
+{
+  "max_tok": 8192,
+  "n_items": 198,
+  "arms": [
+    {
+      "name": "base",
+      "n": 198,
+      "acc": 0.0808,
+      "correct": 16,
+      "wrong": 18,
+      "missing": 164,
+      "hit_max": 156,
+      "looping": 104,
+      "closed_think": 42,
+      "median_tokens": 8192,
+      "wall_s": 4556.1,
+      "cond_acc": 0.4706,
+      "n_nonmissing": 34
+    },
+    {
+      "name": "nem_r2_a2.0",
+      "n": 198,
+      "acc": 0.4242,
+      "correct": 84,
+      "wrong": 114,
+      "missing": 0,
+      "hit_max": 12,
+      "looping": 30,
+      "closed_think": 198,
+      "median_tokens": 3804,
+      "wall_s": 3772.9,
+      "cond_acc": 0.4242,
+      "n_nonmissing": 198,
+      "paired_vs_base_same_cap": {
+        "rescues": 76,
+        "regressions": 8,
+        "net": 68,
+        "mcnemar_p": 0.0
+      }
+    },
+    {
+      "name": "compose_nem_r2_1.5_plus_dler_r2_1.0",
+      "n": 198,
+      "acc": 0.3838,
+      "correct": 76,
+      "wrong": 121,
+      "missing": 1,
+      "hit_max": 1,
+      "looping": 21,
+      "closed_think": 198,
+      "median_tokens": 2417,
+      "wall_s": 2263.9,
+      "cond_acc": 0.3858,
+      "n_nonmissing": 197,
+      "paired_vs_base_same_cap": {
+        "rescues": 70,
+        "regressions": 10,
+        "net": 60,
+        "mcnemar_p": 0.0
+      }
+    },
+    {
+      "name": "ref_nemotron_1.5b",
+      "n": 198,
+      "acc": 0.3737,
+      "correct": 74,
+      "wrong": 112,
+      "missing": 12,
+      "hit_max": 13,
+      "looping": 48,
+      "closed_think": 185,
+      "median_tokens": 4982,
+      "wall_s": 4075.2,
+      "cond_acc": 0.3978,
+      "n_nonmissing": 186,
+      "paired_vs_base_same_cap": {
+        "rescues": 63,
+        "regressions": 5,
+        "net": 58,
+        "mcnemar_p": 0.0
+      }
+    }
+  ]
+}

@@ -1,0 +1,73 @@
+{
+  "arm": "compose_nem_r2_1.5_plus_dler_r2_1.0",
+  "patch_specs": [
+    [
+      "nemotron_prorl_r2.safetensors",
+      1.5
+    ],
+    [
+      "dler_r1_r2.safetensors",
+      1.0
+    ]
+  ],
+  "max_tok": 2048,
+  "result": {
+    "arm": "compose_nem_r2_1.5_plus_dler_r2_1.0",
+    "n": 103,
+    "passed": 50,
+    "acc": 0.4854,
+    "hit_max": 39,
+    "closed_think": 68,
+    "median_tokens": 895,
+    "wall_s": 272.6,
+    "by_source": {
+      "HumanEval": {
+        "n": 40,
+        "passed": 4,
+        "acc": 0.1,
+        "hit_max": 37,
+        "median_tokens": 2048
+      },
+      "IFEval": {
+        "n": 39,
+        "passed": 26,
+        "acc": 0.6667,
+        "hit_max": 1,
+        "median_tokens": 646
+      },
+      "JSON-ToolCall": {
+        "n": 24,
+        "passed": 20,
+        "acc": 0.8333,
+        "hit_max": 1,
+        "median_tokens": 495
+      }
+    },
+    "paired_vs": {
+      "base_deepseek_1.5b": {
+        "rescues": 12,
+        "regressions": 19,
+        "net": -7,
+        "mcnemar_p": 0.281042
+      },
+      "compose_nem_r1_1.2_plus_dler_r1_1.0": {
+        "rescues": 10,
+        "regressions": 10,
+        "net": 0,
+        "mcnemar_p": 1.0
+      },
+      "graft_r2_a2.0": {
+        "rescues": 16,
+        "regressions": 0,
+        "net": 16,
+        "mcnemar_p": 3.1e-05
+      },
+      "ref_nemotron_1.5b": {
+        "rescues": 6,
+        "regressions": 13,
+        "net": -7,
+        "mcnemar_p": 0.167068
+      }
+    }
+  }
+}

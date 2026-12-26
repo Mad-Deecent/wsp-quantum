@@ -1,0 +1,57 @@
+{
+  "pair": "DeepSeek-Prover-V1.5-Base <-> DeepSeek-Prover-V2-7B",
+  "split": "heldout",
+  "n": 64,
+  "baseline_acc": 0.1094,
+  "arms_recorded": 9,
+  "grafts": [
+    {
+      "name": "graft_all30_r1",
+      "rank": 1,
+      "acc": 0.0469,
+      "net": -4
+    },
+    {
+      "name": "graft_all30_r2",
+      "rank": 2,
+      "acc": 0.0156,
+      "net": -6
+    },
+    {
+      "name": "graft_all30_r4",
+      "rank": 4,
+      "acc": 0.0,
+      "net": -7
+    },
+    {
+      "name": "graft_all30_r8",
+      "rank": 8,
+      "acc": 0.0,
+      "net": -7
+    },
+    {
+      "name": "graft_all30_r8_attn_only",
+      "rank": 8,
+      "acc": 0.1406,
+      "net": 2
+    },
+    {
+      "name": "graft_all30_r8_mlp_only",
+      "rank": 8,
+      "acc": 0.1094,
+      "net": 0
+    }
+  ],
+  "control_acc": 0.0938,
+  "census_mean_rel_fro": 0.07077635238095238,
+  "status": "INVALIDATED_AS_REASONING_TRANSFER_BOUNDARY_DATA_ONLY",
+  "invalidation_caveat": {
+    "date_pst": "2026-12-25",
+    "reason": "Post-hoc audit classified this sweep as a generation-format / stop-token artifact, NOT a reasoning-transfer test. On the matched GPQA+UGPhysics heldout MCQ ruler, baseline hit_eos=0/64 (hit_max=64/64, closed_think=0/64, missing=33/64), and full-layer graft arms collapsed on early EOS/format breaks (missing=51-59/64, median_tokens=177-338). Do NOT cite graft_all30_r8_attn_only (0.1406, net +2) as a reasoning-transfer win.",
+    "confounds": [
+      "DeepSeek-Prover-V1.5-Base (4096 ctx, no RoPE scaling) -> V2-7B (65536 ctx, YaRN scaling, different chat_template) mixes RoPE extension + 671B-distill SFT + RL.",
+      "Eval ruler mismatch: STEM MCQ with R1-style </think> expectations vs Lean-4 theorem-proving models."
+    ],
+    "pivot_target": "deepseek-ai/DeepSeek-Prover-V1.5-SFT -> deepseek-ai/DeepSeek-Prover-V1.5-RL (identical LlamaForCausalLM 30L/4096h/max_pos=4096/rope_theta=10000/no scaling, BOS/EOS 100000/100001) on miniF2F-lean4 under Lean v4.9.0 + Mathlib v4.9.0 (miniF2F-valid for sanity, miniF2F-test N=244 blind)."
+  }
+}
