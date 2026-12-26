@@ -1,0 +1,171 @@
+{
+  "probe": "wsp-quantum-multiseed-randctrl",
+  "critique": "F (single-seed-3407 random-control limitation)",
+  "question": "does the rank-8 spectrum-matched random control on heldout (N=64) stay a null across seeds? banked seed=3407: 7/64 (10.94%), +4/-4 net 0; new seeds 42 + 1337",
+  "status": "complete",
+  "started_utc": "2026-12-26T13:40:27Z",
+  "config": {
+    "arm": "randctrl_all28_r8",
+    "rank": 8,
+    "seeds_new": [
+      42,
+      1337
+    ],
+    "seeds_banked": [
+      3407
+    ],
+    "heldout_n": 64,
+    "max_tok": 4096,
+    "batch_size": 16,
+    "read_only_inputs": {
+      "heldout": "/data/heldout.jsonl",
+      "base": "/work/stage1/deepseek_r1_1.5b_heldout.jsonl",
+      "banked_randctrl": "/work/stage2b/heldout_randctrl_all28_r8.jsonl"
+    },
+    "harness": "stage2b_worker.py imported verbatim (apply_svd_graft/evaluate_heldout/paired_diff)"
+  },
+  "baselines": {
+    "base": {
+      "n": 64,
+      "correct": 7,
+      "acc": 0.1094
+    },
+    "randctrl_seed3407_banked": {
+      "n": 64,
+      "correct": 7,
+      "acc": 0.1094,
+      "paired_vs_base": {
+        "rescues": 4,
+        "regressions": 4,
+        "net": 0,
+        "mcnemar_p": 1.0
+      },
+      "source": "/work/stage2b/heldout_randctrl_all28_r8.jsonl"
+    }
+  },
+  "arms": [
+    {
+      "name": "randctrl_all28_r8_seed42",
+      "arm": "randctrl_all28_r8",
+      "split": "heldout",
+      "seed": 42,
+      "rank": 8,
+      "random_control": true,
+      "edited_weights": 9289728,
+      "edited_frac": 0.005228,
+      "paired_vs_base": {
+        "rescues": 7,
+        "regressions": 2,
+        "net": 5,
+        "mcnemar_p": 0.179688
+      },
+      "arm_wall_s": 464.7,
+      "n": 64,
+      "acc": 0.1875,
+      "correct": 12,
+      "wrong": 7,
+      "missing": 45,
+      "hit_max": 41,
+      "looping": 25,
+      "closed_think": 24,
+      "median_tokens": 4096,
+      "by_source": {
+        "GPQA-Diamond": {
+          "n": 40,
+          "correct": 4,
+          "acc": 0.1,
+          "hit_max": 30,
+          "looping": 19,
+          "median_tokens": 4096
+        },
+        "UGPhysics-QM": {
+          "n": 24,
+          "correct": 8,
+          "acc": 0.3333,
+          "hit_max": 11,
+          "looping": 6,
+          "median_tokens": 3752
+        }
+      },
+      "eval_wall_s": 380.9
+    },
+    {
+      "name": "randctrl_all28_r8_seed1337",
+      "arm": "randctrl_all28_r8",
+      "split": "heldout",
+      "seed": 1337,
+      "rank": 8,
+      "random_control": true,
+      "edited_weights": 9289728,
+      "edited_frac": 0.005228,
+      "paired_vs_base": {
+        "rescues": 3,
+        "regressions": 4,
+        "net": -1,
+        "mcnemar_p": 1.0
+      },
+      "arm_wall_s": 409.6,
+      "n": 64,
+      "acc": 0.0938,
+      "correct": 6,
+      "wrong": 6,
+      "missing": 52,
+      "hit_max": 48,
+      "looping": 24,
+      "closed_think": 16,
+      "median_tokens": 4096,
+      "by_source": {
+        "GPQA-Diamond": {
+          "n": 40,
+          "correct": 3,
+          "acc": 0.075,
+          "hit_max": 32,
+          "looping": 17,
+          "median_tokens": 4096
+        },
+        "UGPhysics-QM": {
+          "n": 24,
+          "correct": 3,
+          "acc": 0.125,
+          "hit_max": 16,
+          "looping": 7,
+          "median_tokens": 4096
+        }
+      },
+      "eval_wall_s": 379.4
+    }
+  ],
+  "input_sha256_before": {
+    "/data/heldout.jsonl": "48418bf6565fca0d",
+    "/work/stage1/deepseek_r1_1.5b_heldout.jsonl": "db7c7bb5de78de34",
+    "/work/stage2b/heldout_randctrl_all28_r8.jsonl": "b0ce9dd156a36d1d"
+  },
+  "updated_utc": "2026-12-26T13:55:39Z",
+  "null_distribution": {
+    "seeds": [
+      3407,
+      42,
+      1337
+    ],
+    "accs": [
+      0.1094,
+      0.1875,
+      0.0938
+    ],
+    "paired_nets_vs_base": [
+      0,
+      5,
+      -1
+    ],
+    "mean_acc": 0.1302,
+    "stdev_acc": 0.0502,
+    "mean_net": 1.3333
+  },
+  "input_sha256_after": {
+    "/data/heldout.jsonl": "48418bf6565fca0d",
+    "/work/stage1/deepseek_r1_1.5b_heldout.jsonl": "db7c7bb5de78de34",
+    "/work/stage2b/heldout_randctrl_all28_r8.jsonl": "b0ce9dd156a36d1d"
+  },
+  "inputs_untouched": true,
+  "total_wall_s": 912.2
+}

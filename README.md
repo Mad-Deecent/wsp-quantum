@@ -72,6 +72,7 @@ spectral subspaces of that delta can stand in for the full checkpoint.
     artifacts (`missing=51–59/64`), and the pair mixes 4K→64K YaRN RoPE extension + 671B-distill
     SFT + RL. See `results/stage7_verdict_invalidated.json`.
   - *Revision v2 framing:* Reframed paper around the two-axis **Pareto frontier (accuracy-vs-token-budget efficiency) + low-rank compressibility** thesis, separating in-sample GPQA-198 selection from out-of-sample `xbench` (`N=106`, `r2_a2.0` vs ProRL `+8/−3, p=0.2266`, n.s.).
+  - *Revision v2.1 follow-ups:* `DeepScaleR` α/rank probe on `xbench` (`N=106`, `results/deepscaler_probe_summary.json`): `r2_a2.0` 44/106, `r2_a5.5` collapses to 2/106 (104/106 truncated/looping — falsifies naive inverse-norm α scaling), `r8_a1.5` ties full `DeepScaleR` 46/106 (+4/−4, p=1.0). 3-seed spectrum-matched random controls on `heldout` (`N=64`, `results/multiseed_randctrl_summary.json`): mean 13.02% ± 5.02% (3407: 7/64, 42: 12/64, 1337: 6/64); pooled `graft_r2` vs seed 42 is +12/−6 (p=0.2379, n.s., QM-24 jumped to 8/24), while GPQA-40 stays flat 7.5%–10.0% (`graft_r2` beats all three seeds at p<=0.0117).
   - *Deferred:* Llama-3.1-8B ↔ DeepSeek-R1-Distill-Llama-8B (*distillation* delta, not RLVR)
     and optional Apache-2.0 Goedel-Prover-V2-8B replication.
 - **LoRA-space spectral denoising diagnostics** (26B MoE QLoRA adapter, 40-item
