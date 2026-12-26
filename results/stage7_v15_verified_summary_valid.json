@@ -1,0 +1,53 @@
+{
+  "split": "valid",
+  "lean_toolchain": "leanprover/lean4:v4.9.0",
+  "mathlib_tag": "v4.9.0",
+  "max_heartbeats": 200000,
+  "timeout_s": 60,
+  "search_budget": "single_pass_greedy_pass@1",
+  "arms": [
+    {
+      "arm": "sft_ref",
+      "split": "valid",
+      "n": 32,
+      "valid": 15,
+      "acc": 0.4688,
+      "hit_eos": 32,
+      "hit_max": 0,
+      "reasons": {
+        "compile_error": 17,
+        "ok": 15
+      },
+      "wall_s": 223.1,
+      "paired_vs_rl_ref": {
+        "n_paired": 32,
+        "rescues": 0,
+        "regressions": 0,
+        "net": 0,
+        "mcnemar_p": 1.0
+      }
+    },
+    {
+      "arm": "rl_ref",
+      "split": "valid",
+      "n": 32,
+      "valid": 15,
+      "acc": 0.4688,
+      "hit_eos": 32,
+      "hit_max": 0,
+      "reasons": {
+        "compile_error": 16,
+        "ok": 15,
+        "timeout_60s": 1
+      },
+      "wall_s": 266.2,
+      "paired_vs_sft_ref": {
+        "n_paired": 32,
+        "rescues": 0,
+        "regressions": 0,
+        "net": 0,
+        "mcnemar_p": 1.0
+      }
+    }
+  ]
+}

@@ -303,6 +303,47 @@ Orthogonal random ctrl & Control & $1.55\%$ & $12.5\%$ (8) & $12.5\%$ & 47 & 25 
 
 Table~\ref{tab:agentic} sharpens the boundary articulated by \citet{takehi2026wsp}: zero-reference agentic WSP effectively suppresses degenerate looping (doubling completed thoughts) and becomes accessible to local $35\mathrm{B}$ models once sandboxed with clean primitives, yet breaking loops alone converts most \texttt{missing} GPQA responses into \texttt{wrong} answers rather than correct solutions. By contrast, $0.136\%$ spectral RL subspaces supply both loop suppression and structured graduate-STEM reasoning signal.
 
+\section{Lean 4 Formal Reasoning: Low-Rank Structure of the SFT$\to$RL Delta (\texttt{miniF2F-Test}, $N{=}244$)}
+\label{sec:stage7}
+To test whether the compressibility law extends beyond free-form STEM reasoning and the \texttt{Qwen2-1.5B} family, we study a matched RLVR pair in a third architecture family with a loop-free, formally verifiable target: \texttt{DeepSeek-Prover-V1.5-SFT} $\to$ \texttt{DeepSeek-Prover-V1.5-RL} \citep{xin2024deepseekprover} (identical \texttt{LlamaForCausalLM} 30L/4096-hidden/\texttt{max\_pos=4096}; a pure RLVR delta with no SFT or architecture confound). Evaluation is blind \texttt{miniF2F-test} ($N{=}244$) \citep{zheng2021minif2f} under Lean~4 \texttt{v4.9.0} + Mathlib \texttt{v4.9.0}, single-pass greedy \texttt{pass@1} with \texttt{max\_new\_tok=1024}, \texttt{maxHeartbeats=200000}, and a \texttt{\#print axioms} gate rejecting \texttt{sorryAx} or custom axioms (\texttt{BAD\_AXIOMS=0} across all arms).
+
+\begin{table}[t]
+\centering
+\small
+\caption{Stage 7 blind \texttt{miniF2F-test} ($N{=}244$, single-pass greedy \texttt{pass@1}, Lean \texttt{v4.9.0}). \texttt{vs SFT}: exact two-sided McNemar vs.\ \texttt{sft\_ref}; \texttt{vs rand}: vs.\ spectrum-matched random control \texttt{randctrl\_all30\_r8}; \texttt{vs RL}: discordant counts vs.\ \texttt{rl\_ref}. Records: \texttt{results/stage7\_v15\_verified\_summary\_test.json}.}
+\label{tab:stage7}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Arm & Valid /244 & Acc & vs.\ SFT & vs.\ rand & vs.\ RL \\
+\midrule
+\texttt{sft\_ref} (SFT checkpoint) & 78 & 31.97\% & --- & $+1/{-}3$ ($p{=}0.625$) & $+4/{-}21$ ($p{=}0.00091$) \\
+\texttt{graft\_r1} & 86 & 35.25\% & $+10/{-}2$ ($p{=}0.0386$) & $+8/{-}2$ ($p{=}0.1094$) & $+7/{-}16$ \\
+\texttt{graft\_r2} & 85 & 34.84\% & $+11/{-}4$ ($p{=}0.1185$) & $+10/{-}5$ ($p{=}0.3018$) & $+8/{-}18$ \\
+\texttt{graft\_r4} & 83 & 34.02\% & $+12/{-}7$ ($p{=}0.3593$) & $+11/{-}8$ ($p{=}0.6476$) & $+7/{-}19$ \\
+\texttt{graft\_r8} & 84 & 34.43\% & $+14/{-}8$ ($p{=}0.2863$) & $+13/{-}9$ ($p{=}0.5235$) & $+8/{-}19$ \\
+\texttt{graft\_r16} & 89 & 36.48\% & $+19/{-}8$ ($p{=}0.0522$) & $+17/{-}8$ ($p{=}0.1078$) & $+8/{-}14$ \\
+\texttt{graft\_r2\_a1.5} & 87 & 35.66\% & $+14/{-}5$ ($p{=}0.0636$) & $+13/{-}6$ ($p{=}0.1671$) & $+10/{-}18$ \\
+\texttt{graft\_r2\_a2.0} & 85 & 34.84\% & $+16/{-}9$ ($p{=}0.2295$) & $+15/{-}10$ ($p{=}0.4244$) & $+9/{-}19$ \\
+\texttt{graft\_r8\_attn} & 85 & 34.84\% & $+9/{-}2$ ($p{=}0.0654$) & $+7/{-}2$ ($p{=}0.1797$) & $+7/{-}17$ \\
+\texttt{graft\_r8\_mlp} & 84 & 34.43\% & $+14/{-}8$ ($p{=}0.2863$) & $+13/{-}9$ ($p{=}0.5235$) & $+9/{-}20$ \\
+\texttt{randctrl\_all30\_r8} & 80 & 32.79\% & $+3/{-}1$ ($p{=}0.625$) & --- & $+4/{-}19$ ($p{=}0.0026$) \\
+\texttt{rl\_ref} (RL checkpoint) & \textbf{95} & \textbf{38.93\%} & $+21/{-}4$ ($\mathbf{p{=}0.00091}$) & $+19/{-}4$ ($p{=}0.0026$) & --- \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Delta census: a $\sim\!30\times$ smaller, attention-bearing RL update.}
+The spectral census of the two deltas (records: \texttt{results/stage7\_v15\_delta\_w\_census.json}) brackets the compressibility law from both sides. The SFT step (Base$\to$SFT) is a large update (mean relative Frobenius norm $0.128693$) whose energy is broadly spread (top-1 singular direction: $0.64\%$). The RL step (SFT$\to$RL) is $\sim\!30\times$ smaller ($0.004323$) yet far more structured: its energy concentrates in the top-1 ($3.53\%$), top-2 ($5.24\%$), and top-8 ($11.06\%$) singular directions, tapers monotonically across depth (layer 0: $0.005095$ down to layer 29: $0.003956$), and --- unlike the \texttt{Qwen2-1.5B} pairs --- is largest on attention-side projections (\texttt{o\_proj}: $0.004787$; \texttt{v\_proj}: $0.004616$) rather than MLP projections (\texttt{down\_proj}: $0.004351$). A third pair, \texttt{DeepSeek-Prover-V1.5-Base} $\to$ \texttt{DeepSeek-Prover-V2-7B} (census mean $0.0708$), is reported strictly as boundary data: a post-hoc audit invalidated it as a reasoning-transfer test (generation-format/stop-token artifacts; the pair additionally mixes 4K$\to$64K YaRN RoPE extension with 671B-distill SFT and RL; \texttt{results/stage7\_verdict\_invalidated.json}).
+
+\paragraph{Honest caveats.}
+\begin{itemize}
+  \item \textbf{Protocol comparability:} results are single-pass greedy \texttt{pass@1} at \texttt{max\_new\_tok=1024} under Lean \texttt{v4.9.0} (\texttt{maxHeartbeats=200000}, \texttt{\#print axioms} clean, \texttt{BAD\_AXIOMS=0}). They are \emph{not} comparable to \texttt{RMaxTS}'s reported $63.5\%$, which relies on large-scale test-time search.
+  \item \textbf{Consistent but bounded graft recovery:} all $9/9$ grafts exceed both \texttt{sft\_ref} ($78$) and \texttt{randctrl\_all30\_r8} ($80$), recovering $29.4\%$--$64.7\%$ of RL's net $+17$-item gain; \emph{no} graft overshoots \texttt{rl\_ref} ($95$).
+  \item \textbf{No graft survives multiple-comparison correction:} individual $p$-values do not survive correction across the nine grafts (\texttt{r1} $p{=}0.03857$ is nominal), and no single graft clears \texttt{randctrl\_all30\_r8} at $p<0.05$ (\texttt{r1} $p{=}0.10938$; \texttt{r16} $p{=}0.10775$).
+  \item \textbf{Attention bears delta too:} \texttt{r8\_attn} ($85/244$, $+9/{-}2$) and \texttt{r8\_mlp} ($84/244$, $+14/{-}8$) contribute comparably (\texttt{attn} with fewer regressions), falsifying universal mid-late-MLP localization for this pair and matching the attention-heavy census.
+  \item \textbf{Format-gate rejections:} \texttt{forbidden\_token} rejections were counted as failures (\texttt{r1}:2, \texttt{r2}:1, \texttt{r8}:1, \texttt{r16}:1, \texttt{r8\_attn}:1, \texttt{r8\_mlp}:1).
+\end{itemize}
+
 \section{Related Work}
 Our work bridges three lines of research. \textbf{Task arithmetic and spectral model merging:} \citet{ilharco2022taskarithmetic} introduced linear operations over fine-tuning task vectors; \citet{gargiulo2024tsv} (TSV) and \citet{kim2026spectralrlvr} showed that extracting and aligning top singular subspaces reduces interference during multi-task and RLVR expert merging. \textbf{Low-rank structure and post-hoc rank editing:} \citet{hu2021lora} established low-rank adaptation for SFT, while \citet{sharma2023laser} (LASER) showed that rank-reducing pretrained weight matrices can improve factual/reasoning accuracy. Distinct from LASER (which compresses base weights) and merging-focused TSV, we demonstrate that \emph{amplifying} ($\alpha{=}1.5$--$2.0$) Rank-1/Rank-2 singular components of a single low-KL RLVR delta outperforms the full $100\%$ RL checkpoint with statistical significance ($p{=}0.0402$), isolate the MLP--Attention division, and establish the $7\%$ relative-shift basis-rotation failure boundary. \textbf{Weight-space programming:} \citet{takehi2026wsp} demonstrated that frontier LLMs can inspect and edit weights without gradients to eliminate thinking loops in \texttt{Qwen3.5-0.8B}. We extend their negative-control paradigm with spectrum-matched random baselines, quantify the gap between blind obstacle removal and spectral RL subspaces on graduate physics, and show that structured sandbox primitives close the local-vs-frontier editor gap.
 

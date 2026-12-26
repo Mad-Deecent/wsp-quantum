@@ -1,0 +1,5574 @@
+{
+  "sft_to_rl": {
+    "pair": "DeepSeek-Prover-V1.5-SFT -> V1.5-RL",
+    "shared_tensors": 273,
+    "nonzero_delta_tensors": 257,
+    "proj_2d_count": 210,
+    "mean_rel_fro": 0.004323,
+    "max_rel_fro": 0.007681,
+    "mean_top1_energy": 0.03532,
+    "mean_top2_energy": 0.05243,
+    "mean_top8_energy": 0.11062,
+    "mean_top32_energy": 0.22887,
+    "by_module_mean_rel_fro": {
+      "mlp.down_proj": 0.004351,
+      "mlp.gate_proj": 0.004299,
+      "mlp.up_proj": 0.004333,
+      "self_attn.k_proj": 0.003954,
+      "self_attn.o_proj": 0.004787,
+      "self_attn.q_proj": 0.003921,
+      "self_attn.v_proj": 0.004616
+    },
+    "by_layer_mean_rel_fro": {
+      "0": 0.005095,
+      "1": 0.004546,
+      "2": 0.004332,
+      "3": 0.004316,
+      "4": 0.004348,
+      "5": 0.004355,
+      "6": 0.004333,
+      "7": 0.004381,
+      "8": 0.004385,
+      "9": 0.004435,
+      "10": 0.004405,
+      "11": 0.004437,
+      "12": 0.004395,
+      "13": 0.004417,
+      "14": 0.004324,
+      "15": 0.004322,
+      "16": 0.00433,
+      "17": 0.004302,
+      "18": 0.004294,
+      "19": 0.004288,
+      "20": 0.00428,
+      "21": 0.00423,
+      "22": 0.004218,
+      "23": 0.004226,
+      "24": 0.004217,
+      "25": 0.004189,
+      "26": 0.004153,
+      "27": 0.004124,
+      "28": 0.004054,
+      "29": 0.003956
+    },
+    "wall_s": 591.3,
+    "tensors": [
+      {
+        "key": "model.layers.0.mlp.down_proj.weight",
+        "shape": [
+          4096,
+          11008
+        ],
+        "rel_fro": 0.004607,
+        "diff_fro": 0.895341,
+        "top1_energy": 0.01139,
+        "top2_energy": 0.01987,
+        "top8_energy": 0.05966,
+        "top32_energy": 0.15985
+      },
+      {
+        "key": "model.layers.0.mlp.gate_proj.weight",
+        "shape": [
+          11008,
+          4096
+        ],
+        "rel_fro": 0.004657,
+        "diff_fro": 0.868842,
+        "top1_energy": 0.01789,
+        "top2_energy": 0.03069,
+        "top8_energy": 0.09507,
+        "top32_energy": 0.24588
+      },
+      {
+        "key": "model.layers.0.mlp.up_proj.weight",
+        "shape": [
+          11008,
+          4096
+        ],
+        "rel_fro": 0.004787,
+        "diff_fro": 0.881964,
+        "top1_energy": 0.0174,
+        "top2_energy": 0.03083,
+        "top8_energy": 0.09538,
+        "top32_energy": 0.24722
+      },
+      {
+        "key": "model.layers.0.self_attn.k_proj.weight",
+        "shape": [
+          4096,
+          4096
+        ],
+        "rel_fro": 0.003986,
+        "diff_fro": 0.343929,
+        "top1_energy": 0.06747,
+        "top2_energy": 0.12952,
+        "top8_energy": 0.36357,
+        "top32_energy": 0.67303
+      },
+      {
+        "key": "model.layers.0.self_attn.o_proj.weight",
+        "shape": [
+          4096,
+          4096
+        ],
+        "rel_fro": 0.007681,
+        "diff_fro": 0.508483,
+        "top1_energy": 0.19476,
+        "top2_energy": 0.25751,
+        "top8_energy": 0.39303,
+        "top32_energy": 0.56092
+      },
+      {
+        "key": "model.layers.0.self_attn.q_proj.weight",
+        "shape": [
+          4096,
+          4096
+        ],
+        "rel_fro": 0.003847,
+        "diff_fro": 0.332948,
+        "top1_energy": 0.0719,
+        "top2_energy": 0.1387,
+        "top8_energy": 0.29611,
+        "top32_energy": 0.5816
+      },
+      {
+        "key": "model.layers.0.self_attn.v_proj.weight",
+        "shape": [
+          4096,
+          4096
+        ],
+        "rel_fro": 0.006103,
+        "diff_fro": 0.4908,
+        "top1_energy": 0.09647,
+        "top2_energy": 0.15759,
+        "top8_energy": 0.33143,
+        "top32_energy": 0.56948
+      },
+      {
+        "key": "model.layers.1.mlp.down_proj.weight",
+        "shape": [
+          4096,
+          11008
+        ],
+        "rel_fro": 0.004443,
+        "diff_fro": 0.903855,
+        "top1_energy": 0.01037,
+        "top2_energy": 0.01811,
+        "top8_energy": 0.05454,
+        "top32_energy": 0.14261
+      },
+      {
+        "key": "model.layers.1.mlp.gate_proj.weight",
+        "shape": [
+          11008,
+          4096
+        ],
+        "rel_fro": 0.004454,
+        "diff_fro": 0.897248,
+        "top1_energy": 0.02359,
+        "top2_energy": 0.03562,
+        "top8_energy": 0.09062,
+        "top32_energy": 0.21761
+      },
+      {
+        "key": "model.layers.1.mlp.up_proj.weight",
+        "shape": [
+          11008,
+          4096
+        ],
+        "rel_fro": 0.004472,
+        "diff_fro": 0.89989,
+        "top1_energy": 0.0238,
+        "top2_energy": 0.03676,
+        "top8_energy": 0.09238,
+        "top32_energy": 0.22336
+      },
+      {
+        "key": "model.layers.1.self_attn.k_proj.weight",
+        "shape": [
+          4096,
+          4096
+        ],
+        "rel_fro": 0.004045,
+        "diff_fro": 0.452817,
+        "top1_energy": 0.04594,
+        "top2_energy": 0.0814,
+        "top8_energy": 0.24287,
+        "top32_energy": 0.55938
+      },
+      {
+        "key": "model.layers.1.self_attn.o_proj.weight",
+        "shape": [
+          4096,
+          4096
+        ],
+        "rel_fro": 0.005508,
+        "diff_fro": 0.538327,
+        "top1_energy": 0.08814,
+        "top2_energy": 0.11085,
+        "top8_energy": 0.18512,
+        "top32_energy": 0.3053
+      },
+      {
+        "key": "model.layers.1.self_attn.q_proj.weight",
+        "shape": [
+          4096,
+          4096
+        ],
+        "rel_fro": 0.004027,
+        "diff_fro": 0.466701,
+        "top1_energy": 0.04113,
+        "top2_energy": 0.07566,
+        "top8_energy": 0.22884,
+        "top32_energy": 0.51185
+      },
+      {
+        "key": "model.layers.1.self_attn.v_proj.weight",
+        "shape": [
+          4096,
+          4096
+        ],
+        "rel_fro": 0.004873,
+        "diff_fro": 0.533502,
+        "top1_energy": 0.10483,
+        "top2_energy": 0.13101,
+        "top8_energy": 0.21975,
+        "top32_energy": 0.37268
+      },
+      {
+        "key": "model.layers.10.mlp.down_proj.weight",
+        "shape": [
+          4096,
+          11008
+        ],
+        "rel_fro": 0.004437,
+        "diff_fro": 0.90496,
+        "top1_energy": 0.01869,
+        "top2_energy": 0.02915,
+        "top8_energy": 0.06357,
+        "top32_energy": 0.13763
+      },
+      {
+        "key": "model.layers.10.mlp.gate_proj.weight",
+        "shape": [
+          11008,
+          4096
+        ],
+        "rel_fro": 0.004299,
+        "diff_fro": 0.914235,
+        "top1_energy": 0.03052,
+        "top2_energy": 0.04494,
+        "top8_energy": 0.09642,
+        "top32_energy": 0.19993
+      },
+      {
+        "key": "model.layers.10.mlp.up_proj.weight",
+        "shape": [
+          11008,
+          4096
+        ],
+        "rel_fro": 0.004398,
+        "diff_fro": 0.909403,
+        "top1_energy": 0.03026,
+        "top2_energy": 0.04564,
+        "top8_energy": 0.09955,
+        "top32_energy": 0.20708
+      },
+      {
+        "key": "model.layers.10.self_attn.k_proj.weight",
+        "shape": [
+          4096,
+          4096
+        ],
+        "rel_fro": 0.003827,
+        "diff_fro": 0.558012,
+        "top1_energy": 0.01987,
+        "top2_energy": 0.0327,
+        "top8_energy": 0.09241,
+        "top32_energy": 0.23295
+      },
+      {
+        "key": "model.layers.10.self_attn.o_proj.weight",
+        "shape": [
+          4096,
+          4096
+        ],
+        "rel_fro": 0.005121,
+        "diff_fro": 0.550037,
+        "top1_energy": 0.03586,
+        "top2_energy": 0.0554,
+        "top8_energy": 0.11794,
+        "top32_energy": 0.23002
+      },
+      {
+        "key": "model.layers.10.self_attn.q_proj.weight",
+        "shape": [
+          4096,
+          4096
+        ],
+        "rel_fro": 0.003807,
+        "diff_fro": 0.559987,
+        "top1_energy": 0.0255,
+        "top2_energy": 0.04071,
+        "top8_energy": 0.10615,
+        "top32_energy": 0.24626
+      },
+      {
+        "key": "model.layers.10.self_attn.v_proj.weight",
+        "shape": [
+          4096,
+          4096
+        ],
+        "rel_fro": 0.004943,
+        "diff_fro": 0.546949,
+        "top1_energy": 0.04748,
+        "top2_energy": 0.06982,
+        "top8_energy": 0.1468,
+        "top32_energy": 0.28497
+      },
+      {
+        "key": "model.layers.11.mlp.down_proj.weight",
+        "shape": [
+          4096,
+          11008
+        ],
+        "rel_fro": 0.004418,
+        "diff_fro": 0.905647,
+        "top1_energy": 0.01979,
+        "top2_energy": 0.0297,
+        "top8_energy": 0.06323,
+        "top32_energy": 0.13608
+      },
+      {
+        "key": "model.layers.11.mlp.gate_proj.weight",
+        "shape": [
+          11008,
+          4096
+        ],
+        "rel_fro": 0.004336,
+        "diff_fro": 0.915716,
+        "top1_energy": 0.0312,
+        "top2_energy": 0.04677,
+        "top8_energy": 0.09833,
+        "top32_energy": 0.20068
+      },
+      {
+        "key": "model.layers.11.mlp.up_proj.weight",
+        "shape": [
+          11008,
+          4096
+        ],
+        "rel_fro": 0.004388,
+        "diff_fro": 0.910189,
+        "top1_energy": 0.03175,
+        "top2_energy": 0.04785,
+        "top8_energy": 0.10078,
+        "top32_energy": 0.20554
+      },
+      {
+        "key": "model.layers.11.self_attn.k_proj.weight",
+        "shape": [
+          4096,
+          4096
+        ],
+        "rel_fro": 0.00388,
+        "diff_fro": 0.558959,
+        "top1_energy": 0.01983,
+        "top2_energy": 0.03114,
+        "top8_energy": 0.09068,
+        "top32_energy": 0.22688
+      },
+      {
+        "key": "model.layers.11.self_attn.o_proj.weight",
+        "shape": [
+          4096,
+          4096
+        ],
+        "rel_fro": 0.005198,
+        "diff_fro": 0.551705,
+        "top1_energy": 0.03564,
+        "top2_energy": 0.05361,
+        "top8_energy": 0.10675,
+        "top32_energy": 0.2128
+      },
+      {
+        "key": "model.layers.11.self_attn.q_proj.weight",
+        "shape": [
+          4096,
+          4096
+        ],
+        "rel_fro": 0.003821,
+        "diff_fro": 0.561396,
+        "top1_energy": 0.02698,
+        "top2_energy": 0.0447,
+        "top8_energy": 0.10684,
+        "top32_energy": 0.24454
+      },
+      {
+        "key": "model.layers.11.self_attn.v_proj.weight",
+        "shape": [
+          4096,
+          4096
+        ],
+        "rel_fro": 0.005015,
+        "diff_fro": 0.547449,
+        "top1_energy": 0.04215,
+        "top2_energy": 0.06003,
+        "top8_energy": 0.12956,
+        "top32_energy": 0.26229
+      },
+      {
+        "key": "model.layers.12.mlp.down_proj.weight",
+        "shape": [
+          4096,
+          11008
+        ],
+        "rel_fro": 0.004397,
+        "diff_fro": 0.905883,
+        "top1_energy": 0.01769,
+        "top2_energy": 0.02734,
+        "top8_energy": 0.06099,
+        "top32_energy": 0.13171
+      },
+      {
+        "key": "model.layers.12.mlp.gate_proj.weight",
+        "shape": [
+          11008,
+          4096
+        ],
+        "rel_fro": 0.004377,
+        "diff_fro": 0.913535,
+        "top1_energy": 0.03085,
+        "top2_energy": 0.04708,
+        "top8_energy": 0.09875,
+        "top32_energy": 0.19876
+      },
+      {
+        "key": "model.layers.12.mlp.up_proj.weight",
+        "shape": [
+          11008,
+          4096
+        ],
+        "rel_fro": 0.00437,
+        "diff_fro": 0.908995,
+        "top1_energy": 0.03192,
+        "top2_energy": 0.04867,
+        "top8_energy": 0.10168,
+        "top32_energy": 0.20413
+      },
+      {
+        "key": "model.layers.12.self_attn.k_proj.weight",
+        "shape": [
+          4096,
+          4096
+        ],
+        "rel_fro": 0.003759,
+        "diff_fro": 0.560687,
+        "top1_energy": 0.02258,
+        "top2_energy": 0.03595,
+        "top8_energy": 0.09322,
+        "top32_energy": 0.22524
+      },
+      {
+        "key": "model.layers.12.self_attn.o_proj.weight",
+        "shape": [
+          4096,
+          4096
+        ],
+        "rel_fro": 0.005125,
+        "diff_fro": 0.549937,
+        "top1_energy": 0.03622,
+        "top2_energy": 0.05523,
+        "top8_energy": 0.11384,
+        "top32_energy": 0.22207
+      },
+      {
+        "key": "model.layers.12.self_attn.q_proj.weight",
+        "shape": [
+          4096,
+          4096
+        ],
+        "rel_fro": 0.003777,
+        "diff_fro": 0.561637,
+        "top1_energy": 0.02978,
+        "top2_energy": 0.04609,
+        "top8_energy": 0.10399,
+        "top32_energy": 0.2367
+      },
+      {
+        "key": "model.layers.12.self_attn.v_proj.weight",
+        "shape": [
+          4096,
+          4096
+        ],
+        "rel_fro": 0.00496,
+        "diff_fro": 0.547541,
+        "top1_energy": 0.0457,
+        "top2_energy": 0.06515,
+        "top8_energy": 0.13647,
+        "top32_energy": 0.26853
+      },
+      {
+        "key": "model.layers.13.mlp.down_proj.weight",
+        "shape": [
+          4096,
+          11008
+        ],
+        "rel_fro": 0.004366,
+        "diff_fro": 0.903671,
+        "top1_energy": 0.02003,
+        "top2_energy": 0.03146,
+        "top8_energy": 0.06745,
+        "top32_energy": 0.14083
+      },
+      {
+        "key": "model.layers.13.mlp.gate_proj.weight",
+        "shape": [
+          11008,
+          4096
+        ],
+        "rel_fro": 0.004399,
+        "diff_fro": 0.912762,
+        "top1_energy": 0.03236,
+        "top2_energy": 0.04946,
+        "top8_energy": 0.10146,
+        "top32_energy": 0.20094
+      },
+      {
+        "key": "model.layers.13.mlp.up_proj.weight",
+        "shape": [
+          11008,
+          4096
+        ],
+        "rel_fro": 0.004332,
+        "diff_fro": 0.907589,
+        "top1_energy": 0.03366,
+        "top2_energy": 0.05205,
+        "top8_energy": 0.10522,
+        "top32_energy": 0.20696
+      },
+      {
+        "key": "model.layers.13.self_attn.k_proj.weight",
+        "shape": [
+          4096,
+          4096
+        ],
+        "rel_fro": 0.003925,
+        "diff_fro": 0.561524,
+        "top1_energy": 0.0193,
+        "top2_energy": 0.03235,
+        "top8_energy": 0.0898,
+        "top32_energy": 0.21756
+      },
+      {
+        "key": "model.layers.13.self_attn.o_proj.weight",
+        "shape": [
+          4096,
+          4096
+        ],
+        "rel_fro": 0.005095,
+        "diff_fro": 0.549496,
+        "top1_energy": 0.03848,
+        "top2_energy": 0.05832,
+        "top8_energy": 0.1121,
+        "top32_energy": 0.21533
+      },
+      {
+        "key": "model.layers.13.self_attn.q_proj.weight",
+        "shape": [
+          4096,
+          4096
+        ],
+        "rel_fro": 0.003865,
+        "diff_fro": 0.562451,
+        "top1_energy": 0.02961,
+        "top2_energy": 0.04833,
+        "top8_energy": 0.10756,
+        "top32_energy": 0.23775
+      },
+      {
+        "key": "model.layers.13.self_attn.v_proj.weight",
+        "shape": [
+          4096,
+          4096
+        ],
+        "rel_fro": 0.004937,
+        "diff_fro": 0.546861,
+        "top1_energy": 0.04383,
+        "top2_energy": 0.06254,
+        "top8_energy": 0.13053,
+        "top32_energy": 0.25722
+      },
+      {
+        "key": "model.layers.14.mlp.down_proj.weight",
+        "shape": [
+          4096,
+          11008
+        ],
+        "rel_fro": 0.004327,
+        "diff_fro": 0.902153,
+        "top1_energy": 0.01728,
+        "top2_energy": 0.02869,
+        "top8_energy": 0.06509,
+        "top32_energy": 0.14075
+      },
+      {
+        "key": "model.layers.14.mlp.gate_proj.weight",
+        "shape": [
+          11008,
+          4096
+        ],
+        "rel_fro": 0.004413,
+        "diff_fro": 0.91086,
+        "top1_energy": 0.03251,
+        "top2_energy": 0.05229,
+        "top8_energy": 0.10403,
+        "top32_energy": 0.20303
+      },
+      {
+        "key": "model.layers.14.mlp.up_proj.weight",
+        "shape": [
+          11008,
+          4096
+        ],
+        "rel_fro": 0.004297,
+        "diff_fro": 0.905485,
+        "top1_energy": 0.03354,
+        "top2_energy": 0.05352,
+        "top8_energy": 0.10625,
+        "top32_energy": 0.20708
+      },
+      {
+        "key": "model.layers.14.self_attn.k_proj.weight",
+        "shape": [
+          4096,
+          4096
+        ],
+        "rel_fro": 0.003765,
+        "diff_fro": 0.561305,
+        "top1_energy": 0.01853,
+        "top2_energy": 0.03068,
+        "top8_energy": 0.0888,
+        "top32_energy": 0.22205
+      },
+      {
+        "key": "model.layers.14.self_attn.o_proj.weight",
+        "shape": [
+          4096,
+          4096
+        ],
+        "rel_fro": 0.004936,
+        "diff_fro": 0.548316,
+        "top1_energy": 0.03091,
+        "top2_energy": 0.0504,
+        "top8_energy": 0.10621,
+        "top32_energy": 0.21659
+      },
+      {
+        "key": "model.layers.14.self_attn.q_proj.weight",
+        "shape": [
+          4096,
+          4096
+        ],
+        "rel_fro": 0.003761,
+        "diff_fro": 0.560958,
+        "top1_energy": 0.02819,
+        "top2_energy": 0.04781,
+        "top8_energy": 0.10844,
+        "top32_energy": 0.23777
+      },
+      {
+        "key": "model.layers.14.self_attn.v_proj.weight",
+        "shape": [
+          4096,
+          4096
+        ],
+        "rel_fro": 0.00477,
+        "diff_fro": 0.542841,
+        "top1_energy": 0.04222,
+        "top2_energy": 0.06052,
+        "top8_energy": 0.12615,
+        "top32_energy": 0.24662
+      },
+      {
+        "key": "model.layers.15.mlp.down_proj.weight",
+        "shape": [
+          4096,
+          11008
+        ],
+        "rel_fro": 0.004304,
+        "diff_fro": 0.902246,
+        "top1_energy": 0.02068,
+        "top2_energy": 0.03263,
+        "top8_energy": 0.06894,
+        "top32_energy": 0.1473
+      },
+      {
+        "key": "model.layers.15.mlp.gate_proj.weight",
+        "shape": [
+          11008,
+          4096
+        ],
+        "rel_fro": 0.004372,
+        "diff_fro": 0.911692,
+        "top1_energy": 0.04012,
+        "top2_energy": 0.06214,
+        "top8_energy": 0.11333,
+        "top32_energy": 0.21326
+      },
+      {
+        "key": "model.layers.15.mlp.up_proj.weight",
+        "shape": [
+          11008,
+          4096
+        ],
+        "rel_fro": 0.004264,
+        "diff_fro": 0.906141,
+        "top1_energy": 0.03954,
+        "top2_energy": 0.06097,
+        "top8_energy": 0.11285,
+        "top32_energy": 0.21519
+      },
+      {
+        "key": "model.layers.15.self_attn.k_proj.weight",
+        "shape": [
+          4096,
+          4096
+        ],
+        "rel_fro": 0.004026,
+        "diff_fro": 0.562141,
+        "top1_energy": 0.01872,
+        "top2_energy": 0.03074,
+        "top8_energy": 0.08562,
+        "top32_energy": 0.21277
+      },
+      {
+        "key": "model.layers.15.self_attn.o_proj.weight",
+        "shape": [
+          4096,
+          4096
+        ],
+        "rel_fro": 0.004759,
+        "diff_fro": 0.551339,
+        "top1_energy": 0.03197,
+        "top2_energy": 0.05081,
+        "top8_energy": 0.09909,
+        "top32_energy": 0.20802
+      },
+      {
+        "key": "model.layers.15.self_attn.q_proj.weight",
+        "shape": [
+          4096,
+          4096
+        ],
+        "rel_fro": 0.003938,
+        "diff_fro": 0.563632,
+        "top1_energy": 0.03511,
+        "top2_energy": 0.0627,
+        "top8_energy": 0.12643,
+        "top32_energy": 0.25583
+      },
+      {
+        "key": "model.layers.15.self_attn.v_proj.weight",
+        "shape": [
+          4096,
+          4096
+        ],
+        "rel_fro": 0.004588,
+        "diff_fro": 0.542514,
+        "top1_energy": 0.03736,
+        "top2_energy": 0.05655,
+        "top8_energy": 0.11849,
+        "top32_energy": 0.2399
+      },
+      {
+        "key": "model.layers.16.mlp.down_proj.weight",
+        "shape": [
+          4096,
+          11008
+        ],
+        "rel_fro": 0.004315,
+        "diff_fro": 0.905697,
+        "top1_energy": 0.02054,
+        "top2_energy": 0.0315,
+        "top8_energy": 0.06534,
+        "top32_energy": 0.14179
+      },
+      {
+        "key": "model.layers.16.mlp.gate_proj.weight",
+        "shape": [
+          11008,
+          4096
+        ],
+        "rel_fro": 0.004344,
+        "diff_fro": 0.911609,
+        "top1_energy": 0.04292,
+        "top2_energy": 0.06665,
+        "top8_energy": 0.11972,
+        "top32_energy": 0.22124
+      },
+      {
+        "key": "model.layers.16.mlp.up_proj.weight",
+        "shape": [
+          11008,
+          4096
+        ],
+        "rel_fro": 0.00427,
+        "diff_fro": 0.907869,
+        "top1_energy": 0.04396,
+        "top2_energy": 0.06699,
+        "top8_energy": 0.12109,
+        "top32_energy": 0.22426
+      },
+      {
+        "key": "model.layers.16.self_attn.k_proj.weight",
+        "shape": [
+          4096,
+          4096
+        ],
+        "rel_fro": 0.004057,
+        "diff_fro": 0.561296,
+        "top1_energy": 0.02202,
+        "top2_energy": 0.03639,
+        "top8_energy": 0.09536,
+        "top32_energy": 0.22052
+      },
+      {
+        "key": "model.layers.16.self_attn.o_proj.weight",
+        "shape": [
+          4096,
+          4096
+        ],
+        "rel_fro": 0.004753,
+        "diff_fro": 0.550988,
+        "top1_energy": 0.03265,
+        "top2_energy": 0.05014,
+        "top8_energy": 0.10483,
+        "top32_energy": 0.22319
+      },
+      {
+        "key": "model.layers.16.self_attn.q_proj.weight",
+        "shape": [
+          4096,
+          4096
+        ],
+        "rel_fro": 0.003987,
+        "diff_fro": 0.561164,
+        "top1_energy": 0.04568,
+        "top2_energy": 0.07544,
+        "top8_energy": 0.14135,
+        "top32_energy": 0.27049
+      },
+      {
+        "key": "model.layers.16.self_attn.v_proj.weight",
+        "shape": [
+          4096,
+          4096
+        ],
+        "rel_fro": 0.004581,
+        "diff_fro": 0.541936,
+        "top1_energy": 0.0397,
+        "top2_energy": 0.05912,
+        "top8_energy": 0.12268,
+        "top32_energy": 0.24699
+      },
+      {
+        "key": "model.layers.17.mlp.down_proj.weight",
+        "shape": [
+          4096,
+          11008
+        ],
+        "rel_fro": 0.004315,
+        "diff_fro": 0.907416,
+        "top1_energy": 0.02035,
+        "top2_energy": 0.0313,
+        "top8_energy": 0.06444,
+        "top32_energy": 0.14122
+      },
+      {
+        "key": "model.layers.17.mlp.gate_proj.weight",
+        "shape": [
+          11008,
+          4096
+        ],
+        "rel_fro": 0.00433,
+        "diff_fro": 0.912675,
+        "top1_energy": 0.04352,
+        "top2_energy": 0.06633,
+        "top8_energy": 0.1199,
+        "top32_energy": 0.22065
+      },
+      {
+        "key": "model.layers.17.mlp.up_proj.weight",
+        "shape": [
+          11008,
+          4096
+        ],
+        "rel_fro": 0.004273,
+        "diff_fro": 0.909652,
+        "top1_energy": 0.04417,
+        "top2_energy": 0.06662,
+        "top8_energy": 0.12056,
+        "top32_energy": 0.22338
+      },
+      {
+        "key": "model.layers.17.self_attn.k_proj.weight",
+        "shape": [
+          4096,
+          4096
+        ],
+        "rel_fro": 0.003929,
+        "diff_fro": 0.557099,
+        "top1_energy": 0.02516,
+        "top2_energy": 0.03868,
+        "top8_energy": 0.09077,
+        "top32_energy": 0.21309
+      },
+      {
+        "key": "model.layers.17.self_attn.o_proj.weight",
+        "shape": [
+          4096,
+          4096
+        ],
+        "rel_fro": 0.004729,
+        "diff_fro": 0.548098,
+        "top1_energy": 0.04303,
+        "top2_energy": 0.06206,
+        "top8_energy": 0.11457,
+        "top32_energy": 0.22718
+      },
+      {
+        "key": "model.layers.17.self_attn.q_proj.weight",
+        "shape": [
+          4096,
+          4096
+        ],
+        "rel_fro": 0.003896,
+        "diff_fro": 0.558252,
+        "top1_energy": 0.04425,
+        "top2_energy": 0.07211,
+        "top8_energy": 0.1333,
+        "top32_energy": 0.25913
+      },
+      {
+        "key": "model.layers.17.self_attn.v_proj.weight",
+        "shape": [
+          4096,
+          4096
+        ],
+        "rel_fro": 0.004644,
+        "diff_fro": 0.543457,
+        "top1_energy": 0.04673,
+        "top2_energy": 0.06574,
+        "top8_energy": 0.12872,
+        "top32_energy": 0.24968
+      },
+      {
+        "key": "model.layers.18.mlp.down_proj.weight",
+        "shape": [
+          4096,
+          11008
+        ],
+        "rel_fro": 0.004303,
+        "diff_fro": 0.910473,
+        "top1_energy": 0.02011,
+        "top2_energy": 0.03001,
+        "top8_energy": 0.06308,
+        "top32_energy": 0.13801
+      },
+      {
+        "key": "model.layers.18.mlp.gate_proj.weight",
+        "shape": [
+          11008,
+          4096
+        ],
+        "rel_fro": 0.004329,
+        "diff_fro": 0.916369,
+        "top1_energy": 0.04325,
+        "top2_energy": 0.06404,
+        "top8_energy": 0.11721,
+        "top32_energy": 0.21807
+      },
+      {
+        "key": "model.layers.18.mlp.up_proj.weight",
+        "shape": [
+          11008,
+          4096
+        ],
+        "rel_fro": 0.004264,
+        "diff_fro": 0.911868,
+        "top1_energy": 0.04238,
+        "top2_energy": 0.06286,
+        "top8_energy": 0.11622,
+        "top32_energy": 0.21913
+      },
+      {
+        "key": "model.layers.18.self_attn.k_proj.weight",
+        "shape": [
+          4096,
+          4096
+        ],
+        "rel_fro": 0.004006,
+        "diff_fro": 0.558295,
+        "top1_energy": 0.0222,
+        "top2_energy": 0.03653,
+        "top8_energy": 0.0896,
+        "top32_energy": 0.21267
+      },
+      {
+        "key": "model.layers.18.self_attn.o_proj.weight",
+        "shape": [
+          4096,
+          4096
+        ],
+        "rel_fro": 0.004656,
+        "diff_fro": 0.55217,
+        "top1_energy": 0.03155,
+        "top2_energy": 0.04957,
+        "top8_energy": 0.09982,
+        "top32_energy": 0.20975
+      },
+      {
+        "key": "model.layers.18.self_attn.q_proj.weight",
+        "shape": [
+          4096,
+          4096
+        ],
+        "rel_fro": 0.003956,
+        "diff_fro": 0.557093,
+        "top1_energy": 0.03958,
+        "top2_energy": 0.06508,
+        "top8_energy": 0.1275,
+        "top32_energy": 0.25122
+      },
+      {
+        "key": "model.layers.18.self_attn.v_proj.weight",
+        "shape": [
+          4096,
+          4096
+        ],
+        "rel_fro": 0.004542,
+        "diff_fro": 0.545733,
+        "top1_energy": 0.04808,
+        "top2_energy": 0.06709,
+        "top8_energy": 0.12814,
+        "top32_energy": 0.24541
+      },
+      {
+        "key": "model.layers.19.mlp.down_proj.weight",
+        "shape": [
+          4096,
+          11008
+        ],
+        "rel_fro": 0.00431,
+        "diff_fro": 0.91227,
+        "top1_energy": 0.02227,
+        "top2_energy": 0.03118,
+        "top8_energy": 0.0631,
+        "top32_energy": 0.13564
+      },
+      {
+        "key": "model.layers.19.mlp.gate_proj.weight",
+        "shape": [
+          11008,
+          4096
+        ],
+        "rel_fro": 0.004294,
+        "diff_fro": 0.91745,
+        "top1_energy": 0.04482,
+        "top2_energy": 0.06365,
+        "top8_energy": 0.11775,
+        "top32_energy": 0.2212
+      },
+      {
+        "key": "model.layers.19.mlp.up_proj.weight",
+        "shape": [
+          11008,
+          4096
+        ],
+        "rel_fro": 0.004292,
+        "diff_fro": 0.915227,
+        "top1_energy": 0.04501,
+        "top2_energy": 0.06393,
+        "top8_energy": 0.11852,
+        "top32_energy": 0.22421
+      },
+      {
+        "key": "model.layers.19.self_attn.k_proj.weight",
+        "shape": [
+          4096,
+          4096
+        ],
+        "rel_fro": 0.004107,
+        "diff_fro": 0.556127,
+        "top1_energy": 0.02302,
+        "top2_energy": 0.03719,
+        "top8_energy": 0.09012,
+        "top32_energy": 0.21381
+      },
+      {
+        "key": "model.layers.19.self_attn.o_proj.weight",
+        "shape": [
+          4096,
+          4096
+        ],
+        "rel_fro": 0.004516,
+        "diff_fro": 0.552761,
+        "top1_energy": 0.03452,
+        "top2_energy": 0.0499,
+        "top8_energy": 0.09876,
+        "top32_energy": 0.20292
+      },
+      {
+        "key": "model.layers.19.self_attn.q_proj.weight",
+        "shape": [
+          4096,
+          4096
+        ],
+        "rel_fro": 0.004035,
+        "diff_fro": 0.557479,
+        "top1_energy": 0.03732,
+        "top2_energy": 0.0586,
+        "top8_energy": 0.11784,
+        "top32_energy": 0.24667
+      },
+      {
+        "key": "model.layers.19.self_attn.v_proj.weight",
+        "shape": [
+          4096,
+          4096
+        ],
+        "rel_fro": 0.004462,
+        "diff_fro": 0.550322,
+        "top1_energy": 0.04851,
+        "top2_energy": 0.06743,
+        "top8_energy": 0.1262,
+        "top32_energy": 0.24164
+      },
+      {
+        "key": "model.layers.2.mlp.down_proj.weight",
+        "shape": [
+          4096,
+          11008
+        ],
+        "rel_fro": 0.004438,
+        "diff_fro": 0.906742,
+        "top1_energy": 0.01251,
+        "top2_energy": 0.02005,
+        "top8_energy": 0.05163,
+        "top32_energy": 0.13027
+      },
+      {
+        "key": "model.layers.2.mlp.gate_proj.weight",
+        "shape": [
+          11008,
+          4096
+        ],
+        "rel_fro": 0.004362,
+        "diff_fro": 0.903421,
+        "top1_energy": 0.02974,
+        "top2_energy": 0.04127,
+        "top8_energy": 0.08837,
+        "top32_energy": 0.19708
+      },
+      {
+        "key": "model.layers.2.mlp.up_proj.weight",
+        "shape": [
+          11008,
+          4096
+        ],
+        "rel_fro": 0.004464,
+        "diff_fro": 0.90517,
+        "top1_energy": 0.03133,
+        "top2_energy": 0.0438,
+        "top8_energy": 0.09239,
+        "top32_energy": 0.20315
+      },
+      {
+        "key": "model.layers.2.self_attn.k_proj.weight",
+        "shape": [
+          4096,
+          4096
+        ],
+        "rel_fro": 0.003438,
+        "diff_fro": 0.519057,
+        "top1_energy": 0.02965,
+        "top2_energy": 0.04972,
+        "top8_energy": 0.12467,
+        "top32_energy": 0.28917
+      },
+      {
+        "key": "model.layers.2.self_attn.o_proj.weight",
+        "shape": [
+          4096,
+          4096
+        ],
+        "rel_fro": 0.005153,
+        "diff_fro": 0.546896,
+        "top1_energy": 0.04798,
+        "top2_energy": 0.07182,
+        "top8_energy": 0.12597,
+        "top32_energy": 0.23725
+      },
+      {
+        "key": "model.layers.2.self_attn.q_proj.weight",
+        "shape": [
+          4096,
+          4096
+        ],
+        "rel_fro": 0.003443,
+        "diff_fro": 0.522322,
+        "top1_energy": 0.03071,
+        "top2_energy": 0.04496,
+        "top8_energy": 0.11145,
+        "top32_energy": 0.27478
+      },
+      {
+        "key": "model.layers.2.self_attn.v_proj.weight",
+        "shape": [
+          4096,
+          4096
+        ],
+        "rel_fro": 0.005025,
+        "diff_fro": 0.542534,
+        "top1_energy": 0.05258,
+        "top2_energy": 0.08875,
+        "top8_energy": 0.17443,
+        "top32_energy": 0.31072
+      },
+      {
+        "key": "model.layers.20.mlp.down_proj.weight",
+        "shape": [
+          4096,
+          11008
+        ],
+        "rel_fro": 0.004304,
+        "diff_fro": 0.914772,
+        "top1_energy": 0.02061,
+        "top2_energy": 0.02836,
+        "top8_energy": 0.05979,
+        "top32_energy": 0.13232
+      },
+      {
+        "key": "model.layers.20.mlp.gate_proj.weight",
+        "shape": [
+          11008,
+          4096
+        ],
+        "rel_fro": 0.004286,
+        "diff_fro": 0.920482,
+        "top1_energy": 0.04976,
+        "top2_energy": 0.06796,
+        "top8_energy": 0.12323,
+        "top32_energy": 0.22936
+      },
+      {
+        "key": "model.layers.20.mlp.up_proj.weight",
+        "shape": [
+          11008,
+          4096
+        ],
+        "rel_fro": 0.0043,
+        "diff_fro": 0.91878,
+        "top1_energy": 0.04921,
+        "top2_energy": 0.06706,
+        "top8_energy": 0.12322,
+        "top32_energy": 0.23175
+      },
+      {
+        "key": "model.layers.20.self_attn.k_proj.weight",
+        "shape": [
+          4096,
+          4096
+        ],
+        "rel_fro": 0.004179,
+        "diff_fro": 0.558637,
+        "top1_energy": 0.02756,
+        "top2_energy": 0.04187,
+        "top8_energy": 0.09488,
+        "top32_energy": 0.21855
+      },
+      {
+        "key": "model.layers.20.self_attn.o_proj.weight",
+        "shape": [
+          4096,
+          4096
+        ],
+        "rel_fro": 0.004407,
+        "diff_fro": 0.554377,
+        "top1_energy": 0.03568,
+        "top2_energy": 0.05001,
+        "top8_energy": 0.1043,
+        "top32_energy": 0.21779
+      },
+      {
+        "key": "model.layers.20.self_attn.q_proj.weight",
+        "shape": [
+          4096,
+          4096
+        ],
+        "rel_fro": 0.00411,
+        "diff_fro": 0.557959,
+        "top1_energy": 0.04112,
+        "top2_energy": 0.06269,
+        "top8_energy": 0.12478,
+        "top32_energy": 0.25332
+      },
+      {
+        "key": "model.layers.20.self_attn.v_proj.weight",
+        "shape": [
+          4096,
+          4096
+        ],
+        "rel_fro": 0.004372,
+        "diff_fro": 0.551253,
+        "top1_energy": 0.0518,
+        "top2_energy": 0.07058,
+        "top8_energy": 0.13179,
+        "top32_energy": 0.25324
+      },
+      {
+        "key": "model.layers.21.mlp.down_proj.weight",
+        "shape": [
+          4096,
+          11008
+        ],
+        "rel_fro": 0.004297,
+        "diff_fro": 0.915446,
+        "top1_energy": 0.01692,
+        "top2_energy": 0.02381,
+        "top8_energy": 0.05435,
+        "top32_energy": 0.12707
+      },
+      {
+        "key": "model.layers.21.mlp.gate_proj.weight",
+        "shape": [
+          11008,
+          4096
+        ],
+        "rel_fro": 0.004275,
+        "diff_fro": 0.920539,
+        "top1_energy": 0.04944,
+        "top2_energy": 0.06657,
+        "top8_energy": 0.12252,
+        "top32_energy": 0.22913
+      },
+      {
+        "key": "model.layers.21.mlp.up_proj.weight",
+        "shape": [
+          11008,
+          4096
+        ],
+        "rel_fro": 0.004302,
+        "diff_fro": 0.919411,
+        "top1_energy": 0.05014,
+        "top2_energy": 0.06779,
+        "top8_energy": 0.12427,
+        "top32_energy": 0.23144
+      },
+      {
+        "key": "model.layers.21.self_attn.k_proj.weight",
+        "shape": [
+          4096,
+          4096
+        ],
+        "rel_fro": 0.004077,
+        "diff_fro": 0.557052,
+        "top1_energy": 0.03366,
+        "top2_energy": 0.04668,
+        "top8_energy": 0.09786,
+        "top32_energy": 0.21781
+      },
+      {
+        "key": "model.layers.21.self_attn.o_proj.weight",
+        "shape": [
+          4096,
+          4096
+        ],
+        "rel_fro": 0.004306,
+        "diff_fro": 0.551329,
+        "top1_energy": 0.04102,
+        "top2_energy": 0.05491,
+        "top8_energy": 0.10276,
+        "top32_energy": 0.19562
+      },
+      {
+        "key": "model.layers.21.self_attn.q_proj.weight",
+        "shape": [
+          4096,
+          4096
+        ],
+        "rel_fro": 0.004059,
+        "diff_fro": 0.557612,
+        "top1_energy": 0.03917,
+        "top2_energy": 0.05638,
+        "top8_energy": 0.11288,
+        "top32_energy": 0.24078
+      },
+      {
+        "key": "model.layers.21.self_attn.v_proj.weight",
+        "shape": [
+          4096,
+          4096
+        ],
+        "rel_fro": 0.004296,
+        "diff_fro": 0.552194,
+        "top1_energy": 0.05646,
+        "top2_energy": 0.07883,
+        "top8_energy": 0.14614,
+        "top32_energy": 0.25783
+      },
+      {
+        "key": "model.layers.22.mlp.down_proj.weight",
+        "shape": [
+          4096,
+          11008
+        ],
+        "rel_fro": 0.004279,
+        "diff_fro": 0.916236,
+        "top1_energy": 0.01407,
+        "top2_energy": 0.02058,
+        "top8_energy": 0.0522,
+        "top32_energy": 0.12445
+      },
+      {
+        "key": "model.layers.22.mlp.gate_proj.weight",
+        "shape": [
+          11008,
+          4096
+        ],
+        "rel_fro": 0.004265,
+        "diff_fro": 0.920441,
+        "top1_energy": 0.04786,
+        "top2_energy": 0.06463,
+        "top8_energy": 0.11946,
+        "top32_energy": 0.22546
+      },
+      {
+        "key": "model.layers.22.mlp.up_proj.weight",
+        "shape": [
+          11008,
+          4096
+        ],
+        "rel_fro": 0.004278,
+        "diff_fro": 0.918375,
+        "top1_energy": 0.04698,
+        "top2_energy": 0.06403,
+        "top8_energy": 0.11885,
+        "top32_energy": 0.22568
+      },
+      {
+        "key": "model.layers.22.self_attn.k_proj.weight",
+        "shape": [
+          4096,
+          4096
+        ],
+        "rel_fro": 0.004074,
+        "diff_fro": 0.555856,
+        "top1_energy": 0.02846,
+        "top2_energy": 0.04256,
+        "top8_energy": 0.09057,
+        "top32_energy": 0.20659
+      },
+      {
+        "key": "model.layers.22.self_attn.o_proj.weight",
+        "shape": [
+          4096,
+          4096
+        ],
+        "rel_fro": 0.00432,
+        "diff_fro": 0.554848,
+        "top1_energy": 0.03153,
+        "top2_energy": 0.04395,
+        "top8_energy": 0.08727,
+        "top32_energy": 0.18526
+      },
+      {
+        "key": "model.layers.22.self_attn.q_proj.weight",
+        "shape": [
+          4096,
+          4096
+        ],
+        "rel_fro": 0.004046,
+        "diff_fro": 0.556651,
+        "top1_energy": 0.03693,
+        "top2_energy": 0.05541,
+        "top8_energy": 0.11056,
+        "top32_energy": 0.23206
+      },
+      {
+        "key": "model.layers.22.self_attn.v_proj.weight",
+        "shape": [
+          4096,
+          4096
+        ],
+        "rel_fro": 0.004262,
+        "diff_fro": 0.552636,
+        "top1_energy": 0.04814,
+        "top2_energy": 0.06575,
+        "top8_energy": 0.12374,
+        "top32_energy": 0.2315
+      },
+      {
+        "key": "model.layers.23.mlp.down_proj.weight",
+        "shape": [
+          4096,
+          11008
+        ],
+        "rel_fro": 0.004264,
+        "diff_fro": 0.91688,
+        "top1_energy": 0.0119,
+        "top2_energy": 0.01902,
+        "top8_energy": 0.05125,
+        "top32_energy": 0.12648
+      },
+      {
+        "key": "model.layers.23.mlp.gate_proj.weight",
+        "shape": [
+          11008,
+          4096
+        ],
+        "rel_fro": 0.004261,
+        "diff_fro": 0.920538,
+        "top1_energy": 0.04418,
+        "top2_energy": 0.06099,
+        "top8_energy": 0.1149,
+        "top32_energy": 0.21644
+      },
+      {
+        "key": "model.layers.23.mlp.up_proj.weight",
+        "shape": [
+          11008,
+          4096
+        ],
+        "rel_fro": 0.004262,
+        "diff_fro": 0.918086,
+        "top1_energy": 0.04406,
+        "top2_energy": 0.06081,
+        "top8_energy": 0.11363,
+        "top32_energy": 0.21558
+      },
+      {
+        "key": "model.layers.23.self_attn.k_proj.weight",
+        "shape": [
+          4096,
+          4096
+        ],
+        "rel_fro": 0.004212,
+        "diff_fro": 0.560852,
+        "top1_energy": 0.02481,
+        "top2_energy": 0.03562,
+        "top8_energy": 0.08547,
+        "top32_energy": 0.19937
+      },
+      {
+        "key": "model.layers.23.self_attn.o_proj.weight",
+        "shape": [
+          4096,
+          4096
+        ],
+        "rel_fro": 0.004231,
+        "diff_fro": 0.555264,
+        "top1_energy": 0.02629,
+        "top2_energy": 0.03646,
+        "top8_energy": 0.07596,
+        "top32_energy": 0.16789
+      },
+      {
+        "key": "model.layers.23.self_attn.q_proj.weight",
+        "shape": [
+          4096,
+          4096
+        ],
+        "rel_fro": 0.00416,
+        "diff_fro": 0.560693,
+        "top1_energy": 0.03366,
+        "top2_energy": 0.04708,
+        "top8_energy": 0.10331,
+        "top32_energy": 0.22174
+      },
+      {
+        "key": "model.layers.23.self_attn.v_proj.weight",
+        "shape": [
+          4096,
+          4096
+        ],
+        "rel_fro": 0.004193,
+        "diff_fro": 0.555062,
+        "top1_energy": 0.04762,
+        "top2_energy": 0.0626,
+        "top8_energy": 0.12304,
+        "top32_energy": 0.22832
+      },
+      {
+        "key": "model.layers.24.mlp.down_proj.weight",
+        "shape": [
+          4096,
+          11008
+        ],
+        "rel_fro": 0.004238,
+        "diff_fro": 0.916714,
+        "top1_energy": 0.0097,
+        "top2_energy": 0.01781,
+        "top8_energy": 0.05372,
+        "top32_energy": 0.13463
+      },
+      {
+        "key": "model.layers.24.mlp.gate_proj.weight",
+        "shape": [
+          11008,
+          4096
+        ],
+        "rel_fro": 0.004261,
+        "diff_fro": 0.92008,
+        "top1_energy": 0.04128,
+        "top2_energy": 0.05755,
+        "top8_energy": 0.10823,
+        "top32_energy": 0.20584
+      },
+      {
+        "key": "model.layers.24.mlp.up_proj.weight",
+        "shape": [
+          11008,
+          4096
+        ],
+        "rel_fro": 0.004235,
+        "diff_fro": 0.917878,
+        "top1_energy": 0.04035,
+        "top2_energy": 0.05615,
+        "top8_energy": 0.10672,
+        "top32_energy": 0.20484
+      },
+      {
+        "key": "model.layers.24.self_attn.k_proj.weight",
+        "shape": [
+          4096,
+          4096
+        ],
+        "rel_fro": 0.004312,
+        "diff_fro": 0.559795,
+        "top1_energy": 0.0272,
+        "top2_energy": 0.03889,
+        "top8_energy": 0.09117,
+        "top32_energy": 0.2052
+      },
+      {
+        "key": "model.layers.24.self_attn.o_proj.weight",
+        "shape": [
+          4096,
+          4096
+        ],
+        "rel_fro": 0.004136,
+        "diff_fro": 0.550593,
+        "top1_energy": 0.02874,
+        "top2_energy": 0.0435,
+        "top8_energy": 0.09482,
+        "top32_energy": 0.1969
+      },
+      {
+        "key": "model.layers.24.self_attn.q_proj.weight",
+        "shape": [
+          4096,
+          4096
+        ],
+        "rel_fro": 0.004239,
+        "diff_fro": 0.560471,
+        "top1_energy": 0.03481,
+        "top2_energy": 0.05142,
+        "top8_energy": 0.10663,
+        "top32_energy": 0.2267
+      },
+      {
+        "key": "model.layers.24.self_attn.v_proj.weight",
+        "shape": [
+          4096,
+          4096
+        ],
+        "rel_fro": 0.0041,
+        "diff_fro": 0.550618,
+        "top1_energy": 0.04644,
+        "top2_energy": 0.06201,
+        "top8_energy": 0.12492,
+        "top32_energy": 0.23354
+      },
+      {
+        "key": "model.layers.25.mlp.down_proj.weight",
+        "shape": [
+          4096,
+          11008
+        ],
+        "rel_fro": 0.004213,
+        "diff_fro": 0.915346,
+        "top1_energy": 0.00998,
+        "top2_energy": 0.01975,
+        "top8_energy": 0.06258,
+        "top32_energy": 0.15431
+      },
+      {
+        "key": "model.layers.25.mlp.gate_proj.weight",
+        "shape": [
+          11008,
+          4096
+        ],
+        "rel_fro": 0.004252,
+        "diff_fro": 0.918929,
+        "top1_energy": 0.03819,
+        "top2_energy": 0.05443,
+        "top8_energy": 0.10309,
+        "top32_energy": 0.1953
+      },
+      {
+        "key": "model.layers.25.mlp.up_proj.weight",
+        "shape": [
+          11008,
+          4096
+        ],
+        "rel_fro": 0.004199,
+        "diff_fro": 0.915079,
+        "top1_energy": 0.03655,
+        "top2_energy": 0.05235,
+        "top8_energy": 0.1002,
+        "top32_energy": 0.1927
+      },
+      {
+        "key": "model.layers.25.self_attn.k_proj.weight",
+        "shape": [
+          4096,
+          4096
+        ],
+        "rel_fro": 0.004344,
+        "diff_fro": 0.563272,
+        "top1_energy": 0.02458,
+        "top2_energy": 0.03642,
+        "top8_energy": 0.09051,
+        "top32_energy": 0.20292
+      },
+      {
+        "key": "model.layers.25.self_attn.o_proj.weight",
+        "shape": [
+          4096,
+          4096
+        ],
+        "rel_fro": 0.004039,
+        "diff_fro": 0.552075,
+        "top1_energy": 0.02684,
+        "top2_energy": 0.03899,
+        "top8_energy": 0.08291,
+        "top32_energy": 0.18607
+      },
+      {
+        "key": "model.layers.25.self_attn.q_proj.weight",
+        "shape": [
+          4096,
+          4096
+        ],
+        "rel_fro": 0.004273,
+        "diff_fro": 0.562674,
+        "top1_energy": 0.03419,
+        "top2_energy": 0.04811,
+        "top8_energy": 0.10478,
+        "top32_energy": 0.21845
+      },
+      {
+        "key": "model.layers.25.self_attn.v_proj.weight",
+        "shape": [
+          4096,
+          4096
+        ],
+        "rel_fro": 0.004006,
+        "diff_fro": 0.55134,
+        "top1_energy": 0.04486,
+        "top2_energy": 0.05928,
+        "top8_energy": 0.11706,
+        "top32_energy": 0.22138
+      },
+      {
+        "key": "model.layers.26.mlp.down_proj.weight",
+        "shape": [
+          4096,
+          11008
+        ],
+        "rel_fro": 0.004178,
+        "diff_fro": 0.911121,
+        "top1_energy": 0.01274,
+        "top2_energy": 0.02478,
+        "top8_energy": 0.07481,
+        "top32_energy": 0.18216
+      },
+      {
+        "key": "model.layers.26.mlp.gate_proj.weight",
+        "shape": [
+          11008,
+          4096
+        ],
+        "rel_fro": 0.004235,
+        "diff_fro": 0.91523,
+        "top1_energy": 0.03804,
+        "top2_energy": 0.05378,
+        "top8_energy": 0.09986,
+        "top32_energy": 0.18879
+      },
+      {
+        "key": "model.layers.26.mlp.up_proj.weight",
+        "shape": [
+          11008,
+          4096
+        ],
+        "rel_fro": 0.004158,
+        "diff_fro": 0.911222,
+        "top1_energy": 0.03642,
+        "top2_energy": 0.05189,
+        "top8_energy": 0.09709,
+        "top32_energy": 0.18707
+      },
+      {
+        "key": "model.layers.26.self_attn.k_proj.weight",
+        "shape": [
+          4096,
+          4096
+        ],
+        "rel_fro": 0.004364,
+        "diff_fro": 0.559701,
+        "top1_energy": 0.02322,
+        "top2_energy": 0.03581,
+        "top8_energy": 0.08323,
+        "top32_energy": 0.19215
+      },
+      {
+        "key": "model.layers.26.self_attn.o_proj.weight",
+        "shape": [
+          4096,
+          4096
+        ],
+        "rel_fro": 0.003928,
+        "diff_fro": 0.546315,
+        "top1_energy": 0.02683,
+        "top2_energy": 0.0397,
+        "top8_energy": 0.09329,
+        "top32_energy": 0.20751
+      },
+      {
+        "key": "model.layers.26.self_attn.q_proj.weight",
+        "shape": [
+          4096,
+          4096
+        ],
+        "rel_fro": 0.004317,
+        "diff_fro": 0.561896,
+        "top1_energy": 0.03316,
+        "top2_energy": 0.04838,
+        "top8_energy": 0.10325,
+        "top32_energy": 0.21652
+      },
+      {
+        "key": "model.layers.26.self_attn.v_proj.weight",
+        "shape": [
+          4096,
+          4096
+        ],
+        "rel_fro": 0.003889,
+        "diff_fro": 0.54663,
+        "top1_energy": 0.04371,
+        "top2_energy": 0.05736,
+        "top8_energy": 0.10973,
+        "top32_energy": 0.21565
+      },
+      {
+        "key": "model.layers.27.mlp.down_proj.weight",
+        "shape": [
+          4096,
+          11008
+        ],
+        "rel_fro": 0.004147,
+        "diff_fro": 0.90231,
+        "top1_energy": 0.01632,
+        "top2_energy": 0.03227,
+        "top8_energy": 0.0955,
+        "top32_energy": 0.22171
+      },
+      {
+        "key": "model.layers.27.mlp.gate_proj.weight",
+        "shape": [
+          11008,
+          4096
+        ],
+        "rel_fro": 0.004206,
+        "diff_fro": 0.911578,
+        "top1_energy": 0.04053,
+        "top2_energy": 0.05728,
+        "top8_energy": 0.10168,
+        "top32_energy": 0.18831
+      },
+      {
+        "key": "model.layers.27.mlp.up_proj.weight",
+        "shape": [
+          11008,
+          4096
+        ],
+        "rel_fro": 0.004115,
+        "diff_fro": 0.905089,
+        "top1_energy": 0.03841,
+        "top2_energy": 0.05422,
+        "top8_energy": 0.09716,
+        "top32_energy": 0.18495
+      },
+      {
+        "key": "model.layers.27.self_attn.k_proj.weight",
+        "shape": [
+          4096,
+          4096
+        ],
+        "rel_fro": 0.004419,
+        "diff_fro": 0.560783,
+        "top1_energy": 0.02732,
+        "top2_energy": 0.04051,
+        "top8_energy": 0.08904,
+        "top32_energy": 0.20377
+      },
+      {
+        "key": "model.layers.27.self_attn.o_proj.weight",
+        "shape": [
+          4096,
+          4096
+        ],
+        "rel_fro": 0.003797,
+        "diff_fro": 0.540976,
+        "top1_energy": 0.02853,
+        "top2_energy": 0.04066,
+        "top8_energy": 0.09959,
+        "top32_energy": 0.23232
+      },
+      {
+        "key": "model.layers.27.self_attn.q_proj.weight",
+        "shape": [
+          4096,
+          4096
+        ],
+        "rel_fro": 0.004397,
+        "diff_fro": 0.561892,
+        "top1_energy": 0.04098,
+        "top2_energy": 0.0572,
+        "top8_energy": 0.11226,
+        "top32_energy": 0.2278
+      },
+      {
+        "key": "model.layers.27.self_attn.v_proj.weight",
+        "shape": [
+          4096,
+          4096
+        ],
+        "rel_fro": 0.003784,
+        "diff_fro": 0.540835,
+        "top1_energy": 0.0502,
+        "top2_energy": 0.06449,
+        "top8_energy": 0.11684,
+        "top32_energy": 0.21961
+      },
+      {
+        "key": "model.layers.28.mlp.down_proj.weight",
+        "shape": [
+          4096,
+          11008
+        ],
+        "rel_fro": 0.004135,
+        "diff_fro": 0.88188,
+        "top1_energy": 0.0229,
+        "top2_energy": 0.04187,
+        "top8_energy": 0.12999,
+        "top32_energy": 0.30137
+      },
+      {
+        "key": "model.layers.28.mlp.gate_proj.weight",
+        "shape": [
+          11008,
+          4096
+        ],
+        "rel_fro": 0.004104,
+        "diff_fro": 0.90332,
+        "top1_energy": 0.04729,
+        "top2_energy": 0.06515,
+        "top8_energy": 0.10863,
+        "top32_energy": 0.1931
+      },
+      {
+        "key": "model.layers.28.mlp.up_proj.weight",
+        "shape": [
+          11008,
+          4096
+        ],
+        "rel_fro": 0.004076,
+        "diff_fro": 0.892787,
+        "top1_energy": 0.04369,
+        "top2_energy": 0.06042,
+        "top8_energy": 0.10283,
+        "top32_energy": 0.19137
+      },
+      {
+        "key": "model.layers.28.self_attn.k_proj.weight",
+        "shape": [
+          4096,
+          4096
+        ],
+        "rel_fro": 0.004368,
+        "diff_fro": 0.556548,
+        "top1_energy": 0.02943,
+        "top2_energy": 0.04384,
+        "top8_energy": 0.09618,
+        "top32_energy": 0.21083
+      },
+      {
+        "key": "model.layers.28.self_attn.o_proj.weight",
+        "shape": [
+          4096,
+          4096
+        ],
+        "rel_fro": 0.003637,
+        "diff_fro": 0.529258,
+        "top1_energy": 0.03246,
+        "top2_energy": 0.0479,
+        "top8_energy": 0.11962,
+        "top32_energy": 0.27181
+      },
+      {
+        "key": "model.layers.28.self_attn.q_proj.weight",
+        "shape": [
+          4096,
+          4096
+        ],
+        "rel_fro": 0.004376,
+        "diff_fro": 0.557312,
+        "top1_energy": 0.04465,
+        "top2_energy": 0.0597,
+        "top8_energy": 0.11828,
+        "top32_energy": 0.22994
+      },
+      {
+        "key": "model.layers.28.self_attn.v_proj.weight",
+        "shape": [
+          4096,
+          4096
+        ],
+        "rel_fro": 0.003684,
+        "diff_fro": 0.531568,
+        "top1_energy": 0.05181,
+        "top2_energy": 0.06742,
+        "top8_energy": 0.12104,
+        "top32_energy": 0.23027
+      },
+      {
+        "key": "model.layers.29.mlp.down_proj.weight",
+        "shape": [
+          4096,
+          11008
+        ],
+        "rel_fro": 0.004116,
+        "diff_fro": 0.813999,
+        "top1_energy": 0.04066,
+        "top2_energy": 0.07647,
+        "top8_energy": 0.20872,
+        "top32_energy": 0.46158
+      },
+      {
+        "key": "model.layers.29.mlp.gate_proj.weight",
+        "shape": [
+          11008,
+          4096
+        ],
+        "rel_fro": 0.00381,
+        "diff_fro": 0.880972,
+        "top1_energy": 0.06291,
+        "top2_energy": 0.0811,
+        "top8_energy": 0.12142,
+        "top32_energy": 0.20907
+      },
+      {
+        "key": "model.layers.29.mlp.up_proj.weight",
+        "shape": [
+          11008,
+          4096
+        ],
+        "rel_fro": 0.003849,
+        "diff_fro": 0.861332,
+        "top1_energy": 0.05353,
+        "top2_energy": 0.0691,
+        "top8_energy": 0.11841,
+        "top32_energy": 0.22262
+      },
+      {
+        "key": "model.layers.29.self_attn.k_proj.weight",
+        "shape": [
+          4096,
+          4096
+        ],
+        "rel_fro": 0.0043,
+        "diff_fro": 0.558008,
+        "top1_energy": 0.03433,
+        "top2_energy": 0.05041,
+        "top8_energy": 0.10898,
+        "top32_energy": 0.22859
+      },
+      {
+        "key": "model.layers.29.self_attn.o_proj.weight",
+        "shape": [
+          4096,
+          4096
+        ],
+        "rel_fro": 0.003606,
+        "diff_fro": 0.509993,
+        "top1_energy": 0.04387,
+        "top2_energy": 0.06579,
+        "top8_energy": 0.15393,
+        "top32_energy": 0.32978
+      },
+      {
+        "key": "model.layers.29.self_attn.q_proj.weight",
+        "shape": [
+          4096,
+          4096
+        ],
+        "rel_fro": 0.004308,
+        "diff_fro": 0.557908,
+        "top1_energy": 0.0513,
+        "top2_energy": 0.07088,
+        "top8_energy": 0.13609,
+        "top32_energy": 0.25347
+      },
+      {
+        "key": "model.layers.29.self_attn.v_proj.weight",
+        "shape": [
+          4096,
+          4096
+        ],
+        "rel_fro": 0.003703,
+        "diff_fro": 0.524051,
+        "top1_energy": 0.06431,
+        "top2_energy": 0.09302,
+        "top8_energy": 0.14839,
+        "top32_energy": 0.26148
+      },
+      {
+        "key": "model.layers.3.mlp.down_proj.weight",
+        "shape": [
+          4096,
+          11008
+        ],
+        "rel_fro": 0.004469,
+        "diff_fro": 0.909843,
+        "top1_energy": 0.01274,
+        "top2_energy": 0.01938,
+        "top8_energy": 0.04866,
+        "top32_energy": 0.12092
+      },
+      {
+        "key": "model.layers.3.mlp.gate_proj.weight",
+        "shape": [
+          11008,
+          4096
+        ],
+        "rel_fro": 0.004345,
+        "diff_fro": 0.909221,
+        "top1_energy": 0.02643,
+        "top2_energy": 0.04001,
+        "top8_energy": 0.08545,
+        "top32_energy": 0.19079
+      },
+      {
+        "key": "model.layers.3.mlp.up_proj.weight",
+        "shape": [
+          11008,
+          4096
+        ],
+        "rel_fro": 0.004484,
+        "diff_fro": 0.90943,
+        "top1_energy": 0.02675,
+        "top2_energy": 0.04071,
+        "top8_energy": 0.08831,
+        "top32_energy": 0.19747
+      },
+      {
+        "key": "model.layers.3.self_attn.k_proj.weight",
+        "shape": [
+          4096,
+          4096
+        ],
+        "rel_fro": 0.003503,
+        "diff_fro": 0.536824,
+        "top1_energy": 0.03108,
+        "top2_energy": 0.05104,
+        "top8_energy": 0.12538,
+        "top32_energy": 0.29375
+      },
+      {
+        "key": "model.layers.3.self_attn.o_proj.weight",
+        "shape": [
+          4096,
+          4096
+        ],
+        "rel_fro": 0.005039,
+        "diff_fro": 0.548798,
+        "top1_energy": 0.04069,
+        "top2_energy": 0.0613,
+        "top8_energy": 0.11733,
+        "top32_energy": 0.23241
+      },
+      {
+        "key": "model.layers.3.self_attn.q_proj.weight",
+        "shape": [
+          4096,
+          4096
+        ],
+        "rel_fro": 0.0035,
+        "diff_fro": 0.537824,
+        "top1_energy": 0.02686,
+        "top2_energy": 0.04313,
+        "top8_energy": 0.1141,
+        "top32_energy": 0.27641
+      },
+      {
+        "key": "model.layers.3.self_attn.v_proj.weight",
+        "shape": [
+          4096,
+          4096
+        ],
+        "rel_fro": 0.004874,
+        "diff_fro": 0.545747,
+        "top1_energy": 0.05474,
+        "top2_energy": 0.07621,
+        "top8_energy": 0.15367,
+        "top32_energy": 0.29416
+      },
+      {
+        "key": "model.layers.4.mlp.down_proj.weight",
+        "shape": [
+          4096,
+          11008
+        ],
+        "rel_fro": 0.004489,
+        "diff_fro": 0.909969,
+        "top1_energy": 0.01527,
+        "top2_energy": 0.02229,
+        "top8_energy": 0.05305,
+        "top32_energy": 0.12698
+      },
+      {
+        "key": "model.layers.4.mlp.gate_proj.weight",
+        "shape": [
+          11008,
+          4096
+        ],
+        "rel_fro": 0.004321,
+        "diff_fro": 0.912178,
+        "top1_energy": 0.02851,
+        "top2_energy": 0.04135,
+        "top8_energy": 0.08846,
+        "top32_energy": 0.19223
+      },
+      {
+        "key": "model.layers.4.mlp.up_proj.weight",
+        "shape": [
+          11008,
+          4096
+        ],
+        "rel_fro": 0.004507,
+        "diff_fro": 0.911609,
+        "top1_energy": 0.03082,
+        "top2_energy": 0.04422,
+        "top8_energy": 0.09305,
+        "top32_energy": 0.20125
+      },
+      {
+        "key": "model.layers.4.self_attn.k_proj.weight",
+        "shape": [
+          4096,
+          4096
+        ],
+        "rel_fro": 0.0035,
+        "diff_fro": 0.535068,
+        "top1_energy": 0.02869,
+        "top2_energy": 0.04841,
+        "top8_energy": 0.11848,
+        "top32_energy": 0.2695
+      },
+      {
+        "key": "model.layers.4.self_attn.o_proj.weight",
+        "shape": [
+          4096,
+          4096
+        ],
+        "rel_fro": 0.00512,
+        "diff_fro": 0.545434,
+        "top1_energy": 0.05326,
+        "top2_energy": 0.07216,
+        "top8_energy": 0.12928,
+        "top32_energy": 0.2449
+      },
+      {
+        "key": "model.layers.4.self_attn.q_proj.weight",
+        "shape": [
+          4096,
+          4096
+        ],
+        "rel_fro": 0.003536,
+        "diff_fro": 0.541026,
+        "top1_energy": 0.02484,
+        "top2_energy": 0.04037,
+        "top8_energy": 0.10675,
+        "top32_energy": 0.25874
+      },
+      {
+        "key": "model.layers.4.self_attn.v_proj.weight",
+        "shape": [
+          4096,
+          4096
+        ],
+        "rel_fro": 0.004964,
+        "diff_fro": 0.544784,
+        "top1_energy": 0.05661,
+        "top2_energy": 0.08896,
+        "top8_energy": 0.1766,
+        "top32_energy": 0.31649
+      },
+      {
+        "key": "model.layers.5.mlp.down_proj.weight",
+        "shape": [
+          4096,
+          11008
+        ],
+        "rel_fro": 0.004499,
+        "diff_fro": 0.909029,
+        "top1_energy": 0.0171,
+        "top2_energy": 0.02412,
+        "top8_energy": 0.05491,
+        "top32_energy": 0.13001
+      },
+      {
+        "key": "model.layers.5.mlp.gate_proj.weight",
+        "shape": [
+          11008,
+          4096
+        ],
+        "rel_fro": 0.004253,
+        "diff_fro": 0.912722,
+        "top1_energy": 0.02541,
+        "top2_energy": 0.03812,
+        "top8_energy": 0.08705,
+        "top32_energy": 0.19109
+      },
+      {
+        "key": "model.layers.5.mlp.up_proj.weight",
+        "shape": [
+          11008,
+          4096
+        ],
+        "rel_fro": 0.004484,
+        "diff_fro": 0.911021,
+        "top1_energy": 0.02725,
+        "top2_energy": 0.04038,
+        "top8_energy": 0.09183,
+        "top32_energy": 0.20099
+      },
+      {
+        "key": "model.layers.5.self_attn.k_proj.weight",
+        "shape": [
+          4096,
+          4096
+        ],
+        "rel_fro": 0.003629,
+        "diff_fro": 0.53974,
+        "top1_energy": 0.02736,
+        "top2_energy": 0.04038,
+        "top8_energy": 0.09919,
+        "top32_energy": 0.24837
+      },
+      {
+        "key": "model.layers.5.self_attn.o_proj.weight",
+        "shape": [
+          4096,
+          4096
+        ],
+        "rel_fro": 0.005081,
+        "diff_fro": 0.548218,
+        "top1_energy": 0.04221,
+        "top2_energy": 0.06061,
+        "top8_energy": 0.1149,
+        "top32_energy": 0.22766
+      },
+      {
+        "key": "model.layers.5.self_attn.q_proj.weight",
+        "shape": [
+          4096,
+          4096
+        ],
+        "rel_fro": 0.003623,
+        "diff_fro": 0.542174,
+        "top1_energy": 0.02559,
+        "top2_energy": 0.03827,
+        "top8_energy": 0.09857,
+        "top32_energy": 0.2462
+      },
+      {
+        "key": "model.layers.5.self_attn.v_proj.weight",
+        "shape": [
+          4096,
+          4096
+        ],
+        "rel_fro": 0.004917,
+        "diff_fro": 0.548331,
+        "top1_energy": 0.05499,
+        "top2_energy": 0.07819,
+        "top8_energy": 0.15576,
+        "top32_energy": 0.28914
+      },
+      {
+        "key": "model.layers.6.mlp.down_proj.weight",
+        "shape": [
+          4096,
+          11008
+        ],
+        "rel_fro": 0.004464,
+        "diff_fro": 0.909049,
+        "top1_energy": 0.0172,
+        "top2_energy": 0.0245,
+        "top8_energy": 0.0542,
+        "top32_energy": 0.13
+      },
+      {
+        "key": "model.layers.6.mlp.gate_proj.weight",
+        "shape": [
+          11008,
+          4096
+        ],
+        "rel_fro": 0.004271,
+        "diff_fro": 0.91429,
+        "top1_energy": 0.02835,
+        "top2_energy": 0.04128,
+        "top8_energy": 0.09222,
+        "top32_energy": 0.20057
+      },
+      {
+        "key": "model.layers.6.mlp.up_proj.weight",
+        "shape": [
+          11008,
+          4096
+        ],
+        "rel_fro": 0.004453,
+        "diff_fro": 0.911876,
+        "top1_energy": 0.02984,
+        "top2_energy": 0.04275,
+        "top8_energy": 0.0962,
+        "top32_energy": 0.20904
+      },
+      {
+        "key": "model.layers.6.self_attn.k_proj.weight",
+        "shape": [
+          4096,
+          4096
+        ],
+        "rel_fro": 0.003538,
+        "diff_fro": 0.540867,
+        "top1_energy": 0.02657,
+        "top2_energy": 0.04064,
+        "top8_energy": 0.10518,
+        "top32_energy": 0.25786
+      },
+      {
+        "key": "model.layers.6.self_attn.o_proj.weight",
+        "shape": [
+          4096,
+          4096
+        ],
+        "rel_fro": 0.005118,
+        "diff_fro": 0.548379,
+        "top1_energy": 0.03954,
+        "top2_energy": 0.05912,
+        "top8_energy": 0.11718,
+        "top32_energy": 0.23071
+      },
+      {
+        "key": "model.layers.6.self_attn.q_proj.weight",
+        "shape": [
+          4096,
+          4096
+        ],
+        "rel_fro": 0.003543,
+        "diff_fro": 0.544448,
+        "top1_energy": 0.02527,
+        "top2_energy": 0.03992,
+        "top8_energy": 0.10615,
+        "top32_energy": 0.25627
+      },
+      {
+        "key": "model.layers.6.self_attn.v_proj.weight",
+        "shape": [
+          4096,
+          4096
+        ],
+        "rel_fro": 0.004941,
+        "diff_fro": 0.54622,
+        "top1_energy": 0.05032,
+        "top2_energy": 0.07003,
+        "top8_energy": 0.14502,
+        "top32_energy": 0.28601
+      },
+      {
+        "key": "model.layers.7.mlp.down_proj.weight",
+        "shape": [
+          4096,
+          11008
+        ],
+        "rel_fro": 0.004499,
+        "diff_fro": 0.908456,
+        "top1_energy": 0.01802,
+        "top2_energy": 0.02545,
+        "top8_energy": 0.05733,
+        "top32_energy": 0.13274
+      },
+      {
+        "key": "model.layers.7.mlp.gate_proj.weight",
+        "shape": [
+          11008,
+          4096
+        ],
+        "rel_fro": 0.004243,
+        "diff_fro": 0.915358,
+        "top1_energy": 0.02751,
+        "top2_energy": 0.0396,
+        "top8_energy": 0.09264,
+        "top32_energy": 0.20262
+      },
+      {
+        "key": "model.layers.7.mlp.up_proj.weight",
+        "shape": [
+          11008,
+          4096
+        ],
+        "rel_fro": 0.004482,
+        "diff_fro": 0.910739,
+        "top1_energy": 0.02825,
+        "top2_energy": 0.04069,
+        "top8_energy": 0.09586,
+        "top32_energy": 0.21106
+      },
+      {
+        "key": "model.layers.7.self_attn.k_proj.weight",
+        "shape": [
+          4096,
+          4096
+        ],
+        "rel_fro": 0.003675,
+        "diff_fro": 0.551722,
+        "top1_energy": 0.02727,
+        "top2_energy": 0.04045,
+        "top8_energy": 0.10385,
+        "top32_energy": 0.2542
+      },
+      {
+        "key": "model.layers.7.self_attn.o_proj.weight",
+        "shape": [
+          4096,
+          4096
+        ],
+        "rel_fro": 0.005155,
+        "diff_fro": 0.5513,
+        "top1_energy": 0.03205,
+        "top2_energy": 0.04726,
+        "top8_energy": 0.10144,
+        "top32_energy": 0.21329
+      },
+      {
+        "key": "model.layers.7.self_attn.q_proj.weight",
+        "shape": [
+          4096,
+          4096
+        ],
+        "rel_fro": 0.003656,
+        "diff_fro": 0.553048,
+        "top1_energy": 0.02769,
+        "top2_energy": 0.04197,
+        "top8_energy": 0.11134,
+        "top32_energy": 0.26023
+      },
+      {
+        "key": "model.layers.7.self_attn.v_proj.weight",
+        "shape": [
+          4096,
+          4096
+        ],
+        "rel_fro": 0.004958,
+        "diff_fro": 0.548976,
+        "top1_energy": 0.04593,
+        "top2_energy": 0.06595,
+        "top8_energy": 0.13927,
+        "top32_energy": 0.27655
+      },
+      {
+        "key": "model.layers.8.mlp.down_proj.weight",
+        "shape": [
+          4096,
+          11008
+        ],
+        "rel_fro": 0.00448,
+        "diff_fro": 0.907945,
+        "top1_energy": 0.01659,
+        "top2_energy": 0.02443,
+        "top8_energy": 0.0564,
+        "top32_energy": 0.13176
+      },
+      {
+        "key": "model.layers.8.mlp.gate_proj.weight",
+        "shape": [
+          11008,
+          4096
+        ],
+        "rel_fro": 0.004312,
+        "diff_fro": 0.915125,
+        "top1_energy": 0.02809,
+        "top2_energy": 0.04109,
+        "top8_energy": 0.09393,
+        "top32_energy": 0.20205
+      },
+      {
+        "key": "model.layers.8.mlp.up_proj.weight",
+        "shape": [
+          11008,
+          4096
+        ],
+        "rel_fro": 0.004475,
+        "diff_fro": 0.911934,
+        "top1_energy": 0.02988,
+        "top2_energy": 0.04331,
+        "top8_energy": 0.09832,
+        "top32_energy": 0.21118
+      },
+      {
+        "key": "model.layers.8.self_attn.k_proj.weight",
+        "shape": [
+          4096,
+          4096
+        ],
+        "rel_fro": 0.003604,
+        "diff_fro": 0.548721,
+        "top1_energy": 0.02476,
+        "top2_energy": 0.0384,
+        "top8_energy": 0.10247,
+        "top32_energy": 0.25285
+      },
+      {
+        "key": "model.layers.8.self_attn.o_proj.weight",
+        "shape": [
+          4096,
+          4096
+        ],
+        "rel_fro": 0.005205,
+        "diff_fro": 0.550217,
+        "top1_energy": 0.03508,
+        "top2_energy": 0.05376,
+        "top8_energy": 0.11495,
+        "top32_energy": 0.22883
+      },
+      {
+        "key": "model.layers.8.self_attn.q_proj.weight",
+        "shape": [
+          4096,
+          4096
+        ],
+        "rel_fro": 0.003597,
+        "diff_fro": 0.551499,
+        "top1_energy": 0.02602,
+        "top2_energy": 0.04029,
+        "top8_energy": 0.10415,
+        "top32_energy": 0.25188
+      },
+      {
+        "key": "model.layers.8.self_attn.v_proj.weight",
+        "shape": [
+          4096,
+          4096
+        ],
+        "rel_fro": 0.005025,
+        "diff_fro": 0.54937,
+        "top1_energy": 0.04748,
+        "top2_energy": 0.06823,
+        "top8_energy": 0.14184,
+        "top32_energy": 0.28375
+      },
+      {
+        "key": "model.layers.9.mlp.down_proj.weight",
+        "shape": [
+          4096,
+          11008
+        ],
+        "rel_fro": 0.004465,
+        "diff_fro": 0.906051,
+        "top1_energy": 0.01754,
+        "top2_energy": 0.02691,
+        "top8_energy": 0.06093,
+        "top32_energy": 0.13711
+      },
+      {
+        "key": "model.layers.9.mlp.gate_proj.weight",
+        "shape": [
+          11008,
+          4096
+        ],
+        "rel_fro": 0.004303,
+        "diff_fro": 0.914867,
+        "top1_energy": 0.02775,
+        "top2_energy": 0.04078,
+        "top8_energy": 0.09381,
+        "top32_energy": 0.19867
+      },
+      {
+        "key": "model.layers.9.mlp.up_proj.weight",
+        "shape": [
+          11008,
+          4096
+        ],
+        "rel_fro": 0.00445,
+        "diff_fro": 0.910255,
+        "top1_energy": 0.02861,
+        "top2_energy": 0.04319,
+        "top8_energy": 0.09774,
+        "top32_energy": 0.20825
+      },
+      {
+        "key": "model.layers.9.self_attn.k_proj.weight",
+        "shape": [
+          4096,
+          4096
+        ],
+        "rel_fro": 0.003778,
+        "diff_fro": 0.556669,
+        "top1_energy": 0.02102,
+        "top2_energy": 0.03588,
+        "top8_energy": 0.09775,
+        "top32_energy": 0.24293
+      },
+      {
+        "key": "model.layers.9.self_attn.o_proj.weight",
+        "shape": [
+          4096,
+          4096
+        ],
+        "rel_fro": 0.005255,
+        "diff_fro": 0.552172,
+        "top1_energy": 0.0317,
+        "top2_energy": 0.04915,
+        "top8_energy": 0.10162,
+        "top32_energy": 0.20646
+      },
+      {
+        "key": "model.layers.9.self_attn.q_proj.weight",
+        "shape": [
+          4096,
+          4096
+        ],
+        "rel_fro": 0.003724,
+        "diff_fro": 0.557424,
+        "top1_energy": 0.02406,
+        "top2_energy": 0.0383,
+        "top8_energy": 0.1026,
+        "top32_energy": 0.25024
+      },
+      {
+        "key": "model.layers.9.self_attn.v_proj.weight",
+        "shape": [
+          4096,
+          4096
+        ],
+        "rel_fro": 0.005071,
+        "diff_fro": 0.550553,
+        "top1_energy": 0.04393,
+        "top2_energy": 0.06297,
+        "top8_energy": 0.13318,
+        "top32_energy": 0.26676
+      }
+    ]
+  },
+  "base_to_sft": {
+    "pair": "DeepSeek-Prover-V1.5-Base -> V1.5-SFT",
+    "shared_tensors": 273,
+    "nonzero_delta_tensors": 273,
+    "proj_2d_count": 210,
+    "mean_rel_fro": 0.128693,
+    "max_rel_fro": 0.168742,
+    "mean_top1_energy": 0.0064,
+    "mean_top2_energy": 0.01118,
+    "mean_top8_energy": 0.03153,
+    "mean_top32_energy": 0.08817,
+    "by_module_mean_rel_fro": {
+      "mlp.down_proj": 0.12938,
+      "mlp.gate_proj": 0.136833,
+      "mlp.up_proj": 0.1292,
+      "self_attn.k_proj": 0.123227,
+      "self_attn.o_proj": 0.13476,
+      "self_attn.q_proj": 0.123086,
+      "self_attn.v_proj": 0.124363
+    },
+    "by_layer_mean_rel_fro": {
+      "0": 0.108766,
+      "1": 0.110991,
+      "2": 0.115701,
+      "3": 0.117957,
+      "4": 0.122773,
+      "5": 0.124564,
+      "6": 0.124638,
+      "7": 0.1283,
+      "8": 0.128337,
+      "9": 0.132663,
+      "10": 0.132729,
+      "11": 0.135519,
+      "12": 0.133248,
+      "13": 0.136536,
+      "14": 0.131274,
+      "15": 0.135638,
+      "16": 0.13687,
+      "17": 0.133712,
+      "18": 0.134728,
+      "19": 0.134796,
+      "20": 0.13468,
+      "21": 0.132028,
+      "22": 0.133044,
+      "23": 0.135302,
+      "24": 0.135953,
+      "25": 0.135877,
+      "26": 0.132958,
+      "27": 0.129531,
+      "28": 0.121825,
+      "29": 0.109843
+    },
+    "wall_s": 479.6,
+    "tensors": [
+      {
+        "key": "model.layers.0.mlp.down_proj.weight",
+        "shape": [
+          4096,
+          11008
+        ],
+        "rel_fro": 0.125468,
+        "diff_fro": 24.792604,
+        "top1_energy": 0.00417,
+        "top2_energy": 0.0066,
+        "top8_energy": 0.01819,
+        "top32_energy": 0.05324
+      },
+      {
+        "key": "model.layers.0.mlp.gate_proj.weight",
+        "shape": [
+          11008,
+          4096
+        ],
+        "rel_fro": 0.113937,
+        "diff_fro": 21.635359,
+        "top1_energy": 0.00567,
+        "top2_energy": 0.01002,
+        "top8_energy": 0.03275,
+        "top32_energy": 0.096
+      },
+      {
+        "key": "model.layers.0.mlp.up_proj.weight",
+        "shape": [
+          11008,
+          4096
+        ],
+        "rel_fro": 0.119237,
+        "diff_fro": 22.345238,
+        "top1_energy": 0.00473,
+        "top2_energy": 0.00918,
+        "top8_energy": 0.0307,
+        "top32_energy": 0.09235
+      },
+      {
+        "key": "model.layers.0.self_attn.k_proj.weight",
+        "shape": [
+          4096,
+          4096
+        ],
+        "rel_fro": 0.062722,
+        "diff_fro": 5.536758,
+        "top1_energy": 0.08132,
+        "top2_energy": 0.1517,
+        "top8_energy": 0.36638,
+        "top32_energy": 0.67541
+      },
+      {
+        "key": "model.layers.0.self_attn.o_proj.weight",
+        "shape": [
+          4096,
+          4096
+        ],
+        "rel_fro": 0.168742,
+        "diff_fro": 11.365364,
+        "top1_energy": 0.01003,
+        "top2_energy": 0.01921,
+        "top8_energy": 0.05881,
+        "top32_energy": 0.15764
+      },
+      {
+        "key": "model.layers.0.self_attn.q_proj.weight",
+        "shape": [
+          4096,
+          4096
+        ],
+        "rel_fro": 0.059468,
+        "diff_fro": 5.260906,
+        "top1_energy": 0.1003,
+        "top2_energy": 0.14726,
+        "top8_energy": 0.33081,
+        "top32_energy": 0.62678
+      },
+      {
+        "key": "model.layers.0.self_attn.v_proj.weight",
+        "shape": [
+          4096,
+          4096
+        ],
+        "rel_fro": 0.111789,
+        "diff_fro": 9.13322,
+        "top1_energy": 0.01646,
+        "top2_energy": 0.03158,
+        "top8_energy": 0.09218,
+        "top32_energy": 0.23877
+      },
+      {
+        "key": "model.layers.1.mlp.down_proj.weight",
+        "shape": [
+          4096,
+          11008
+        ],
+        "rel_fro": 0.124951,
+        "diff_fro": 25.850731,
+        "top1_energy": 0.00289,
+        "top2_energy": 0.00507,
+        "top8_energy": 0.01539,
+        "top32_energy": 0.0448
+      },
+      {
+        "key": "model.layers.1.mlp.gate_proj.weight",
+        "shape": [
+          11008,
+          4096
+        ],
+        "rel_fro": 0.115508,
+        "diff_fro": 23.682352,
+        "top1_energy": 0.00701,
+        "top2_energy": 0.01128,
+        "top8_energy": 0.03002,
+        "top32_energy": 0.08294
+      },
+      {
+        "key": "model.layers.1.mlp.up_proj.weight",
+        "shape": [
+          11008,
+          4096
+        ],
+        "rel_fro": 0.120363,
+        "diff_fro": 24.632809,
+        "top1_energy": 0.00538,
+        "top2_energy": 0.00898,
+        "top8_energy": 0.02697,
+        "top32_energy": 0.0793
+      },
+      {
+        "key": "model.layers.1.self_attn.k_proj.weight",
+        "shape": [
+          4096,
+          4096
+        ],
+        "rel_fro": 0.06936,
+        "diff_fro": 7.930651,
+        "top1_energy": 0.03441,
+        "top2_energy": 0.05462,
+        "top8_energy": 0.15691,
+        "top32_energy": 0.40871
+      },
+      {
+        "key": "model.layers.1.self_attn.o_proj.weight",
+        "shape": [
+          4096,
+          4096
+        ],
+        "rel_fro": 0.149768,
+        "diff_fro": 14.852269,
+        "top1_energy": 0.0049,
+        "top2_energy": 0.00932,
+        "top8_energy": 0.02611,
+        "top32_energy": 0.07588
+      },
+      {
+        "key": "model.layers.1.self_attn.q_proj.weight",
+        "shape": [
+          4096,
+          4096
+        ],
+        "rel_fro": 0.072388,
+        "diff_fro": 8.566269,
+        "top1_energy": 0.04456,
+        "top2_energy": 0.06784,
+        "top8_energy": 0.1616,
+        "top32_energy": 0.38055
+      },
+      {
+        "key": "model.layers.1.self_attn.v_proj.weight",
+        "shape": [
+          4096,
+          4096
+        ],
+        "rel_fro": 0.124596,
+        "diff_fro": 13.85608,
+        "top1_energy": 0.00542,
+        "top2_energy": 0.00972,
+        "top8_energy": 0.03102,
+        "top32_energy": 0.09623
+      },
+      {
+        "key": "model.layers.10.mlp.down_proj.weight",
+        "shape": [
+          4096,
+          11008
+        ],
+        "rel_fro": 0.131589,
+        "diff_fro": 27.250387,
+        "top1_energy": 0.00213,
+        "top2_energy": 0.00401,
+        "top8_energy": 0.01294,
+        "top32_energy": 0.04182
+      },
+      {
+        "key": "model.layers.10.mlp.gate_proj.weight",
+        "shape": [
+          11008,
+          4096
+        ],
+        "rel_fro": 0.140273,
+        "diff_fro": 30.301527,
+        "top1_energy": 0.00397,
+        "top2_energy": 0.00737,
+        "top8_energy": 0.02378,
+        "top32_energy": 0.07041
+      },
+      {
+        "key": "model.layers.10.mlp.up_proj.weight",
+        "shape": [
+          11008,
+          4096
+        ],
+        "rel_fro": 0.130934,
+        "diff_fro": 27.483603,
+        "top1_energy": 0.0038,
+        "top2_energy": 0.00701,
+        "top8_energy": 0.0221,
+        "top32_energy": 0.06528
+      },
+      {
+        "key": "model.layers.10.self_attn.k_proj.weight",
+        "shape": [
+          4096,
+          4096
+        ],
+        "rel_fro": 0.12681,
+        "diff_fro": 18.778385,
+        "top1_energy": 0.00517,
+        "top2_energy": 0.00941,
+        "top8_energy": 0.03233,
+        "top32_energy": 0.10041
+      },
+      {
+        "key": "model.layers.10.self_attn.o_proj.weight",
+        "shape": [
+          4096,
+          4096
+        ],
+        "rel_fro": 0.140895,
+        "diff_fro": 15.36195,
+        "top1_energy": 0.00279,
+        "top2_energy": 0.00534,
+        "top8_energy": 0.01814,
+        "top32_energy": 0.0591
+      },
+      {
+        "key": "model.layers.10.self_attn.q_proj.weight",
+        "shape": [
+          4096,
+          4096
+        ],
+        "rel_fro": 0.126645,
+        "diff_fro": 18.916481,
+        "top1_energy": 0.00557,
+        "top2_energy": 0.01064,
+        "top8_energy": 0.03481,
+        "top32_energy": 0.10262
+      },
+      {
+        "key": "model.layers.10.self_attn.v_proj.weight",
+        "shape": [
+          4096,
+          4096
+        ],
+        "rel_fro": 0.131955,
+        "diff_fro": 14.825697,
+        "top1_energy": 0.00332,
+        "top2_energy": 0.00617,
+        "top8_energy": 0.02127,
+        "top32_energy": 0.07115
+      },
+      {
+        "key": "model.layers.11.mlp.down_proj.weight",
+        "shape": [
+          4096,
+          11008
+        ],
+        "rel_fro": 0.132324,
+        "diff_fro": 27.541513,
+        "top1_energy": 0.00212,
+        "top2_energy": 0.00389,
+        "top8_energy": 0.01252,
+        "top32_energy": 0.04091
+      },
+      {
+        "key": "model.layers.11.mlp.gate_proj.weight",
+        "shape": [
+          11008,
+          4096
+        ],
+        "rel_fro": 0.143687,
+        "diff_fro": 30.815334,
+        "top1_energy": 0.00418,
+        "top2_energy": 0.00754,
+        "top8_energy": 0.02338,
+        "top32_energy": 0.07012
+      },
+      {
+        "key": "model.layers.11.mlp.up_proj.weight",
+        "shape": [
+          11008,
+          4096
+        ],
+        "rel_fro": 0.132968,
+        "diff_fro": 27.998285,
+        "top1_energy": 0.00388,
+        "top2_energy": 0.00697,
+        "top8_energy": 0.02154,
+        "top32_energy": 0.06514
+      },
+      {
+        "key": "model.layers.11.self_attn.k_proj.weight",
+        "shape": [
+          4096,
+          4096
+        ],
+        "rel_fro": 0.130146,
+        "diff_fro": 19.047337,
+        "top1_energy": 0.00454,
+        "top2_energy": 0.00879,
+        "top8_energy": 0.03047,
+        "top32_energy": 0.09417
+      },
+      {
+        "key": "model.layers.11.self_attn.o_proj.weight",
+        "shape": [
+          4096,
+          4096
+        ],
+        "rel_fro": 0.145129,
+        "diff_fro": 15.632634,
+        "top1_energy": 0.00309,
+        "top2_energy": 0.00569,
+        "top8_energy": 0.01886,
+        "top32_energy": 0.0584
+      },
+      {
+        "key": "model.layers.11.self_attn.q_proj.weight",
+        "shape": [
+          4096,
+          4096
+        ],
+        "rel_fro": 0.129292,
+        "diff_fro": 19.301443,
+        "top1_energy": 0.00535,
+        "top2_energy": 0.00986,
+        "top8_energy": 0.0317,
+        "top32_energy": 0.09698
+      },
+      {
+        "key": "model.layers.11.self_attn.v_proj.weight",
+        "shape": [
+          4096,
+          4096
+        ],
+        "rel_fro": 0.135085,
+        "diff_fro": 14.972282,
+        "top1_energy": 0.00304,
+        "top2_energy": 0.0059,
+        "top8_energy": 0.01992,
+        "top32_energy": 0.06602
+      },
+      {
+        "key": "model.layers.12.mlp.down_proj.weight",
+        "shape": [
+          4096,
+          11008
+        ],
+        "rel_fro": 0.132388,
+        "diff_fro": 27.695202,
+        "top1_energy": 0.00205,
+        "top2_energy": 0.00396,
+        "top8_energy": 0.01339,
+        "top32_energy": 0.04405
+      },
+      {
+        "key": "model.layers.12.mlp.gate_proj.weight",
+        "shape": [
+          11008,
+          4096
+        ],
+        "rel_fro": 0.144674,
+        "diff_fro": 30.66127,
+        "top1_energy": 0.00422,
+        "top2_energy": 0.00756,
+        "top8_energy": 0.02328,
+        "top32_energy": 0.06918
+      },
+      {
+        "key": "model.layers.12.mlp.up_proj.weight",
+        "shape": [
+          11008,
+          4096
+        ],
+        "rel_fro": 0.13176,
+        "diff_fro": 27.829212,
+        "top1_energy": 0.00402,
+        "top2_energy": 0.00731,
+        "top8_energy": 0.02187,
+        "top32_energy": 0.06507
+      },
+      {
+        "key": "model.layers.12.self_attn.k_proj.weight",
+        "shape": [
+          4096,
+          4096
+        ],
+        "rel_fro": 0.126795,
+        "diff_fro": 19.224676,
+        "top1_energy": 0.00506,
+        "top2_energy": 0.00917,
+        "top8_energy": 0.03002,
+        "top32_energy": 0.09425
+      },
+      {
+        "key": "model.layers.12.self_attn.o_proj.weight",
+        "shape": [
+          4096,
+          4096
+        ],
+        "rel_fro": 0.139496,
+        "diff_fro": 15.197738,
+        "top1_energy": 0.0031,
+        "top2_energy": 0.00591,
+        "top8_energy": 0.01882,
+        "top32_energy": 0.05853
+      },
+      {
+        "key": "model.layers.12.self_attn.q_proj.weight",
+        "shape": [
+          4096,
+          4096
+        ],
+        "rel_fro": 0.126847,
+        "diff_fro": 19.169016,
+        "top1_energy": 0.00526,
+        "top2_energy": 0.00969,
+        "top8_energy": 0.03034,
+        "top32_energy": 0.09448
+      },
+      {
+        "key": "model.layers.12.self_attn.v_proj.weight",
+        "shape": [
+          4096,
+          4096
+        ],
+        "rel_fro": 0.130779,
+        "diff_fro": 14.664792,
+        "top1_energy": 0.00305,
+        "top2_energy": 0.00589,
+        "top8_energy": 0.02062,
+        "top32_energy": 0.068
+      },
+      {
+        "key": "model.layers.13.mlp.down_proj.weight",
+        "shape": [
+          4096,
+          11008
+        ],
+        "rel_fro": 0.130678,
+        "diff_fro": 27.47154,
+        "top1_energy": 0.00212,
+        "top2_energy": 0.00407,
+        "top8_energy": 0.01393,
+        "top32_energy": 0.04544
+      },
+      {
+        "key": "model.layers.13.mlp.gate_proj.weight",
+        "shape": [
+          11008,
+          4096
+        ],
+        "rel_fro": 0.146066,
+        "diff_fro": 30.773956,
+        "top1_energy": 0.00491,
+        "top2_energy": 0.00885,
+        "top8_energy": 0.02531,
+        "top32_energy": 0.07294
+      },
+      {
+        "key": "model.layers.13.mlp.up_proj.weight",
+        "shape": [
+          11008,
+          4096
+        ],
+        "rel_fro": 0.131561,
+        "diff_fro": 27.985704,
+        "top1_energy": 0.00462,
+        "top2_energy": 0.00829,
+        "top8_energy": 0.02394,
+        "top32_energy": 0.06864
+      },
+      {
+        "key": "model.layers.13.self_attn.k_proj.weight",
+        "shape": [
+          4096,
+          4096
+        ],
+        "rel_fro": 0.135611,
+        "diff_fro": 19.720709,
+        "top1_energy": 0.0048,
+        "top2_energy": 0.00886,
+        "top8_energy": 0.03005,
+        "top32_energy": 0.09357
+      },
+      {
+        "key": "model.layers.13.self_attn.o_proj.weight",
+        "shape": [
+          4096,
+          4096
+        ],
+        "rel_fro": 0.144182,
+        "diff_fro": 15.789369,
+        "top1_energy": 0.00302,
+        "top2_energy": 0.00588,
+        "top8_energy": 0.01992,
+        "top32_energy": 0.0621
+      },
+      {
+        "key": "model.layers.13.self_attn.q_proj.weight",
+        "shape": [
+          4096,
+          4096
+        ],
+        "rel_fro": 0.134724,
+        "diff_fro": 19.931494,
+        "top1_energy": 0.00537,
+        "top2_energy": 0.01023,
+        "top8_energy": 0.03216,
+        "top32_energy": 0.09667
+      },
+      {
+        "key": "model.layers.13.self_attn.v_proj.weight",
+        "shape": [
+          4096,
+          4096
+        ],
+        "rel_fro": 0.132931,
+        "diff_fro": 14.961559,
+        "top1_energy": 0.00294,
+        "top2_energy": 0.00564,
+        "top8_energy": 0.02029,
+        "top32_energy": 0.06743
+      },
+      {
+        "key": "model.layers.14.mlp.down_proj.weight",
+        "shape": [
+          4096,
+          11008
+        ],
+        "rel_fro": 0.129606,
+        "diff_fro": 27.443565,
+        "top1_energy": 0.00227,
+        "top2_energy": 0.00428,
+        "top8_energy": 0.01496,
+        "top32_energy": 0.04935
+      },
+      {
+        "key": "model.layers.14.mlp.gate_proj.weight",
+        "shape": [
+          11008,
+          4096
+        ],
+        "rel_fro": 0.14637,
+        "diff_fro": 30.669962,
+        "top1_energy": 0.00444,
+        "top2_energy": 0.00797,
+        "top8_energy": 0.02346,
+        "top32_energy": 0.06924
+      },
+      {
+        "key": "model.layers.14.mlp.up_proj.weight",
+        "shape": [
+          11008,
+          4096
+        ],
+        "rel_fro": 0.130787,
+        "diff_fro": 27.98628,
+        "top1_energy": 0.00441,
+        "top2_energy": 0.00766,
+        "top8_energy": 0.02219,
+        "top32_energy": 0.0658
+      },
+      {
+        "key": "model.layers.14.self_attn.k_proj.weight",
+        "shape": [
+          4096,
+          4096
+        ],
+        "rel_fro": 0.128851,
+        "diff_fro": 19.544905,
+        "top1_energy": 0.00463,
+        "top2_energy": 0.00868,
+        "top8_energy": 0.02935,
+        "top32_energy": 0.09147
+      },
+      {
+        "key": "model.layers.14.self_attn.o_proj.weight",
+        "shape": [
+          4096,
+          4096
+        ],
+        "rel_fro": 0.131827,
+        "diff_fro": 14.872875,
+        "top1_energy": 0.00265,
+        "top2_energy": 0.00495,
+        "top8_energy": 0.01659,
+        "top32_energy": 0.0562
+      },
+      {
+        "key": "model.layers.14.self_attn.q_proj.weight",
+        "shape": [
+          4096,
+          4096
+        ],
+        "rel_fro": 0.128164,
+        "diff_fro": 19.44766,
+        "top1_energy": 0.00541,
+        "top2_energy": 0.00988,
+        "top8_energy": 0.03139,
+        "top32_energy": 0.09549
+      },
+      {
+        "key": "model.layers.14.self_attn.v_proj.weight",
+        "shape": [
+          4096,
+          4096
+        ],
+        "rel_fro": 0.123313,
+        "diff_fro": 14.265174,
+        "top1_energy": 0.00292,
+        "top2_energy": 0.00567,
+        "top8_energy": 0.01947,
+        "top32_energy": 0.06374
+      },
+      {
+        "key": "model.layers.15.mlp.down_proj.weight",
+        "shape": [
+          4096,
+          11008
+        ],
+        "rel_fro": 0.128686,
+        "diff_fro": 27.403292,
+        "top1_energy": 0.00248,
+        "top2_energy": 0.00454,
+        "top8_energy": 0.01526,
+        "top32_energy": 0.04902
+      },
+      {
+        "key": "model.layers.15.mlp.gate_proj.weight",
+        "shape": [
+          11008,
+          4096
+        ],
+        "rel_fro": 0.147463,
+        "diff_fro": 31.209948,
+        "top1_energy": 0.00532,
+        "top2_energy": 0.00927,
+        "top8_energy": 0.02583,
+        "top32_energy": 0.07302
+      },
+      {
+        "key": "model.layers.15.mlp.up_proj.weight",
+        "shape": [
+          11008,
+          4096
+        ],
+        "rel_fro": 0.131653,
+        "diff_fro": 28.407715,
+        "top1_energy": 0.00483,
+        "top2_energy": 0.00853,
+        "top8_energy": 0.02386,
+        "top32_energy": 0.06837
+      },
+      {
+        "key": "model.layers.15.self_attn.k_proj.weight",
+        "shape": [
+          4096,
+          4096
+        ],
+        "rel_fro": 0.143799,
+        "diff_fro": 20.428455,
+        "top1_energy": 0.00429,
+        "top2_energy": 0.00829,
+        "top8_energy": 0.0281,
+        "top32_energy": 0.08848
+      },
+      {
+        "key": "model.layers.15.self_attn.o_proj.weight",
+        "shape": [
+          4096,
+          4096
+        ],
+        "rel_fro": 0.13394,
+        "diff_fro": 15.772317,
+        "top1_energy": 0.00294,
+        "top2_energy": 0.00569,
+        "top8_energy": 0.0191,
+        "top32_energy": 0.06189
+      },
+      {
+        "key": "model.layers.15.self_attn.q_proj.weight",
+        "shape": [
+          4096,
+          4096
+        ],
+        "rel_fro": 0.141286,
+        "diff_fro": 20.573513,
+        "top1_energy": 0.00518,
+        "top2_energy": 0.01001,
+        "top8_energy": 0.03207,
+        "top32_energy": 0.09691
+      },
+      {
+        "key": "model.layers.15.self_attn.v_proj.weight",
+        "shape": [
+          4096,
+          4096
+        ],
+        "rel_fro": 0.122642,
+        "diff_fro": 14.748837,
+        "top1_energy": 0.00297,
+        "top2_energy": 0.00573,
+        "top8_energy": 0.01979,
+        "top32_energy": 0.06642
+      },
+      {
+        "key": "model.layers.16.mlp.down_proj.weight",
+        "shape": [
+          4096,
+          11008
+        ],
+        "rel_fro": 0.131591,
+        "diff_fro": 28.053955,
+        "top1_energy": 0.00208,
+        "top2_energy": 0.00413,
+        "top8_energy": 0.01503,
+        "top32_energy": 0.04921
+      },
+      {
+        "key": "model.layers.16.mlp.gate_proj.weight",
+        "shape": [
+          11008,
+          4096
+        ],
+        "rel_fro": 0.147731,
+        "diff_fro": 31.463245,
+        "top1_energy": 0.00461,
+        "top2_energy": 0.00845,
+        "top8_energy": 0.02446,
+        "top32_energy": 0.07192
+      },
+      {
+        "key": "model.layers.16.mlp.up_proj.weight",
+        "shape": [
+          11008,
+          4096
+        ],
+        "rel_fro": 0.13297,
+        "diff_fro": 28.711859,
+        "top1_energy": 0.00404,
+        "top2_energy": 0.00748,
+        "top8_energy": 0.02226,
+        "top32_energy": 0.06703
+      },
+      {
+        "key": "model.layers.16.self_attn.k_proj.weight",
+        "shape": [
+          4096,
+          4096
+        ],
+        "rel_fro": 0.145627,
+        "diff_fro": 20.506205,
+        "top1_energy": 0.00489,
+        "top2_energy": 0.00902,
+        "top8_energy": 0.02863,
+        "top32_energy": 0.08961
+      },
+      {
+        "key": "model.layers.16.self_attn.o_proj.weight",
+        "shape": [
+          4096,
+          4096
+        ],
+        "rel_fro": 0.134221,
+        "diff_fro": 15.802413,
+        "top1_energy": 0.00322,
+        "top2_energy": 0.00606,
+        "top8_energy": 0.01948,
+        "top32_energy": 0.06244
+      },
+      {
+        "key": "model.layers.16.self_attn.q_proj.weight",
+        "shape": [
+          4096,
+          4096
+        ],
+        "rel_fro": 0.142215,
+        "diff_fro": 20.368608,
+        "top1_energy": 0.00619,
+        "top2_energy": 0.01116,
+        "top8_energy": 0.03325,
+        "top32_energy": 0.09859
+      },
+      {
+        "key": "model.layers.16.self_attn.v_proj.weight",
+        "shape": [
+          4096,
+          4096
+        ],
+        "rel_fro": 0.123734,
+        "diff_fro": 14.877445,
+        "top1_energy": 0.00313,
+        "top2_energy": 0.00594,
+        "top8_energy": 0.0204,
+        "top32_energy": 0.06806
+      },
+      {
+        "key": "model.layers.17.mlp.down_proj.weight",
+        "shape": [
+          4096,
+          11008
+        ],
+        "rel_fro": 0.130178,
+        "diff_fro": 27.809532,
+        "top1_energy": 0.00237,
+        "top2_energy": 0.00448,
+        "top8_energy": 0.01571,
+        "top32_energy": 0.05182
+      },
+      {
+        "key": "model.layers.17.mlp.gate_proj.weight",
+        "shape": [
+          11008,
+          4096
+        ],
+        "rel_fro": 0.145701,
+        "diff_fro": 31.175571,
+        "top1_energy": 0.00458,
+        "top2_energy": 0.00816,
+        "top8_energy": 0.02389,
+        "top32_energy": 0.07083
+      },
+      {
+        "key": "model.layers.17.mlp.up_proj.weight",
+        "shape": [
+          11008,
+          4096
+        ],
+        "rel_fro": 0.131719,
+        "diff_fro": 28.482149,
+        "top1_energy": 0.00419,
+        "top2_energy": 0.00748,
+        "top8_energy": 0.02218,
+        "top32_energy": 0.06654
+      },
+      {
+        "key": "model.layers.17.self_attn.k_proj.weight",
+        "shape": [
+          4096,
+          4096
+        ],
+        "rel_fro": 0.138215,
+        "diff_fro": 19.945332,
+        "top1_energy": 0.00524,
+        "top2_energy": 0.00928,
+        "top8_energy": 0.02926,
+        "top32_energy": 0.08982
+      },
+      {
+        "key": "model.layers.17.self_attn.o_proj.weight",
+        "shape": [
+          4096,
+          4096
+        ],
+        "rel_fro": 0.130749,
+        "diff_fro": 15.390995,
+        "top1_energy": 0.00315,
+        "top2_energy": 0.00599,
+        "top8_energy": 0.02057,
+        "top32_energy": 0.06608
+      },
+      {
+        "key": "model.layers.17.self_attn.q_proj.weight",
+        "shape": [
+          4096,
+          4096
+        ],
+        "rel_fro": 0.135848,
+        "diff_fro": 19.809885,
+        "top1_energy": 0.00616,
+        "top2_energy": 0.01121,
+        "top8_energy": 0.03354,
+        "top32_energy": 0.0997
+      },
+      {
+        "key": "model.layers.17.self_attn.v_proj.weight",
+        "shape": [
+          4096,
+          4096
+        ],
+        "rel_fro": 0.123573,
+        "diff_fro": 14.693091,
+        "top1_energy": 0.00355,
+        "top2_energy": 0.00646,
+        "top8_energy": 0.02153,
+        "top32_energy": 0.07064
+      },
+      {
+        "key": "model.layers.18.mlp.down_proj.weight",
+        "shape": [
+          4096,
+          11008
+        ],
+        "rel_fro": 0.128725,
+        "diff_fro": 27.673775,
+        "top1_energy": 0.00253,
+        "top2_energy": 0.00465,
+        "top8_energy": 0.016,
+        "top32_energy": 0.05211
+      },
+      {
+        "key": "model.layers.18.mlp.gate_proj.weight",
+        "shape": [
+          11008,
+          4096
+        ],
+        "rel_fro": 0.144415,
+        "diff_fro": 31.021282,
+        "top1_energy": 0.00479,
+        "top2_energy": 0.00853,
+        "top8_energy": 0.02408,
+        "top32_energy": 0.0714
+      },
+      {
+        "key": "model.layers.18.mlp.up_proj.weight",
+        "shape": [
+          11008,
+          4096
+        ],
+        "rel_fro": 0.130021,
+        "diff_fro": 28.241184,
+        "top1_energy": 0.00421,
+        "top2_energy": 0.00747,
+        "top8_energy": 0.02178,
+        "top32_energy": 0.06603
+      },
+      {
+        "key": "model.layers.18.self_attn.k_proj.weight",
+        "shape": [
+          4096,
+          4096
+        ],
+        "rel_fro": 0.143051,
+        "diff_fro": 20.293484,
+        "top1_energy": 0.00477,
+        "top2_energy": 0.00845,
+        "top8_energy": 0.02736,
+        "top32_energy": 0.08636
+      },
+      {
+        "key": "model.layers.18.self_attn.o_proj.weight",
+        "shape": [
+          4096,
+          4096
+        ],
+        "rel_fro": 0.131899,
+        "diff_fro": 15.878655,
+        "top1_energy": 0.00279,
+        "top2_energy": 0.00545,
+        "top8_energy": 0.01942,
+        "top32_energy": 0.06437
+      },
+      {
+        "key": "model.layers.18.self_attn.q_proj.weight",
+        "shape": [
+          4096,
+          4096
+        ],
+        "rel_fro": 0.140837,
+        "diff_fro": 20.185785,
+        "top1_energy": 0.00572,
+        "top2_energy": 0.01058,
+        "top8_energy": 0.03178,
+        "top32_energy": 0.09578
+      },
+      {
+        "key": "model.layers.18.self_attn.v_proj.weight",
+        "shape": [
+          4096,
+          4096
+        ],
+        "rel_fro": 0.124146,
+        "diff_fro": 15.146297,
+        "top1_energy": 0.00299,
+        "top2_energy": 0.00564,
+        "top8_energy": 0.01971,
+        "top32_energy": 0.06712
+      },
+      {
+        "key": "model.layers.19.mlp.down_proj.weight",
+        "shape": [
+          4096,
+          11008
+        ],
+        "rel_fro": 0.12965,
+        "diff_fro": 27.882406,
+        "top1_energy": 0.00244,
+        "top2_energy": 0.00454,
+        "top8_energy": 0.01554,
+        "top32_energy": 0.04945
+      },
+      {
+        "key": "model.layers.19.mlp.gate_proj.weight",
+        "shape": [
+          11008,
+          4096
+        ],
+        "rel_fro": 0.1433,
+        "diff_fro": 31.068855,
+        "top1_energy": 0.00523,
+        "top2_energy": 0.00953,
+        "top8_energy": 0.02544,
+        "top32_energy": 0.0735
+      },
+      {
+        "key": "model.layers.19.mlp.up_proj.weight",
+        "shape": [
+          11008,
+          4096
+        ],
+        "rel_fro": 0.130856,
+        "diff_fro": 28.343096,
+        "top1_energy": 0.00417,
+        "top2_energy": 0.00799,
+        "top8_energy": 0.02246,
+        "top32_energy": 0.06747
+      },
+      {
+        "key": "model.layers.19.self_attn.k_proj.weight",
+        "shape": [
+          4096,
+          4096
+        ],
+        "rel_fro": 0.143382,
+        "diff_fro": 19.745802,
+        "top1_energy": 0.00525,
+        "top2_energy": 0.00936,
+        "top8_energy": 0.02866,
+        "top32_energy": 0.08842
+      },
+      {
+        "key": "model.layers.19.self_attn.o_proj.weight",
+        "shape": [
+          4096,
+          4096
+        ],
+        "rel_fro": 0.13036,
+        "diff_fro": 16.20228,
+        "top1_energy": 0.00342,
+        "top2_energy": 0.00633,
+        "top8_energy": 0.02188,
+        "top32_energy": 0.06928
+      },
+      {
+        "key": "model.layers.19.self_attn.q_proj.weight",
+        "shape": [
+          4096,
+          4096
+        ],
+        "rel_fro": 0.141299,
+        "diff_fro": 19.856808,
+        "top1_energy": 0.00654,
+        "top2_energy": 0.01147,
+        "top8_energy": 0.03358,
+        "top32_energy": 0.09946
+      },
+      {
+        "key": "model.layers.19.self_attn.v_proj.weight",
+        "shape": [
+          4096,
+          4096
+        ],
+        "rel_fro": 0.124727,
+        "diff_fro": 15.622347,
+        "top1_energy": 0.0036,
+        "top2_energy": 0.00644,
+        "top8_energy": 0.02156,
+        "top32_energy": 0.0714
+      },
+      {
+        "key": "model.layers.2.mlp.down_proj.weight",
+        "shape": [
+          4096,
+          11008
+        ],
+        "rel_fro": 0.124252,
+        "diff_fro": 25.818787,
+        "top1_energy": 0.00232,
+        "top2_energy": 0.00426,
+        "top8_energy": 0.01302,
+        "top32_energy": 0.03969
+      },
+      {
+        "key": "model.layers.2.mlp.gate_proj.weight",
+        "shape": [
+          11008,
+          4096
+        ],
+        "rel_fro": 0.119397,
+        "diff_fro": 25.164207,
+        "top1_energy": 0.00761,
+        "top2_energy": 0.01153,
+        "top8_energy": 0.02866,
+        "top32_energy": 0.07557
+      },
+      {
+        "key": "model.layers.2.mlp.up_proj.weight",
+        "shape": [
+          11008,
+          4096
+        ],
+        "rel_fro": 0.121047,
+        "diff_fro": 24.966,
+        "top1_energy": 0.00496,
+        "top2_energy": 0.00828,
+        "top8_energy": 0.02377,
+        "top32_energy": 0.06813
+      },
+      {
+        "key": "model.layers.2.self_attn.k_proj.weight",
+        "shape": [
+          4096,
+          4096
+        ],
+        "rel_fro": 0.083485,
+        "diff_fro": 12.854775,
+        "top1_energy": 0.01286,
+        "top2_energy": 0.02114,
+        "top8_energy": 0.05366,
+        "top32_energy": 0.14695
+      },
+      {
+        "key": "model.layers.2.self_attn.o_proj.weight",
+        "shape": [
+          4096,
+          4096
+        ],
+        "rel_fro": 0.145221,
+        "diff_fro": 15.647916,
+        "top1_energy": 0.00717,
+        "top2_energy": 0.01102,
+        "top8_energy": 0.02756,
+        "top32_energy": 0.07499
+      },
+      {
+        "key": "model.layers.2.self_attn.q_proj.weight",
+        "shape": [
+          4096,
+          4096
+        ],
+        "rel_fro": 0.08366,
+        "diff_fro": 12.942192,
+        "top1_energy": 0.01614,
+        "top2_energy": 0.02984,
+        "top8_energy": 0.07018,
+        "top32_energy": 0.16439
+      },
+      {
+        "key": "model.layers.2.self_attn.v_proj.weight",
+        "shape": [
+          4096,
+          4096
+        ],
+        "rel_fro": 0.132844,
+        "diff_fro": 14.563337,
+        "top1_energy": 0.00498,
+        "top2_energy": 0.00925,
+        "top8_energy": 0.02933,
+        "top32_energy": 0.08843
+      },
+      {
+        "key": "model.layers.20.mlp.down_proj.weight",
+        "shape": [
+          4096,
+          11008
+        ],
+        "rel_fro": 0.13091,
+        "diff_fro": 28.272676,
+        "top1_energy": 0.00255,
+        "top2_energy": 0.00464,
+        "top8_energy": 0.01539,
+        "top32_energy": 0.04728
+      },
+      {
+        "key": "model.layers.20.mlp.gate_proj.weight",
+        "shape": [
+          11008,
+          4096
+        ],
+        "rel_fro": 0.142736,
+        "diff_fro": 31.105785,
+        "top1_energy": 0.00598,
+        "top2_energy": 0.01106,
+        "top8_energy": 0.02756,
+        "top32_energy": 0.07578
+      },
+      {
+        "key": "model.layers.20.mlp.up_proj.weight",
+        "shape": [
+          11008,
+          4096
+        ],
+        "rel_fro": 0.131725,
+        "diff_fro": 28.590792,
+        "top1_energy": 0.00478,
+        "top2_energy": 0.00905,
+        "top8_energy": 0.02414,
+        "top32_energy": 0.06969
+      },
+      {
+        "key": "model.layers.20.self_attn.k_proj.weight",
+        "shape": [
+          4096,
+          4096
+        ],
+        "rel_fro": 0.142546,
+        "diff_fro": 19.365616,
+        "top1_energy": 0.00581,
+        "top2_energy": 0.01103,
+        "top8_energy": 0.03059,
+        "top32_energy": 0.09082
+      },
+      {
+        "key": "model.layers.20.self_attn.o_proj.weight",
+        "shape": [
+          4096,
+          4096
+        ],
+        "rel_fro": 0.129741,
+        "diff_fro": 16.590004,
+        "top1_energy": 0.00302,
+        "top2_energy": 0.0058,
+        "top8_energy": 0.02008,
+        "top32_energy": 0.06711
+      },
+      {
+        "key": "model.layers.20.self_attn.q_proj.weight",
+        "shape": [
+          4096,
+          4096
+        ],
+        "rel_fro": 0.142244,
+        "diff_fro": 19.62295,
+        "top1_energy": 0.00769,
+        "top2_energy": 0.01388,
+        "top8_energy": 0.037,
+        "top32_energy": 0.104
+      },
+      {
+        "key": "model.layers.20.self_attn.v_proj.weight",
+        "shape": [
+          4096,
+          4096
+        ],
+        "rel_fro": 0.122855,
+        "diff_fro": 15.744835,
+        "top1_energy": 0.00375,
+        "top2_energy": 0.00693,
+        "top8_energy": 0.02229,
+        "top32_energy": 0.07307
+      },
+      {
+        "key": "model.layers.21.mlp.down_proj.weight",
+        "shape": [
+          4096,
+          11008
+        ],
+        "rel_fro": 0.13364,
+        "diff_fro": 28.928047,
+        "top1_energy": 0.00246,
+        "top2_energy": 0.00465,
+        "top8_energy": 0.0155,
+        "top32_energy": 0.04779
+      },
+      {
+        "key": "model.layers.21.mlp.gate_proj.weight",
+        "shape": [
+          11008,
+          4096
+        ],
+        "rel_fro": 0.141496,
+        "diff_fro": 30.921402,
+        "top1_energy": 0.00564,
+        "top2_energy": 0.01054,
+        "top8_energy": 0.027,
+        "top32_energy": 0.07559
+      },
+      {
+        "key": "model.layers.21.mlp.up_proj.weight",
+        "shape": [
+          11008,
+          4096
+        ],
+        "rel_fro": 0.133801,
+        "diff_fro": 29.045033,
+        "top1_energy": 0.00465,
+        "top2_energy": 0.00887,
+        "top8_energy": 0.02457,
+        "top32_energy": 0.07131
+      },
+      {
+        "key": "model.layers.21.self_attn.k_proj.weight",
+        "shape": [
+          4096,
+          4096
+        ],
+        "rel_fro": 0.133739,
+        "diff_fro": 18.576698,
+        "top1_energy": 0.00684,
+        "top2_energy": 0.01346,
+        "top8_energy": 0.03446,
+        "top32_energy": 0.09811
+      },
+      {
+        "key": "model.layers.21.self_attn.o_proj.weight",
+        "shape": [
+          4096,
+          4096
+        ],
+        "rel_fro": 0.127412,
+        "diff_fro": 16.598637,
+        "top1_energy": 0.00419,
+        "top2_energy": 0.00755,
+        "top8_energy": 0.02417,
+        "top32_energy": 0.07292
+      },
+      {
+        "key": "model.layers.21.self_attn.q_proj.weight",
+        "shape": [
+          4096,
+          4096
+        ],
+        "rel_fro": 0.133957,
+        "diff_fro": 18.705732,
+        "top1_energy": 0.00777,
+        "top2_energy": 0.01447,
+        "top8_energy": 0.03816,
+        "top32_energy": 0.10666
+      },
+      {
+        "key": "model.layers.21.self_attn.v_proj.weight",
+        "shape": [
+          4096,
+          4096
+        ],
+        "rel_fro": 0.12015,
+        "diff_fro": 15.713942,
+        "top1_energy": 0.00465,
+        "top2_energy": 0.00872,
+        "top8_energy": 0.02672,
+        "top32_energy": 0.08273
+      },
+      {
+        "key": "model.layers.22.mlp.down_proj.weight",
+        "shape": [
+          4096,
+          11008
+        ],
+        "rel_fro": 0.135352,
+        "diff_fro": 29.447407,
+        "top1_energy": 0.00236,
+        "top2_energy": 0.00456,
+        "top8_energy": 0.01519,
+        "top32_energy": 0.04691
+      },
+      {
+        "key": "model.layers.22.mlp.gate_proj.weight",
+        "shape": [
+          11008,
+          4096
+        ],
+        "rel_fro": 0.142252,
+        "diff_fro": 31.149014,
+        "top1_energy": 0.00554,
+        "top2_energy": 0.01014,
+        "top8_energy": 0.02709,
+        "top32_energy": 0.07662
+      },
+      {
+        "key": "model.layers.22.mlp.up_proj.weight",
+        "shape": [
+          11008,
+          4096
+        ],
+        "rel_fro": 0.135033,
+        "diff_fro": 29.447361,
+        "top1_energy": 0.00474,
+        "top2_energy": 0.00871,
+        "top8_energy": 0.02491,
+        "top32_energy": 0.07321
+      },
+      {
+        "key": "model.layers.22.self_attn.k_proj.weight",
+        "shape": [
+          4096,
+          4096
+        ],
+        "rel_fro": 0.134608,
+        "diff_fro": 18.673311,
+        "top1_energy": 0.00632,
+        "top2_energy": 0.01195,
+        "top8_energy": 0.03126,
+        "top32_energy": 0.09107
+      },
+      {
+        "key": "model.layers.22.self_attn.o_proj.weight",
+        "shape": [
+          4096,
+          4096
+        ],
+        "rel_fro": 0.128548,
+        "diff_fro": 16.795616,
+        "top1_energy": 0.00303,
+        "top2_energy": 0.00585,
+        "top8_energy": 0.01995,
+        "top32_energy": 0.06576
+      },
+      {
+        "key": "model.layers.22.self_attn.q_proj.weight",
+        "shape": [
+          4096,
+          4096
+        ],
+        "rel_fro": 0.133846,
+        "diff_fro": 18.724003,
+        "top1_energy": 0.00696,
+        "top2_energy": 0.01326,
+        "top8_energy": 0.03544,
+        "top32_energy": 0.10089
+      },
+      {
+        "key": "model.layers.22.self_attn.v_proj.weight",
+        "shape": [
+          4096,
+          4096
+        ],
+        "rel_fro": 0.121667,
+        "diff_fro": 16.049019,
+        "top1_energy": 0.00433,
+        "top2_energy": 0.00795,
+        "top8_energy": 0.02362,
+        "top32_energy": 0.0747
+      },
+      {
+        "key": "model.layers.23.mlp.down_proj.weight",
+        "shape": [
+          4096,
+          11008
+        ],
+        "rel_fro": 0.136899,
+        "diff_fro": 29.898966,
+        "top1_energy": 0.00233,
+        "top2_energy": 0.0045,
+        "top8_energy": 0.01566,
+        "top32_energy": 0.04904
+      },
+      {
+        "key": "model.layers.23.mlp.gate_proj.weight",
+        "shape": [
+          11008,
+          4096
+        ],
+        "rel_fro": 0.143188,
+        "diff_fro": 31.381794,
+        "top1_energy": 0.00556,
+        "top2_energy": 0.00991,
+        "top8_energy": 0.02676,
+        "top32_energy": 0.07614
+      },
+      {
+        "key": "model.layers.23.mlp.up_proj.weight",
+        "shape": [
+          11008,
+          4096
+        ],
+        "rel_fro": 0.136364,
+        "diff_fro": 29.832644,
+        "top1_energy": 0.00491,
+        "top2_energy": 0.00861,
+        "top8_energy": 0.025,
+        "top32_energy": 0.07315
+      },
+      {
+        "key": "model.layers.23.self_attn.k_proj.weight",
+        "shape": [
+          4096,
+          4096
+        ],
+        "rel_fro": 0.138801,
+        "diff_fro": 18.775005,
+        "top1_energy": 0.00595,
+        "top2_energy": 0.0112,
+        "top8_energy": 0.03071,
+        "top32_energy": 0.09071
+      },
+      {
+        "key": "model.layers.23.self_attn.o_proj.weight",
+        "shape": [
+          4096,
+          4096
+        ],
+        "rel_fro": 0.130182,
+        "diff_fro": 17.387383,
+        "top1_energy": 0.00285,
+        "top2_energy": 0.00553,
+        "top8_energy": 0.02008,
+        "top32_energy": 0.06743
+      },
+      {
+        "key": "model.layers.23.self_attn.q_proj.weight",
+        "shape": [
+          4096,
+          4096
+        ],
+        "rel_fro": 0.139048,
+        "diff_fro": 19.041286,
+        "top1_energy": 0.00656,
+        "top2_energy": 0.01279,
+        "top8_energy": 0.03522,
+        "top32_energy": 0.10093
+      },
+      {
+        "key": "model.layers.23.self_attn.v_proj.weight",
+        "shape": [
+          4096,
+          4096
+        ],
+        "rel_fro": 0.122632,
+        "diff_fro": 16.51997,
+        "top1_energy": 0.00421,
+        "top2_energy": 0.00769,
+        "top8_energy": 0.02481,
+        "top32_energy": 0.07882
+      },
+      {
+        "key": "model.layers.24.mlp.down_proj.weight",
+        "shape": [
+          4096,
+          11008
+        ],
+        "rel_fro": 0.13754,
+        "diff_fro": 30.212107,
+        "top1_energy": 0.00241,
+        "top2_energy": 0.00466,
+        "top8_energy": 0.0166,
+        "top32_energy": 0.05183
+      },
+      {
+        "key": "model.layers.24.mlp.gate_proj.weight",
+        "shape": [
+          11008,
+          4096
+        ],
+        "rel_fro": 0.144001,
+        "diff_fro": 31.538948,
+        "top1_energy": 0.00566,
+        "top2_energy": 0.01021,
+        "top8_energy": 0.0273,
+        "top32_energy": 0.07654
+      },
+      {
+        "key": "model.layers.24.mlp.up_proj.weight",
+        "shape": [
+          11008,
+          4096
+        ],
+        "rel_fro": 0.137099,
+        "diff_fro": 30.171783,
+        "top1_energy": 0.00497,
+        "top2_energy": 0.00877,
+        "top8_energy": 0.0253,
+        "top32_energy": 0.07346
+      },
+      {
+        "key": "model.layers.24.self_attn.k_proj.weight",
+        "shape": [
+          4096,
+          4096
+        ],
+        "rel_fro": 0.142573,
+        "diff_fro": 18.788925,
+        "top1_energy": 0.00618,
+        "top2_energy": 0.01154,
+        "top8_energy": 0.03226,
+        "top32_energy": 0.09417
+      },
+      {
+        "key": "model.layers.24.self_attn.o_proj.weight",
+        "shape": [
+          4096,
+          4096
+        ],
+        "rel_fro": 0.126453,
+        "diff_fro": 17.137419,
+        "top1_energy": 0.00335,
+        "top2_energy": 0.00632,
+        "top8_energy": 0.02185,
+        "top32_energy": 0.07244
+      },
+      {
+        "key": "model.layers.24.self_attn.q_proj.weight",
+        "shape": [
+          4096,
+          4096
+        ],
+        "rel_fro": 0.143307,
+        "diff_fro": 19.241257,
+        "top1_energy": 0.00656,
+        "top2_energy": 0.01284,
+        "top8_energy": 0.03531,
+        "top32_energy": 0.10212
+      },
+      {
+        "key": "model.layers.24.self_attn.v_proj.weight",
+        "shape": [
+          4096,
+          4096
+        ],
+        "rel_fro": 0.120701,
+        "diff_fro": 16.503138,
+        "top1_energy": 0.00454,
+        "top2_energy": 0.00819,
+        "top8_energy": 0.02554,
+        "top32_energy": 0.07994
+      },
+      {
+        "key": "model.layers.25.mlp.down_proj.weight",
+        "shape": [
+          4096,
+          11008
+        ],
+        "rel_fro": 0.136906,
+        "diff_fro": 30.20787,
+        "top1_energy": 0.00274,
+        "top2_energy": 0.00529,
+        "top8_energy": 0.01812,
+        "top32_energy": 0.05688
+      },
+      {
+        "key": "model.layers.25.mlp.gate_proj.weight",
+        "shape": [
+          11008,
+          4096
+        ],
+        "rel_fro": 0.144392,
+        "diff_fro": 31.6467,
+        "top1_energy": 0.00562,
+        "top2_energy": 0.01008,
+        "top8_energy": 0.02734,
+        "top32_energy": 0.07625
+      },
+      {
+        "key": "model.layers.25.mlp.up_proj.weight",
+        "shape": [
+          11008,
+          4096
+        ],
+        "rel_fro": 0.136821,
+        "diff_fro": 30.272787,
+        "top1_energy": 0.00498,
+        "top2_energy": 0.00887,
+        "top8_energy": 0.02598,
+        "top32_energy": 0.07345
+      },
+      {
+        "key": "model.layers.25.self_attn.k_proj.weight",
+        "shape": [
+          4096,
+          4096
+        ],
+        "rel_fro": 0.142871,
+        "diff_fro": 18.803484,
+        "top1_energy": 0.00592,
+        "top2_energy": 0.01153,
+        "top8_energy": 0.03183,
+        "top32_energy": 0.09212
+      },
+      {
+        "key": "model.layers.25.self_attn.o_proj.weight",
+        "shape": [
+          4096,
+          4096
+        ],
+        "rel_fro": 0.126552,
+        "diff_fro": 17.607269,
+        "top1_energy": 0.00289,
+        "top2_energy": 0.00568,
+        "top8_energy": 0.02111,
+        "top32_energy": 0.07156
+      },
+      {
+        "key": "model.layers.25.self_attn.q_proj.weight",
+        "shape": [
+          4096,
+          4096
+        ],
+        "rel_fro": 0.14396,
+        "diff_fro": 19.242292,
+        "top1_energy": 0.00673,
+        "top2_energy": 0.0132,
+        "top8_energy": 0.03544,
+        "top32_energy": 0.09975
+      },
+      {
+        "key": "model.layers.25.self_attn.v_proj.weight",
+        "shape": [
+          4096,
+          4096
+        ],
+        "rel_fro": 0.119634,
+        "diff_fro": 16.75816,
+        "top1_energy": 0.00463,
+        "top2_energy": 0.00835,
+        "top8_energy": 0.0258,
+        "top32_energy": 0.07969
+      },
+      {
+        "key": "model.layers.26.mlp.down_proj.weight",
+        "shape": [
+          4096,
+          11008
+        ],
+        "rel_fro": 0.134081,
+        "diff_fro": 29.698132,
+        "top1_energy": 0.00304,
+        "top2_energy": 0.00586,
+        "top8_energy": 0.02043,
+        "top32_energy": 0.06336
+      },
+      {
+        "key": "model.layers.26.mlp.gate_proj.weight",
+        "shape": [
+          11008,
+          4096
+        ],
+        "rel_fro": 0.144012,
+        "diff_fro": 31.556789,
+        "top1_energy": 0.00579,
+        "top2_energy": 0.01041,
+        "top8_energy": 0.02799,
+        "top32_energy": 0.07721
+      },
+      {
+        "key": "model.layers.26.mlp.up_proj.weight",
+        "shape": [
+          11008,
+          4096
+        ],
+        "rel_fro": 0.13485,
+        "diff_fro": 30.008255,
+        "top1_energy": 0.00506,
+        "top2_energy": 0.00926,
+        "top8_energy": 0.02633,
+        "top32_energy": 0.07434
+      },
+      {
+        "key": "model.layers.26.self_attn.k_proj.weight",
+        "shape": [
+          4096,
+          4096
+        ],
+        "rel_fro": 0.144055,
+        "diff_fro": 18.741297,
+        "top1_energy": 0.00583,
+        "top2_energy": 0.01135,
+        "top8_energy": 0.03089,
+        "top32_energy": 0.09081
+      },
+      {
+        "key": "model.layers.26.self_attn.o_proj.weight",
+        "shape": [
+          4096,
+          4096
+        ],
+        "rel_fro": 0.116682,
+        "diff_fro": 16.529366,
+        "top1_energy": 0.00385,
+        "top2_energy": 0.00715,
+        "top8_energy": 0.02413,
+        "top32_energy": 0.07703
+      },
+      {
+        "key": "model.layers.26.self_attn.q_proj.weight",
+        "shape": [
+          4096,
+          4096
+        ],
+        "rel_fro": 0.143324,
+        "diff_fro": 18.927456,
+        "top1_energy": 0.00716,
+        "top2_energy": 0.01334,
+        "top8_energy": 0.03607,
+        "top32_energy": 0.1009
+      },
+      {
+        "key": "model.layers.26.self_attn.v_proj.weight",
+        "shape": [
+          4096,
+          4096
+        ],
+        "rel_fro": 0.113699,
+        "diff_fro": 16.276335,
+        "top1_energy": 0.00464,
+        "top2_energy": 0.00833,
+        "top8_energy": 0.02504,
+        "top32_energy": 0.07745
+      },
+      {
+        "key": "model.layers.27.mlp.down_proj.weight",
+        "shape": [
+          4096,
+          11008
+        ],
+        "rel_fro": 0.127622,
+        "diff_fro": 28.225557,
+        "top1_energy": 0.0041,
+        "top2_energy": 0.00787,
+        "top8_energy": 0.02511,
+        "top32_energy": 0.07584
+      },
+      {
+        "key": "model.layers.27.mlp.gate_proj.weight",
+        "shape": [
+          11008,
+          4096
+        ],
+        "rel_fro": 0.14114,
+        "diff_fro": 31.033413,
+        "top1_energy": 0.00632,
+        "top2_energy": 0.01148,
+        "top8_energy": 0.02971,
+        "top32_energy": 0.07933
+      },
+      {
+        "key": "model.layers.27.mlp.up_proj.weight",
+        "shape": [
+          11008,
+          4096
+        ],
+        "rel_fro": 0.129767,
+        "diff_fro": 29.009485,
+        "top1_energy": 0.00555,
+        "top2_energy": 0.01012,
+        "top8_energy": 0.02752,
+        "top32_energy": 0.07507
+      },
+      {
+        "key": "model.layers.27.self_attn.k_proj.weight",
+        "shape": [
+          4096,
+          4096
+        ],
+        "rel_fro": 0.143726,
+        "diff_fro": 18.494072,
+        "top1_energy": 0.00791,
+        "top2_energy": 0.01411,
+        "top8_energy": 0.03577,
+        "top32_energy": 0.09848
+      },
+      {
+        "key": "model.layers.27.self_attn.o_proj.weight",
+        "shape": [
+          4096,
+          4096
+        ],
+        "rel_fro": 0.111669,
+        "diff_fro": 16.219503,
+        "top1_energy": 0.00412,
+        "top2_energy": 0.00801,
+        "top8_energy": 0.02715,
+        "top32_energy": 0.08494
+      },
+      {
+        "key": "model.layers.27.self_attn.q_proj.weight",
+        "shape": [
+          4096,
+          4096
+        ],
+        "rel_fro": 0.144935,
+        "diff_fro": 18.778992,
+        "top1_energy": 0.00923,
+        "top2_energy": 0.01623,
+        "top8_energy": 0.04115,
+        "top32_energy": 0.10876
+      },
+      {
+        "key": "model.layers.27.self_attn.v_proj.weight",
+        "shape": [
+          4096,
+          4096
+        ],
+        "rel_fro": 0.107856,
+        "diff_fro": 15.712726,
+        "top1_energy": 0.0056,
+        "top2_energy": 0.01005,
+        "top8_energy": 0.0284,
+        "top32_energy": 0.08297
+      },
+      {
+        "key": "model.layers.28.mlp.down_proj.weight",
+        "shape": [
+          4096,
+          11008
+        ],
+        "rel_fro": 0.117279,
+        "diff_fro": 25.463905,
+        "top1_energy": 0.00682,
+        "top2_energy": 0.01135,
+        "top8_energy": 0.03326,
+        "top32_energy": 0.09477
+      },
+      {
+        "key": "model.layers.28.mlp.gate_proj.weight",
+        "shape": [
+          11008,
+          4096
+        ],
+        "rel_fro": 0.133897,
+        "diff_fro": 29.933462,
+        "top1_energy": 0.00841,
+        "top2_energy": 0.01392,
+        "top8_energy": 0.03313,
+        "top32_energy": 0.08403
+      },
+      {
+        "key": "model.layers.28.mlp.up_proj.weight",
+        "shape": [
+          11008,
+          4096
+        ],
+        "rel_fro": 0.121725,
+        "diff_fro": 27.140512,
+        "top1_energy": 0.00892,
+        "top2_energy": 0.0139,
+        "top8_energy": 0.03233,
+        "top32_energy": 0.08078
+      },
+      {
+        "key": "model.layers.28.self_attn.k_proj.weight",
+        "shape": [
+          4096,
+          4096
+        ],
+        "rel_fro": 0.139218,
+        "diff_fro": 17.980873,
+        "top1_energy": 0.00939,
+        "top2_energy": 0.01563,
+        "top8_energy": 0.03903,
+        "top32_energy": 0.10352
+      },
+      {
+        "key": "model.layers.28.self_attn.o_proj.weight",
+        "shape": [
+          4096,
+          4096
+        ],
+        "rel_fro": 0.100815,
+        "diff_fro": 14.962068,
+        "top1_energy": 0.00816,
+        "top2_energy": 0.01486,
+        "top8_energy": 0.04373,
+        "top32_energy": 0.1135
+      },
+      {
+        "key": "model.layers.28.self_attn.q_proj.weight",
+        "shape": [
+          4096,
+          4096
+        ],
+        "rel_fro": 0.140381,
+        "diff_fro": 18.123455,
+        "top1_energy": 0.01125,
+        "top2_energy": 0.01847,
+        "top8_energy": 0.04503,
+        "top32_energy": 0.11307
+      },
+      {
+        "key": "model.layers.28.self_attn.v_proj.weight",
+        "shape": [
+          4096,
+          4096
+        ],
+        "rel_fro": 0.099462,
+        "diff_fro": 14.636826,
+        "top1_energy": 0.0078,
+        "top2_energy": 0.01315,
+        "top8_energy": 0.03464,
+        "top32_energy": 0.09207
+      },
+      {
+        "key": "model.layers.29.mlp.down_proj.weight",
+        "shape": [
+          4096,
+          11008
+        ],
+        "rel_fro": 0.096941,
+        "diff_fro": 19.555662,
+        "top1_energy": 0.0105,
+        "top2_energy": 0.01821,
+        "top8_energy": 0.05476,
+        "top32_energy": 0.1487
+      },
+      {
+        "key": "model.layers.29.mlp.gate_proj.weight",
+        "shape": [
+          11008,
+          4096
+        ],
+        "rel_fro": 0.115402,
+        "diff_fro": 27.147863,
+        "top1_energy": 0.01794,
+        "top2_energy": 0.02393,
+        "top8_energy": 0.04483,
+        "top32_energy": 0.09664
+      },
+      {
+        "key": "model.layers.29.mlp.up_proj.weight",
+        "shape": [
+          11008,
+          4096
+        ],
+        "rel_fro": 0.104357,
+        "diff_fro": 23.852976,
+        "top1_energy": 0.03441,
+        "top2_energy": 0.04086,
+        "top8_energy": 0.06131,
+        "top32_energy": 0.10986
+      },
+      {
+        "key": "model.layers.29.self_attn.k_proj.weight",
+        "shape": [
+          4096,
+          4096
+        ],
+        "rel_fro": 0.132261,
+        "diff_fro": 17.432037,
+        "top1_energy": 0.01294,
+        "top2_energy": 0.01982,
+        "top8_energy": 0.04611,
+        "top32_energy": 0.11622
+      },
+      {
+        "key": "model.layers.29.self_attn.o_proj.weight",
+        "shape": [
+          4096,
+          4096
+        ],
+        "rel_fro": 0.09352,
+        "diff_fro": 13.488332,
+        "top1_energy": 0.02009,
+        "top2_energy": 0.0329,
+        "top8_energy": 0.0666,
+        "top32_energy": 0.14919
+      },
+      {
+        "key": "model.layers.29.self_attn.q_proj.weight",
+        "shape": [
+          4096,
+          4096
+        ],
+        "rel_fro": 0.134321,
+        "diff_fro": 17.664713,
+        "top1_energy": 0.01453,
+        "top2_energy": 0.0233,
+        "top8_energy": 0.05248,
+        "top32_energy": 0.12556
+      },
+      {
+        "key": "model.layers.29.self_attn.v_proj.weight",
+        "shape": [
+          4096,
+          4096
+        ],
+        "rel_fro": 0.092102,
+        "diff_fro": 13.290766,
+        "top1_energy": 0.01181,
+        "top2_energy": 0.01857,
+        "top8_energy": 0.04547,
+        "top32_energy": 0.10998
+      },
+      {
+        "key": "model.layers.3.mlp.down_proj.weight",
+        "shape": [
+          4096,
+          11008
+        ],
+        "rel_fro": 0.127836,
+        "diff_fro": 26.448206,
+        "top1_energy": 0.00236,
+        "top2_energy": 0.00447,
+        "top8_energy": 0.01374,
+        "top32_energy": 0.04039
+      },
+      {
+        "key": "model.layers.3.mlp.gate_proj.weight",
+        "shape": [
+          11008,
+          4096
+        ],
+        "rel_fro": 0.123571,
+        "diff_fro": 26.301954,
+        "top1_energy": 0.00556,
+        "top2_energy": 0.00909,
+        "top8_energy": 0.02649,
+        "top32_energy": 0.07504
+      },
+      {
+        "key": "model.layers.3.mlp.up_proj.weight",
+        "shape": [
+          11008,
+          4096
+        ],
+        "rel_fro": 0.125034,
+        "diff_fro": 25.775314,
+        "top1_energy": 0.00463,
+        "top2_energy": 0.00783,
+        "top8_energy": 0.02368,
+        "top32_energy": 0.06983
+      },
+      {
+        "key": "model.layers.3.self_attn.k_proj.weight",
+        "shape": [
+          4096,
+          4096
+        ],
+        "rel_fro": 0.086307,
+        "diff_fro": 13.48548,
+        "top1_energy": 0.00969,
+        "top2_energy": 0.0162,
+        "top8_energy": 0.04434,
+        "top32_energy": 0.12865
+      },
+      {
+        "key": "model.layers.3.self_attn.o_proj.weight",
+        "shape": [
+          4096,
+          4096
+        ],
+        "rel_fro": 0.143315,
+        "diff_fro": 15.842873,
+        "top1_energy": 0.00448,
+        "top2_energy": 0.00778,
+        "top8_energy": 0.02269,
+        "top32_energy": 0.06679
+      },
+      {
+        "key": "model.layers.3.self_attn.q_proj.weight",
+        "shape": [
+          4096,
+          4096
+        ],
+        "rel_fro": 0.088129,
+        "diff_fro": 13.802863,
+        "top1_energy": 0.00886,
+        "top2_energy": 0.0152,
+        "top8_energy": 0.0451,
+        "top32_energy": 0.13175
+      },
+      {
+        "key": "model.layers.3.self_attn.v_proj.weight",
+        "shape": [
+          4096,
+          4096
+        ],
+        "rel_fro": 0.131507,
+        "diff_fro": 14.951134,
+        "top1_energy": 0.00457,
+        "top2_energy": 0.0084,
+        "top8_energy": 0.02653,
+        "top32_energy": 0.08268
+      },
+      {
+        "key": "model.layers.4.mlp.down_proj.weight",
+        "shape": [
+          4096,
+          11008
+        ],
+        "rel_fro": 0.129854,
+        "diff_fro": 26.741133,
+        "top1_energy": 0.0023,
+        "top2_energy": 0.00424,
+        "top8_energy": 0.01312,
+        "top32_energy": 0.03933
+      },
+      {
+        "key": "model.layers.4.mlp.gate_proj.weight",
+        "shape": [
+          11008,
+          4096
+        ],
+        "rel_fro": 0.126346,
+        "diff_fro": 27.118435,
+        "top1_energy": 0.00548,
+        "top2_energy": 0.00894,
+        "top8_energy": 0.02607,
+        "top32_energy": 0.07442
+      },
+      {
+        "key": "model.layers.4.mlp.up_proj.weight",
+        "shape": [
+          11008,
+          4096
+        ],
+        "rel_fro": 0.127871,
+        "diff_fro": 26.275774,
+        "top1_energy": 0.00435,
+        "top2_energy": 0.00742,
+        "top8_energy": 0.02276,
+        "top32_energy": 0.06814
+      },
+      {
+        "key": "model.layers.4.self_attn.k_proj.weight",
+        "shape": [
+          4096,
+          4096
+        ],
+        "rel_fro": 0.096052,
+        "diff_fro": 14.955877,
+        "top1_energy": 0.00905,
+        "top2_energy": 0.0153,
+        "top8_energy": 0.04025,
+        "top32_energy": 0.11392
+      },
+      {
+        "key": "model.layers.4.self_attn.o_proj.weight",
+        "shape": [
+          4096,
+          4096
+        ],
+        "rel_fro": 0.147309,
+        "diff_fro": 15.934202,
+        "top1_energy": 0.00368,
+        "top2_energy": 0.00684,
+        "top8_energy": 0.02107,
+        "top32_energy": 0.0655
+      },
+      {
+        "key": "model.layers.4.self_attn.q_proj.weight",
+        "shape": [
+          4096,
+          4096
+        ],
+        "rel_fro": 0.097489,
+        "diff_fro": 15.1878,
+        "top1_energy": 0.00802,
+        "top2_energy": 0.01335,
+        "top8_energy": 0.03958,
+        "top32_energy": 0.11346
+      },
+      {
+        "key": "model.layers.4.self_attn.v_proj.weight",
+        "shape": [
+          4096,
+          4096
+        ],
+        "rel_fro": 0.134491,
+        "diff_fro": 14.989805,
+        "top1_energy": 0.00409,
+        "top2_energy": 0.00797,
+        "top8_energy": 0.02581,
+        "top32_energy": 0.0815
+      },
+      {
+        "key": "model.layers.5.mlp.down_proj.weight",
+        "shape": [
+          4096,
+          11008
+        ],
+        "rel_fro": 0.130051,
+        "diff_fro": 26.690516,
+        "top1_energy": 0.00202,
+        "top2_energy": 0.00376,
+        "top8_energy": 0.01198,
+        "top32_energy": 0.03778
+      },
+      {
+        "key": "model.layers.5.mlp.gate_proj.weight",
+        "shape": [
+          11008,
+          4096
+        ],
+        "rel_fro": 0.127091,
+        "diff_fro": 27.733833,
+        "top1_energy": 0.00464,
+        "top2_energy": 0.00828,
+        "top8_energy": 0.02488,
+        "top32_energy": 0.07288
+      },
+      {
+        "key": "model.layers.5.mlp.up_proj.weight",
+        "shape": [
+          11008,
+          4096
+        ],
+        "rel_fro": 0.127867,
+        "diff_fro": 26.386028,
+        "top1_energy": 0.00357,
+        "top2_energy": 0.00673,
+        "top8_energy": 0.02153,
+        "top32_energy": 0.06547
+      },
+      {
+        "key": "model.layers.5.self_attn.k_proj.weight",
+        "shape": [
+          4096,
+          4096
+        ],
+        "rel_fro": 0.102306,
+        "diff_fro": 15.48008,
+        "top1_energy": 0.00775,
+        "top2_energy": 0.0132,
+        "top8_energy": 0.03782,
+        "top32_energy": 0.11103
+      },
+      {
+        "key": "model.layers.5.self_attn.o_proj.weight",
+        "shape": [
+          4096,
+          4096
+        ],
+        "rel_fro": 0.145708,
+        "diff_fro": 15.961357,
+        "top1_energy": 0.00335,
+        "top2_energy": 0.00645,
+        "top8_energy": 0.02075,
+        "top32_energy": 0.06565
+      },
+      {
+        "key": "model.layers.5.self_attn.q_proj.weight",
+        "shape": [
+          4096,
+          4096
+        ],
+        "rel_fro": 0.103294,
+        "diff_fro": 15.721983,
+        "top1_energy": 0.00791,
+        "top2_energy": 0.01319,
+        "top8_energy": 0.03923,
+        "top32_energy": 0.11372
+      },
+      {
+        "key": "model.layers.5.self_attn.v_proj.weight",
+        "shape": [
+          4096,
+          4096
+        ],
+        "rel_fro": 0.135632,
+        "diff_fro": 15.355,
+        "top1_energy": 0.00357,
+        "top2_energy": 0.00689,
+        "top8_energy": 0.02428,
+        "top32_energy": 0.07893
+      },
+      {
+        "key": "model.layers.6.mlp.down_proj.weight",
+        "shape": [
+          4096,
+          11008
+        ],
+        "rel_fro": 0.12997,
+        "diff_fro": 26.882246,
+        "top1_energy": 0.00228,
+        "top2_energy": 0.00402,
+        "top8_energy": 0.01277,
+        "top32_energy": 0.03967
+      },
+      {
+        "key": "model.layers.6.mlp.gate_proj.weight",
+        "shape": [
+          11008,
+          4096
+        ],
+        "rel_fro": 0.129625,
+        "diff_fro": 28.206636,
+        "top1_energy": 0.0038,
+        "top2_energy": 0.00733,
+        "top8_energy": 0.02368,
+        "top32_energy": 0.0712
+      },
+      {
+        "key": "model.layers.6.mlp.up_proj.weight",
+        "shape": [
+          11008,
+          4096
+        ],
+        "rel_fro": 0.127798,
+        "diff_fro": 26.583593,
+        "top1_energy": 0.00332,
+        "top2_energy": 0.00643,
+        "top8_energy": 0.02158,
+        "top32_energy": 0.06557
+      },
+      {
+        "key": "model.layers.6.self_attn.k_proj.weight",
+        "shape": [
+          4096,
+          4096
+        ],
+        "rel_fro": 0.101151,
+        "diff_fro": 15.734605,
+        "top1_energy": 0.00706,
+        "top2_energy": 0.01261,
+        "top8_energy": 0.03707,
+        "top32_energy": 0.10987
+      },
+      {
+        "key": "model.layers.6.self_attn.o_proj.weight",
+        "shape": [
+          4096,
+          4096
+        ],
+        "rel_fro": 0.146115,
+        "diff_fro": 15.888746,
+        "top1_energy": 0.00388,
+        "top2_energy": 0.00656,
+        "top8_energy": 0.01967,
+        "top32_energy": 0.0602
+      },
+      {
+        "key": "model.layers.6.self_attn.q_proj.weight",
+        "shape": [
+          4096,
+          4096
+        ],
+        "rel_fro": 0.102339,
+        "diff_fro": 15.998817,
+        "top1_energy": 0.00716,
+        "top2_energy": 0.0124,
+        "top8_energy": 0.0374,
+        "top32_energy": 0.11078
+      },
+      {
+        "key": "model.layers.6.self_attn.v_proj.weight",
+        "shape": [
+          4096,
+          4096
+        ],
+        "rel_fro": 0.135465,
+        "diff_fro": 15.201245,
+        "top1_energy": 0.00348,
+        "top2_energy": 0.00662,
+        "top8_energy": 0.02264,
+        "top32_energy": 0.07382
+      },
+      {
+        "key": "model.layers.7.mlp.down_proj.weight",
+        "shape": [
+          4096,
+          11008
+        ],
+        "rel_fro": 0.132113,
+        "diff_fro": 27.085514,
+        "top1_energy": 0.0019,
+        "top2_energy": 0.00359,
+        "top8_energy": 0.01173,
+        "top32_energy": 0.03858
+      },
+      {
+        "key": "model.layers.7.mlp.gate_proj.weight",
+        "shape": [
+          11008,
+          4096
+        ],
+        "rel_fro": 0.132056,
+        "diff_fro": 28.963741,
+        "top1_energy": 0.00363,
+        "top2_energy": 0.00695,
+        "top8_energy": 0.02279,
+        "top32_energy": 0.07019
+      },
+      {
+        "key": "model.layers.7.mlp.up_proj.weight",
+        "shape": [
+          11008,
+          4096
+        ],
+        "rel_fro": 0.129288,
+        "diff_fro": 26.67473,
+        "top1_energy": 0.00322,
+        "top2_energy": 0.00609,
+        "top8_energy": 0.02001,
+        "top32_energy": 0.063
+      },
+      {
+        "key": "model.layers.7.self_attn.k_proj.weight",
+        "shape": [
+          4096,
+          4096
+        ],
+        "rel_fro": 0.109017,
+        "diff_fro": 16.639811,
+        "top1_energy": 0.00612,
+        "top2_energy": 0.01063,
+        "top8_energy": 0.03323,
+        "top32_energy": 0.10117
+      },
+      {
+        "key": "model.layers.7.self_attn.o_proj.weight",
+        "shape": [
+          4096,
+          4096
+        ],
+        "rel_fro": 0.148533,
+        "diff_fro": 16.115553,
+        "top1_energy": 0.00259,
+        "top2_energy": 0.00499,
+        "top8_energy": 0.01692,
+        "top32_energy": 0.05584
+      },
+      {
+        "key": "model.layers.7.self_attn.q_proj.weight",
+        "shape": [
+          4096,
+          4096
+        ],
+        "rel_fro": 0.109499,
+        "diff_fro": 16.837906,
+        "top1_energy": 0.00629,
+        "top2_energy": 0.01099,
+        "top8_energy": 0.03457,
+        "top32_energy": 0.10529
+      },
+      {
+        "key": "model.layers.7.self_attn.v_proj.weight",
+        "shape": [
+          4096,
+          4096
+        ],
+        "rel_fro": 0.137596,
+        "diff_fro": 15.464631,
+        "top1_energy": 0.00313,
+        "top2_energy": 0.00609,
+        "top8_energy": 0.02176,
+        "top32_energy": 0.07196
+      },
+      {
+        "key": "model.layers.8.mlp.down_proj.weight",
+        "shape": [
+          4096,
+          11008
+        ],
+        "rel_fro": 0.132845,
+        "diff_fro": 27.339016,
+        "top1_energy": 0.00195,
+        "top2_energy": 0.00379,
+        "top8_energy": 0.01235,
+        "top32_energy": 0.04021
+      },
+      {
+        "key": "model.layers.8.mlp.gate_proj.weight",
+        "shape": [
+          11008,
+          4096
+        ],
+        "rel_fro": 0.136033,
+        "diff_fro": 29.334934,
+        "top1_energy": 0.00357,
+        "top2_energy": 0.00703,
+        "top8_energy": 0.02365,
+        "top32_energy": 0.07091
+      },
+      {
+        "key": "model.layers.8.mlp.up_proj.weight",
+        "shape": [
+          11008,
+          4096
+        ],
+        "rel_fro": 0.130233,
+        "diff_fro": 26.944691,
+        "top1_energy": 0.00329,
+        "top2_energy": 0.00647,
+        "top8_energy": 0.02151,
+        "top32_energy": 0.06517
+      },
+      {
+        "key": "model.layers.8.self_attn.k_proj.weight",
+        "shape": [
+          4096,
+          4096
+        ],
+        "rel_fro": 0.108646,
+        "diff_fro": 16.820784,
+        "top1_energy": 0.00574,
+        "top2_energy": 0.01036,
+        "top8_energy": 0.03298,
+        "top32_energy": 0.10286
+      },
+      {
+        "key": "model.layers.8.self_attn.o_proj.weight",
+        "shape": [
+          4096,
+          4096
+        ],
+        "rel_fro": 0.145169,
+        "diff_fro": 15.566362,
+        "top1_energy": 0.00316,
+        "top2_energy": 0.00598,
+        "top8_energy": 0.0203,
+        "top32_energy": 0.0617
+      },
+      {
+        "key": "model.layers.8.self_attn.q_proj.weight",
+        "shape": [
+          4096,
+          4096
+        ],
+        "rel_fro": 0.109794,
+        "diff_fro": 17.117605,
+        "top1_energy": 0.00578,
+        "top2_energy": 0.01143,
+        "top8_energy": 0.03659,
+        "top32_energy": 0.10808
+      },
+      {
+        "key": "model.layers.8.self_attn.v_proj.weight",
+        "shape": [
+          4096,
+          4096
+        ],
+        "rel_fro": 0.135641,
+        "diff_fro": 15.047758,
+        "top1_energy": 0.00295,
+        "top2_energy": 0.00584,
+        "top8_energy": 0.02094,
+        "top32_energy": 0.07026
+      },
+      {
+        "key": "model.layers.9.mlp.down_proj.weight",
+        "shape": [
+          4096,
+          11008
+        ],
+        "rel_fro": 0.131476,
+        "diff_fro": 27.090816,
+        "top1_energy": 0.00206,
+        "top2_energy": 0.00395,
+        "top8_energy": 0.01248,
+        "top32_energy": 0.04045
+      },
+      {
+        "key": "model.layers.9.mlp.gate_proj.weight",
+        "shape": [
+          11008,
+          4096
+        ],
+        "rel_fro": 0.139242,
+        "diff_fro": 30.077127,
+        "top1_energy": 0.00366,
+        "top2_energy": 0.00731,
+        "top8_energy": 0.02358,
+        "top32_energy": 0.07025
+      },
+      {
+        "key": "model.layers.9.mlp.up_proj.weight",
+        "shape": [
+          11008,
+          4096
+        ],
+        "rel_fro": 0.130489,
+        "diff_fro": 27.099705,
+        "top1_energy": 0.00357,
+        "top2_energy": 0.00691,
+        "top8_energy": 0.02158,
+        "top32_energy": 0.06419
+      },
+      {
+        "key": "model.layers.9.self_attn.k_proj.weight",
+        "shape": [
+          4096,
+          4096
+        ],
+        "rel_fro": 0.121081,
+        "diff_fro": 18.117186,
+        "top1_energy": 0.00494,
+        "top2_energy": 0.00918,
+        "top8_energy": 0.03105,
+        "top32_energy": 0.09767
+      },
+      {
+        "key": "model.layers.9.self_attn.o_proj.weight",
+        "shape": [
+          4096,
+          4096
+        ],
+        "rel_fro": 0.148638,
+        "diff_fro": 15.844927,
+        "top1_energy": 0.00242,
+        "top2_energy": 0.0047,
+        "top8_energy": 0.01678,
+        "top32_energy": 0.05578
+      },
+      {
+        "key": "model.layers.9.self_attn.q_proj.weight",
+        "shape": [
+          4096,
+          4096
+        ],
+        "rel_fro": 0.120034,
+        "diff_fro": 18.247066,
+        "top1_energy": 0.00559,
+        "top2_energy": 0.01081,
+        "top8_energy": 0.03469,
+        "top32_energy": 0.10298
+      },
+      {
+        "key": "model.layers.9.self_attn.v_proj.weight",
+        "shape": [
+          4096,
+          4096
+        ],
+        "rel_fro": 0.137683,
+        "diff_fro": 15.170996,
+        "top1_energy": 0.00331,
+        "top2_energy": 0.00604,
+        "top8_energy": 0.02044,
+        "top32_energy": 0.06812
+      }
+    ]
+  }
+}
