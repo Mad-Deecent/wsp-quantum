@@ -2,7 +2,7 @@
 
 `wsp-quantum` (Phase 9) is a follow-up lab to the frozen [`wsp-quantum`](../README.md) repo. Its goal is practical and narrow: test **when** pure Weight-Space Programming (WSP) — extracting singular value decomposition (SVD) directions from already-trained RL checkpoints with **zero gradient descent** — works on tiny 1.5B–3B models, **where** it breaks down, and **whether** evolutionary search over multi-donor SVD recipes can ship a compact hot-swappable `vLLM` LoRA cartridge (`35.27 MB`, `rank=16`) that stays fast and preserves tool-calling/coding guardrails.
 
-> **Terminology note:** In this repo, LoRA (`adapter_config.json` + `adapter_model.safetensors`) is strictly a **zero-copy shipping container** for pre-computed SVD factors so `vLLM` can hot-swap recipes onto a single base model in memory. **Zero fine-tuning or backprop runs anywhere in this repo.**
+> **Terminology note:** In this repo, LoRA (`adapter_config.json` + `adapter_model.safetensors`) is strictly a **zero-copy shipping container** for pre-computed SVD factors — following the same post-hoc extraction mechanics as Task Arithmetic (`arXiv:2212.04089`) and [`LoRD`](https://github.com/thomasgauthier/LoRD) — so `vLLM` can hot-swap recipes onto a single base model in memory. **Zero fine-tuning or backprop runs anywhere in this repo.**
 
 ---
 
@@ -10,8 +10,9 @@
 
 When a model gets RL post-training (like GRPO on math/science), think of the base model's weights as a giant high-dimensional coordinate grid.
 - **SVD** rotates that grid to find the small handful of perpendicular directions ("axes") along which the RL update actually moved.
-- **`mean_stable_rank`** approximates how many independent axes took meaningful movement (low = a narrow twist along a few highways; high = a broad rewrite across hundreds of directions).
-- **`embed_mean_rel_fro` / `lm_head_mean_rel_fro`** measure whether the model's input/output vocabulary interface ("ABI") stayed put or rotated.
+- **`mean_rel_fro`** (`||ΔW||_F / ||W||_F`) measures relative Frobenius weight displacement across the matrix — *not* parameter sparsity (all weights in a matrix can shift slightly).
+- **`mean_stable_rank`** (`||ΔW||_F² / ||ΔW||_2²`) measures spectral concentration / effective rank (low = energy concentrated into a few top singular directions; high = broad spectral spread) — *not* a literal count of independent capabilities.
+- **`embed_mean_rel_fro` / `lm_head_mean_rel_fro`** measure whether the model's input/output vocabulary interface ("ABI") stayed put or shifted.
 
 ---
 
@@ -31,7 +32,7 @@ Computed with streaming per-tensor `safetensors.safe_open` and `float64` symmetr
 | `Nanbeige4-3B-Thinking-2510 → 2511` | Teacher KD + RL | 9.0397% | 9.8612% | 10.8421% | 0.3637% | **282.90** | 1.61% | 4.88% | 15.48% |
 | `Nanbeige4.2-3B → 4.3-3B` (looped) | 33B OPD + 512K pretrain + RL | 40.5389% | 45.0785% | 45.5068% | 1.5762% | **423.21** | 1.05% | 3.31% | 10.60% |
 
-**Takeaway:** Across these 9 pairs, pure RL updates move `<0.5%` of weights, leave the embedding/`lm_head` interface nearly frozen (`0.00%–0.44%`), and concentrate into `3.7–20.9` effective axes. Teacher distillation + RL / OPD moves `9%–41%` of weights across `283–423` axes and rotates the embedding/`lm_head` interface by `10%–46%`.
+**Takeaway:** Across these 9 pairs, pure RL updates show `<0.5%` relative weight displacement (`||ΔW||_F / ||W||_F` — small distributed shifts across parameters, not sparsity), leave the embedding/`lm_head` interface nearly frozen (`0.00%–0.44%` relative displacement), and exhibit high spectral concentration (`mean_stable_rank = 3.7–20.9`). Teacher distillation + RL / OPD reaches `9.0%–40.5%` relative weight displacement with broad spectral spread (`mean_stable_rank = 282.9–423.2`) and shifts the embedding/`lm_head` interface by `9.9%–45.5%`.
 
 ---
 
@@ -63,7 +64,7 @@ Summary artifact: [`results/slice1_qwen15_simplerl_summary.json`](results/slice1
 What stands out:
 1. **Concentration matches `stable_rank = 3.71`:** `band_0_4` alone recovers **84.1%** of the `bf16` RL lift (`+14.23 pp` vs `base`, 95% CI `[+10.58, +17.88] pp`, `p = 5e-5`; `+13.65 pp` vs `randctrl_mean`, `p = 5e-5`), while `band_4_16`, `band_16_32`, and `band_32_64` all stay within `0.58–0.96 pp` of `randctrl_mean` (`p = 0.156–0.392`).
 2. **Sharp necessity contrast vs. `wsp-quantum` Phase 8:** Removing `top_16` in exact `fp32` (`drop_top_16`) collapses `avg@4` to **5.38%** — retaining only **12.9%** of the `fp32` RL lift (`(0.0538 − 0.0327) / (0.1962 − 0.0327)`), though it still holds a small residual edge over `base_fp32` (`+2.12 pp`, `p = 0.0037`, McNemar 7 rescues / 0 regressions). In `wsp-quantum` Phase 8 (`DeepSeek-Prover-V1.5`), removing `top_16` retained `69.4%`. Together, the two runs suggest backup redundancy depends on the update's spectral width rather than being an automatic property of RL.
-3. **Confounds to keep front and center (`falsification-gate`):** Notice `base` hits `max_tokens=4096` **74.04%** of the time and loops **76.54%** of the time, while `top_16` drops `max_tokens` truncation to **43.65%** (`median_tokens = 1162.5`). Much of the headline accuracy lift on this base model is **termination/looping relief** — `band_0_4` pushes `pass@4` from `10.77%` to `42.31%` largely because generations actually stop inside the token budget.
+3. **Confounds to keep front and center (`falsification-gate`):** Notice `base` hits `max_tokens=4096` **74.04%** of the time and loops **76.54%** of the time, while `top_16` drops `max_tokens` truncation to **43.65%** (`median_tokens = 1162.5`). Much of the headline accuracy lift on this base model is **termination/looping relief** — `band_0_4` pushes `pass@4` from `10.77%` to `42.31%` largely because generations actually stop inside the token budget. This aligns with independent findings in [*Steering Out of the Loop* (`arXiv:2611.38097`)](https://arxiv.org/abs/2611.38097), where disabling thinking recovered most of a reproduced weight-editing gain.
 
 ### Track B: High-Rank KD+RL Boundary (`Nanbeige4-3B-Thinking-2510 → 2511`, `mean_stable_rank = 282.90`, `max_tokens = 6144`)
 
