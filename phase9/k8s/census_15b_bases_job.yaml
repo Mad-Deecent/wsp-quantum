@@ -1,0 +1,110 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: wsp-evolve-15b-bases
+  namespace: wsp-experiments
+  labels: {app: wsp-evolve-15b-bases}
+spec:
+  backoffLimit: 0
+  activeDeadlineSeconds: 1800
+  ttlSecondsAfterFinished: 3600
+  template:
+    metadata:
+      labels: {app: wsp-evolve-15b-bases}
+    spec:
+      restartPolicy: Never
+      serviceAccountName: research
+      nodeSelector: {kubernetes.io/hostname: <gpu-node>}
+      tolerations:
+        - {key: nvidia.com/gpu, operator: Exists, effect: NoSchedule}
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 1000
+        runAsGroup: 1000
+        fsGroup: 1000
+        fsGroupChangePolicy: OnRootMismatch
+        seccompProfile: {type: RuntimeDefault}
+      resourceClaims:
+        - {name: gpu, resourceClaimTemplateName: wsp-mig-1g24gb}
+      containers:
+        - name: worker
+          image: docker.io/unsloth/unsloth@sha256:16383ed66066efe49cf1523f5b15c0effaeabd7fa6c4690c9c6f9f4910dedafe
+          command: ["/bin/bash", "-c"]
+          args:
+            - |
+              set -euo pipefail
+              PY=/opt/unsloth-venv/bin/python
+              echo "=== WSP-EVOLVE 1.5B CENSUS + BASIS CACHE START $(date -u +%FT%TZ) ==="
+              mkdir -p /work/results /work/bases /work/tmp
+
+              echo "[1/5] Census + Basis: Qwen2.5-1.5B -> SimpleRL-Zoo-1.5B"
+              "$PY" -u /code/wsp_patch.py census \
+                /work/models/Qwen2.5-1.5B /work/models/Qwen-2.5-1.5B-SimpleRL-Zoo \
+                --svd --device cuda -o /work/results/census_qwen25_15b_to_simplerlzoo.json
+              "$PY" -u /code/wsp_patch.py cache-svd \
+                /work/models/Qwen2.5-1.5B /work/models/Qwen-2.5-1.5B-SimpleRL-Zoo \
+                --max-rank 64 --allow-config-mismatch --device cuda \
+                -o /work/bases/qwen25_15b_to_simplerlzoo_r64
+
+              echo "[2/5] Census + Basis: Qwen2.5-1.5B -> Open-Reasoner-Zero-1.5B"
+              "$PY" -u /code/wsp_patch.py census \
+                /work/models/Qwen2.5-1.5B /work/models/Open-Reasoner-Zero-1.5B \
+                --svd --device cuda -o /work/results/census_qwen25_15b_to_orz.json
+              "$PY" -u /code/wsp_patch.py cache-svd \
+                /work/models/Qwen2.5-1.5B /work/models/Open-Reasoner-Zero-1.5B \
+                --max-rank 64 --allow-config-mismatch --device cuda \
+                -o /work/bases/qwen25_15b_to_orz_r64
+
+              echo "[3/5] Basis: R1-Distill-Qwen-1.5B -> Nemotron-ProRL-1.5B"
+              "$PY" -u /code/wsp_patch.py census \
+                /archive_ro/models/DeepSeek-R1-Distill-Qwen-1.5B /archive_ro/models/Nemotron-Research-Reasoning-Qwen-1.5B \
+                --svd --device cuda -o /work/results/census_r1distill_15b_to_nemotron.json
+              "$PY" -u /code/wsp_patch.py cache-svd \
+                /archive_ro/models/DeepSeek-R1-Distill-Qwen-1.5B /archive_ro/models/Nemotron-Research-Reasoning-Qwen-1.5B \
+                --max-rank 64 --allow-config-mismatch --device cuda \
+                -o /work/bases/r1distill_15b_to_nemotron_r64
+
+              echo "[4/5] Basis: R1-Distill-Qwen-1.5B -> DLER-1.5B"
+              "$PY" -u /code/wsp_patch.py census \
+                /archive_ro/models/DeepSeek-R1-Distill-Qwen-1.5B /archive_ro/models/DLER-R1-1.5B-Research \
+                --svd --device cuda -o /work/results/census_r1distill_15b_to_dler.json
+              "$PY" -u /code/wsp_patch.py cache-svd \
+                /archive_ro/models/DeepSeek-R1-Distill-Qwen-1.5B /archive_ro/models/DLER-R1-1.5B-Research \
+                --max-rank 64 --allow-config-mismatch --device cuda \
+                -o /work/bases/r1distill_15b_to_dler_r64
+
+              echo "[5/5] Basis: R1-Distill-Qwen-1.5B -> DeepScaleR-1.5B"
+              "$PY" -u /code/wsp_patch.py census \
+                /archive_ro/models/DeepSeek-R1-Distill-Qwen-1.5B /archive_ro/models/DeepScaleR-1.5B-Preview \
+                --svd --device cuda -o /work/results/census_r1distill_15b_to_deepscaler.json
+              "$PY" -u /code/wsp_patch.py cache-svd \
+                /archive_ro/models/DeepSeek-R1-Distill-Qwen-1.5B /archive_ro/models/DeepScaleR-1.5B-Preview \
+                --max-rank 64 --allow-config-mismatch --device cuda \
+                -o /work/bases/r1distill_15b_to_deepscaler_r64
+
+              chmod -R a+rX /work/bases /work/results
+              echo "=== 1.5B CENSUS + BASIS CACHE COMPLETE $(date -u +%FT%TZ) ==="
+              ls -lh /work/results/*15b* /work/bases/*15b*/
+          env:
+            - {name: HF_HOME, value: /work/hf}
+            - {name: HF_HUB_OFFLINE, value: "1"}
+            - {name: TRANSFORMERS_OFFLINE, value: "1"}
+            - {name: TMPDIR, value: /work/tmp}
+          resources:
+            claims: [{name: gpu}]
+            requests: {cpu: "2", memory: 10Gi, ephemeral-storage: 512Mi}
+            limits: {cpu: "6", memory: 28Gi, ephemeral-storage: 4Gi}
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities: {drop: ["ALL"]}
+          volumeMounts:
+            - {name: code, mountPath: /code, readOnly: true}
+            - {name: work, mountPath: /work}
+            - {name: archive-ro, mountPath: /archive_ro, readOnly: true}
+      volumes:
+        - name: code
+          configMap: {name: wsp-evolve-code}
+        - name: work
+          persistentVolumeClaim: {claimName: wsp-evolve-work}
+        - name: archive-ro
+          persistentVolumeClaim: {claimName: wsp-work}

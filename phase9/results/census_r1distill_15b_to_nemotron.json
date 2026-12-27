@@ -1,0 +1,157 @@
+{
+  "schema_version": "2.0",
+  "device": "cuda",
+  "config_check": {
+    "checked": true,
+    "mismatches": {
+      "bos_token_id": [
+        151643,
+        151646
+      ]
+    },
+    "critical_mismatches": {},
+    "framing_mismatches": {
+      "bos_token_id": [
+        151643,
+        151646
+      ]
+    },
+    "base_config_sha256": "37bd455e9679d2959536270fed49d25cc7c290a64f6e52abb97c71345a9cee41",
+    "ref_config_sha256": "f1b8eaf06009a58e2c3c75ea903220e6cb936fa4e3bde0f53c47b21799fa134f"
+  },
+  "tokenizer_check": {
+    "checked": true,
+    "mismatches": {
+      "bos_token": [
+        {
+          "__type": "AddedToken",
+          "content": "<\uff5cbegin\u2581of\u2581sentence\uff5c>",
+          "lstrip": false,
+          "normalized": true,
+          "rstrip": false,
+          "single_word": false
+        },
+        "<\uff5cbegin\u2581of\u2581sentence\uff5c>"
+      ],
+      "eos_token": [
+        {
+          "__type": "AddedToken",
+          "content": "<\uff5cend\u2581of\u2581sentence\uff5c>",
+          "lstrip": false,
+          "normalized": true,
+          "rstrip": false,
+          "single_word": false
+        },
+        "<\uff5cend\u2581of\u2581sentence\uff5c>"
+      ],
+      "tokenizer_json_sha256": [
+        "88145e3c3249adc2546ede277e9819d6e405e19072456e4b521cbc724bd60773",
+        "e20ddafc659ba90242154b55275402edeca0715e5dbb30f56815a4ce081f4893"
+      ]
+    },
+    "base": {
+      "tokenizer_config": {
+        "present": true,
+        "chat_template_sha256": "56a1447ad31926fdc21fb07e56e5642bd9c850c4f52d8c8af7bbe5f079a84f5f",
+        "chat_template_len": 2090,
+        "bos_token": {
+          "__type": "AddedToken",
+          "content": "<\uff5cbegin\u2581of\u2581sentence\uff5c>",
+          "lstrip": false,
+          "normalized": true,
+          "rstrip": false,
+          "single_word": false
+        },
+        "eos_token": {
+          "__type": "AddedToken",
+          "content": "<\uff5cend\u2581of\u2581sentence\uff5c>",
+          "lstrip": false,
+          "normalized": true,
+          "rstrip": false,
+          "single_word": false
+        }
+      },
+      "tokenizer_json_sha256": "88145e3c3249adc2546ede277e9819d6e405e19072456e4b521cbc724bd60773"
+    },
+    "ref": {
+      "tokenizer_config": {
+        "present": true,
+        "chat_template_sha256": "56a1447ad31926fdc21fb07e56e5642bd9c850c4f52d8c8af7bbe5f079a84f5f",
+        "chat_template_len": 2090,
+        "bos_token": "<\uff5cbegin\u2581of\u2581sentence\uff5c>",
+        "eos_token": "<\uff5cend\u2581of\u2581sentence\uff5c>"
+      },
+      "tokenizer_json_sha256": "e20ddafc659ba90242154b55275402edeca0715e5dbb30f56815a4ce081f4893"
+    }
+  },
+  "only_in_base": [],
+  "only_in_ref": [],
+  "shape_mismatches": [],
+  "n_proj2d": 196,
+  "mean_rel_fro": 0.004542,
+  "max_rel_fro": 0.007009,
+  "attn_mean_rel_fro": 0.004378,
+  "mlp_mean_rel_fro": 0.004761,
+  "embed_mean_rel_fro": 0.004046,
+  "lm_head_mean_rel_fro": 0.004442,
+  "norm_mean_rel_fro": 9.5e-05,
+  "norm_max_rel_fro": 0.000307,
+  "displacement_regime": "small_<0.5%",
+  "per_layer_mean_rel_fro": {
+    "L0": 0.003332,
+    "L1": 0.003636,
+    "L2": 0.004098,
+    "L3": 0.004154,
+    "L4": 0.004311,
+    "L5": 0.004412,
+    "L6": 0.004534,
+    "L7": 0.004555,
+    "L8": 0.004598,
+    "L9": 0.004599,
+    "L10": 0.004683,
+    "L11": 0.004745,
+    "L12": 0.004743,
+    "L13": 0.004708,
+    "L14": 0.00489,
+    "L15": 0.004914,
+    "L16": 0.004969,
+    "L17": 0.005034,
+    "L18": 0.004789,
+    "L19": 0.004835,
+    "L20": 0.004659,
+    "L21": 0.004702,
+    "L22": 0.004523,
+    "L23": 0.004608,
+    "L24": 0.004517,
+    "L25": 0.004577,
+    "L26": 0.004345,
+    "L27": 0.004705
+  },
+  "mean_stable_rank": 20.904308,
+  "mean_top1_energy": 0.062653,
+  "mean_top4_energy": 0.131078,
+  "mean_top8_energy": 0.179039,
+  "mean_top16_energy": 0.242346,
+  "mean_top32_energy": 0.326772,
+  "mean_top64_energy": 0.437999,
+  "mean_band_0_4_energy": 0.131078,
+  "mean_band_4_16_energy": 0.111267,
+  "mean_band_16_32_energy": 0.084427,
+  "mean_band_32_64_energy": 0.111227,
+  "mean_band_64_plus_energy": 0.562001,
+  "cumulative_energy_bands": {
+    "top1": 0.062653,
+    "top4": 0.131078,
+    "top8": 0.179039,
+    "top16": 0.242346,
+    "top32": 0.326772,
+    "top64": 0.437999
+  },
+  "disjoint_energy_bands": {
+    "band_0_4": 0.131078,
+    "band_4_16": 0.111267,
+    "band_16_32": 0.084427,
+    "band_32_64": 0.111227,
+    "band_64_plus": 0.562001
+  }
+}

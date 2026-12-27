@@ -1,0 +1,129 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: wsp-vllm-distillery
+  namespace: wsp-experiments
+  labels:
+    app: wsp-evolve-vllm-distillery
+spec:
+  type: ClusterIP
+  selector:
+    app: wsp-evolve-vllm-distillery
+  ports:
+    - name: http
+      port: 8000
+      targetPort: 8000
+      protocol: TCP
+---
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: wsp-evolve-vllm-distillery
+  namespace: wsp-experiments
+  labels:
+    app: wsp-evolve-vllm-distillery
+spec:
+  backoffLimit: 0
+  activeDeadlineSeconds: 14400
+  ttlSecondsAfterFinished: 3600
+  template:
+    metadata:
+      labels:
+        app: wsp-evolve-vllm-distillery
+    spec:
+      restartPolicy: Never
+      serviceAccountName: research
+      nodeSelector:
+        kubernetes.io/hostname: <gpu-node>
+      tolerations:
+        - key: nvidia.com/gpu
+          operator: Exists
+          effect: NoSchedule
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 1000
+        runAsGroup: 1000
+        fsGroup: 1000
+        fsGroupChangePolicy: OnRootMismatch
+        seccompProfile:
+          type: RuntimeDefault
+      resourceClaims:
+        - name: gpu
+          resourceClaimTemplateName: wsp-mig-2g48gb
+      containers:
+        - name: vllm
+          image: docker.io/vllm/vllm-openai@sha256:b1c67f3e2b6921e829381cb6ba65cb1e3a781eed5f4cd73d71af134b4a64e52e
+          command: ["/bin/sh", "-c"]
+          args:
+            - |
+              set -eu
+              mkdir -p /work/tmp/vllm_cache /work/tmp/xdg_cache /work/tmp/triton_cache /work/tmp/inductor_cache /work/loras
+              exec python3 -m vllm.entrypoints.openai.api_server \
+                --model /archive_ro/models/DeepSeek-R1-Distill-Qwen-1.5B \
+                --served-model-name r1-distill-1.5b \
+                --host 0.0.0.0 \
+                --port 8000 \
+                --dtype bfloat16 \
+                --max-model-len 12288 \
+                --gpu-memory-utilization 0.85 \
+                --enable-lora \
+                --max-lora-rank 64 \
+                --max-loras 4
+          ports:
+            - name: http
+              containerPort: 8000
+              protocol: TCP
+          env:
+            - name: VLLM_ALLOW_RUNTIME_LORA_UPDATING
+              value: "True"
+            - name: HF_HUB_OFFLINE
+              value: "1"
+            - name: TRANSFORMERS_OFFLINE
+              value: "1"
+            - name: HOME
+              value: "/work/tmp"
+            - name: TMPDIR
+              value: "/work/tmp"
+            - name: VLLM_CACHE_ROOT
+              value: "/work/tmp/vllm_cache"
+            - name: XDG_CACHE_HOME
+              value: "/work/tmp/xdg_cache"
+            - name: TRITON_CACHE_DIR
+              value: "/work/tmp/triton_cache"
+            - name: TORCHINDUCTOR_CACHE_DIR
+              value: "/work/tmp/inductor_cache"
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: 8000
+            initialDelaySeconds: 30
+            periodSeconds: 10
+            failureThreshold: 30
+          resources:
+            claims:
+              - name: gpu
+            requests:
+              cpu: "2"
+              memory: 16Gi
+              ephemeral-storage: 512Mi
+            limits:
+              cpu: "6"
+              memory: 48Gi
+              ephemeral-storage: 4Gi
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop: ["ALL"]
+          volumeMounts:
+            - name: work
+              mountPath: /work
+            - name: archive-ro
+              mountPath: /archive_ro
+              readOnly: true
+      volumes:
+        - name: work
+          persistentVolumeClaim:
+            claimName: wsp-evolve-work
+        - name: archive-ro
+          persistentVolumeClaim:
+            claimName: wsp-work

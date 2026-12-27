@@ -53,3 +53,18 @@ Autonomous agents are genuinely strong at running disciplined grids, hashing art
 - **Takeaway for the next repo:** write the actual north star at line 1, pin the eval to real multi-turn verifier-feedback loops, and start on proven open tooling (`pi`, `legion`/Harbor, `TRL AsyncGRPO`) instead of hand-rolled glue layers.
 
 *(Closed and frozen 2026-12-26 after Stage 7 Track A.1 completed — see `README.md` for the plain-English summary.)*
+
+---
+
+### 9. Phase 9 postscript: clearing the last room with a leaner harness (2026-12-27)
+After an anonymous cold external review flagged the Phase 8 redundancy puzzle and open boundary questions, we ran one final controlled sweep in [`phase9/`](phase9/README.md) with a deliberately stripped-down scaffold: flat `AGENTS.md` + `STATE.json` + a 22-line `falsification-gate` skill (no paper-writing skill nudging toward venue cosplay, no Hindsight-only memory loop).
+
+The biggest quality jump came from running an **adversarial pre-flight code and methodology review before spending GPU hours**. It caught 6 silent bugs up front:
+1. **`bf16` ULP snapping erased `0.05%` merged residuals:** `SimpleRL-Zoo-1.5B` deltas vanish when merged into `bf16` weights (~`0.78%` step size). Unmerged `bf16` LoRA adapters preserve small magnitudes via independent tensor exponents, and standalone residual ablations (`base_fp32`, `drop_top_16`, `full_simplerl_ref`) were split into native `vLLM` `float32`.
+2. **Duplicate BOS token on `Nanbeige-3B`:** String-mode `vLLM` prepended a second BOS token; fixed with pre-tokenized `prompt_token_ids` (`add_special_tokens=False`).
+3. **Context overflow on `gpqa_071`:** `2802 + 6144 = 8946 > 8192`; fixed by raising `--max-model-len 12288` and forbidding caching of `"error:"` rows.
+4. **IFEval `number_paragraphs` delimiter inversion:** Fixed to split on Google IFEval's triple-asterisk paragraph divider rule, plus LaTeX normalization (`\left`, `\right`, `\tfrac`, `\pm`).
+5. **Token-saving Goodharting:** Restricted `tok_saving` to *solved* STEM items only, gated on accuracy non-regression, with steep guardrail cliffs (`2.5x` OOD/code/JSON/IFEval).
+6. **Weak controls & overlapping bands:** Upgraded random controls to 3-seed QR+SVD spectrum-matched LoRAs and enforced non-overlapping `band_weights` validation.
+
+Finally, running a Stage-2 `T=0.6, k=4` dev rerank before touching the locked `N=179` holdout caught **two greedy (`T=0`) OpenEvolve mirages** (`ac9e2900704f`, `8f69f16dade7`) that dropped below the hand-tuned seed once sampled — reinforcing the same lesson from Stage 7 Lean 4. All 32 unit tests in `phase9/tests/` pass cleanly.

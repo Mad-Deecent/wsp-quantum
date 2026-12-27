@@ -1,0 +1,121 @@
+{
+  "schema_version": "2.0",
+  "device": "cuda",
+  "config_check": {
+    "checked": true,
+    "mismatches": {},
+    "critical_mismatches": {},
+    "framing_mismatches": {},
+    "base_config_sha256": "0e8c8aa86468aba09c9d32157ff4bc2301c7e6c50e4398960425b2ea71e66f77",
+    "ref_config_sha256": "d370e8e8e9a563b142b47fed266374086e1abe8829136fc64644575fad277fff"
+  },
+  "tokenizer_check": {
+    "checked": true,
+    "mismatches": {
+      "chat_template": [
+        {
+          "sha256": "44d5f08f3f72b837eaad09f13a54c1f9f4eb58d75240334548b7fd52a5437fa5",
+          "len": 2427
+        },
+        {
+          "sha256": "00c1cf98f528b3a686d51bcb5d9cf1a3f0c0cc5984424e85a46f9a6f381ab22e",
+          "len": 861
+        }
+      ],
+      "tokenizer_json_sha256": [
+        "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539",
+        "a8506e7111b80c6d8635951a02eab0f4e1a8e4e5772da83846579e97b16f61bf"
+      ]
+    },
+    "base": {
+      "tokenizer_config": {
+        "present": true,
+        "chat_template_sha256": "44d5f08f3f72b837eaad09f13a54c1f9f4eb58d75240334548b7fd52a5437fa5",
+        "chat_template_len": 2427,
+        "bos_token": null,
+        "eos_token": "<|endoftext|>"
+      },
+      "tokenizer_json_sha256": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539"
+    },
+    "ref": {
+      "tokenizer_config": {
+        "present": true,
+        "chat_template_sha256": "00c1cf98f528b3a686d51bcb5d9cf1a3f0c0cc5984424e85a46f9a6f381ab22e",
+        "chat_template_len": 861,
+        "bos_token": null,
+        "eos_token": "<|endoftext|>"
+      },
+      "tokenizer_json_sha256": "a8506e7111b80c6d8635951a02eab0f4e1a8e4e5772da83846579e97b16f61bf"
+    }
+  },
+  "only_in_base": [],
+  "only_in_ref": [],
+  "shape_mismatches": [],
+  "n_proj2d": 196,
+  "mean_rel_fro": 0.00052,
+  "max_rel_fro": 0.001033,
+  "attn_mean_rel_fro": 0.000549,
+  "mlp_mean_rel_fro": 0.000481,
+  "embed_mean_rel_fro": 0.0001,
+  "lm_head_mean_rel_fro": 0.0,
+  "norm_mean_rel_fro": 1e-06,
+  "norm_max_rel_fro": 5e-06,
+  "displacement_regime": "small_<0.5%",
+  "per_layer_mean_rel_fro": {
+    "L0": 0.000556,
+    "L1": 0.000538,
+    "L2": 0.000528,
+    "L3": 0.000511,
+    "L4": 0.000514,
+    "L5": 0.000519,
+    "L6": 0.000544,
+    "L7": 0.000521,
+    "L8": 0.000527,
+    "L9": 0.000515,
+    "L10": 0.000544,
+    "L11": 0.000561,
+    "L12": 0.000588,
+    "L13": 0.00057,
+    "L14": 0.000622,
+    "L15": 0.000582,
+    "L16": 0.000583,
+    "L17": 0.000607,
+    "L18": 0.00056,
+    "L19": 0.000537,
+    "L20": 0.000431,
+    "L21": 0.000464,
+    "L22": 0.000462,
+    "L23": 0.00046,
+    "L24": 0.000429,
+    "L25": 0.000448,
+    "L26": 0.000404,
+    "L27": 0.000446
+  },
+  "mean_stable_rank": 12.523883,
+  "mean_top1_energy": 0.100829,
+  "mean_top4_energy": 0.182814,
+  "mean_top8_energy": 0.231507,
+  "mean_top16_energy": 0.281873,
+  "mean_top32_energy": 0.340977,
+  "mean_top64_energy": 0.421638,
+  "mean_band_0_4_energy": 0.182814,
+  "mean_band_4_16_energy": 0.099058,
+  "mean_band_16_32_energy": 0.059104,
+  "mean_band_32_64_energy": 0.080661,
+  "mean_band_64_plus_energy": 0.578362,
+  "cumulative_energy_bands": {
+    "top1": 0.100829,
+    "top4": 0.182814,
+    "top8": 0.231507,
+    "top16": 0.281873,
+    "top32": 0.340977,
+    "top64": 0.421638
+  },
+  "disjoint_energy_bands": {
+    "band_0_4": 0.182814,
+    "band_4_16": 0.099058,
+    "band_16_32": 0.059104,
+    "band_32_64": 0.080661,
+    "band_64_plus": 0.578362
+  }
+}

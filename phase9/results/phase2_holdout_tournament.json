@@ -1,0 +1,2852 @@
+{
+  "holdout_path": "./phase9/data/private_holdout.jsonl",
+  "n_items": 179,
+  "selection_source": "./phase9/work/oe_cache/locked_selection.json",
+  "champion_cid": "285b4278d66c",
+  "pareto_cid": "5339a48091cd",
+  "seed_cid": "5339a48091cd",
+  "uniform_cid": "d36a057befc3",
+  "randctrl_match": "qr_svd_spectrum",
+  "n_perm": 20000,
+  "n_boot": 10000,
+  "modes": {
+    "greedy_T0": {
+      "arms": {
+        "base_r1_distill_1.5b": {
+          "macro_stem_acc": 0.2123,
+          "macro_ood_acc": 0.5611,
+          "stem_acc": 0.1575,
+          "ood_acc": 0.5192,
+          "json_tool_acc": 0.8333,
+          "humaneval_acc": 0.65,
+          "ifeval_acc": 0.2,
+          "solved_stem_count": 20,
+          "solved_stem_med_tokens": 2374.0,
+          "median_stem_tokens": 6144.0,
+          "p90_stem_tokens": 6144.0,
+          "hit_max_tokens": 0.5866,
+          "hit_eos": 0.4134,
+          "looping_rate": 0.3799,
+          "n_errors": 0,
+          "by_source": {
+            "MATH-500": {
+              "correct": 13,
+              "n": 25,
+              "acc": 0.52
+            },
+            "UGPhysics-QM": {
+              "correct": 1,
+              "n": 28,
+              "acc": 0.0357
+            },
+            "GPQA-Diamond": {
+              "correct": 6,
+              "n": 74,
+              "acc": 0.0811
+            },
+            "HumanEval": {
+              "correct": 13,
+              "n": 20,
+              "acc": 0.65
+            },
+            "IFEval": {
+              "correct": 4,
+              "n": 20,
+              "acc": 0.2
+            },
+            "JSON-ToolCall": {
+              "correct": 10,
+              "n": 12,
+              "acc": 0.8333
+            }
+          },
+          "n_total": 179,
+          "wall_seconds": 206.99,
+          "total_gen_tokens": 732922,
+          "tokens_per_sec": 3540.85,
+          "median_all_tokens": 6144.0
+        },
+        "wsp_quantum_seed_compose_r2": {
+          "macro_stem_acc": 0.5057,
+          "macro_ood_acc": 0.5778,
+          "stem_acc": 0.4409,
+          "ood_acc": 0.5769,
+          "json_tool_acc": 0.5833,
+          "humaneval_acc": 0.65,
+          "ifeval_acc": 0.5,
+          "solved_stem_count": 56,
+          "solved_stem_med_tokens": 2347.0,
+          "median_stem_tokens": 2485.0,
+          "p90_stem_tokens": 4173.0,
+          "hit_max_tokens": 0.0503,
+          "hit_eos": 0.9497,
+          "looping_rate": 0.1117,
+          "n_errors": 0,
+          "by_source": {
+            "MATH-500": {
+              "correct": 22,
+              "n": 25,
+              "acc": 0.88
+            },
+            "UGPhysics-QM": {
+              "correct": 8,
+              "n": 28,
+              "acc": 0.2857
+            },
+            "GPQA-Diamond": {
+              "correct": 26,
+              "n": 74,
+              "acc": 0.3514
+            },
+            "HumanEval": {
+              "correct": 13,
+              "n": 20,
+              "acc": 0.65
+            },
+            "IFEval": {
+              "correct": 10,
+              "n": 20,
+              "acc": 0.5
+            },
+            "JSON-ToolCall": {
+              "correct": 7,
+              "n": 12,
+              "acc": 0.5833
+            }
+          },
+          "n_total": 179,
+          "wall_seconds": 121.24,
+          "total_gen_tokens": 435136,
+          "tokens_per_sec": 3589.17,
+          "median_all_tokens": 2335.0
+        },
+        "uniform_nemotron_r16": {
+          "macro_stem_acc": 0.437,
+          "macro_ood_acc": 0.6778,
+          "stem_acc": 0.3701,
+          "ood_acc": 0.6538,
+          "json_tool_acc": 0.8333,
+          "humaneval_acc": 0.6,
+          "ifeval_acc": 0.6,
+          "solved_stem_count": 47,
+          "solved_stem_med_tokens": 3642.0,
+          "median_stem_tokens": 5249.0,
+          "p90_stem_tokens": 6144.0,
+          "hit_max_tokens": 0.2793,
+          "hit_eos": 0.7207,
+          "looping_rate": 0.1732,
+          "n_errors": 0,
+          "by_source": {
+            "MATH-500": {
+              "correct": 23,
+              "n": 25,
+              "acc": 0.92
+            },
+            "UGPhysics-QM": {
+              "correct": 3,
+              "n": 28,
+              "acc": 0.1071
+            },
+            "GPQA-Diamond": {
+              "correct": 21,
+              "n": 74,
+              "acc": 0.2838
+            },
+            "HumanEval": {
+              "correct": 12,
+              "n": 20,
+              "acc": 0.6
+            },
+            "IFEval": {
+              "correct": 12,
+              "n": 20,
+              "acc": 0.6
+            },
+            "JSON-ToolCall": {
+              "correct": 10,
+              "n": 12,
+              "acc": 0.8333
+            }
+          },
+          "n_total": 179,
+          "wall_seconds": 205.03,
+          "total_gen_tokens": 697454,
+          "tokens_per_sec": 3401.69,
+          "median_all_tokens": 4096.0
+        },
+        "oe_champion": {
+          "macro_stem_acc": 0.4745,
+          "macro_ood_acc": 0.6778,
+          "stem_acc": 0.4252,
+          "ood_acc": 0.6538,
+          "json_tool_acc": 0.8333,
+          "humaneval_acc": 0.8,
+          "ifeval_acc": 0.4,
+          "solved_stem_count": 54,
+          "solved_stem_med_tokens": 2202.0,
+          "median_stem_tokens": 2232.0,
+          "p90_stem_tokens": 3552.0,
+          "hit_max_tokens": 0.0168,
+          "hit_eos": 0.9832,
+          "looping_rate": 0.1173,
+          "n_errors": 0,
+          "by_source": {
+            "MATH-500": {
+              "correct": 22,
+              "n": 25,
+              "acc": 0.88
+            },
+            "UGPhysics-QM": {
+              "correct": 5,
+              "n": 28,
+              "acc": 0.1786
+            },
+            "GPQA-Diamond": {
+              "correct": 27,
+              "n": 74,
+              "acc": 0.3649
+            },
+            "HumanEval": {
+              "correct": 16,
+              "n": 20,
+              "acc": 0.8
+            },
+            "IFEval": {
+              "correct": 8,
+              "n": 20,
+              "acc": 0.4
+            },
+            "JSON-ToolCall": {
+              "correct": 10,
+              "n": 12,
+              "acc": 0.8333
+            }
+          },
+          "n_total": 179,
+          "wall_seconds": 101.04,
+          "total_gen_tokens": 368740,
+          "tokens_per_sec": 3649.6,
+          "median_all_tokens": 2069.0
+        },
+        "oe_pareto_concise": {
+          "macro_stem_acc": 0.4581,
+          "macro_ood_acc": 0.5556,
+          "stem_acc": 0.4094,
+          "ood_acc": 0.5385,
+          "json_tool_acc": 0.6667,
+          "humaneval_acc": 0.55,
+          "ifeval_acc": 0.45,
+          "solved_stem_count": 52,
+          "solved_stem_med_tokens": 2402.5,
+          "median_stem_tokens": 2601.0,
+          "p90_stem_tokens": 3949.0,
+          "hit_max_tokens": 0.0335,
+          "hit_eos": 0.9665,
+          "looping_rate": 0.0838,
+          "n_errors": 0,
+          "by_source": {
+            "MATH-500": {
+              "correct": 22,
+              "n": 25,
+              "acc": 0.88
+            },
+            "UGPhysics-QM": {
+              "correct": 4,
+              "n": 28,
+              "acc": 0.1429
+            },
+            "GPQA-Diamond": {
+              "correct": 26,
+              "n": 74,
+              "acc": 0.3514
+            },
+            "HumanEval": {
+              "correct": 11,
+              "n": 20,
+              "acc": 0.55
+            },
+            "IFEval": {
+              "correct": 9,
+              "n": 20,
+              "acc": 0.45
+            },
+            "JSON-ToolCall": {
+              "correct": 8,
+              "n": 12,
+              "acc": 0.6667
+            }
+          },
+          "n_total": 179,
+          "wall_seconds": 110.41,
+          "total_gen_tokens": 424278,
+          "tokens_per_sec": 3842.79,
+          "median_all_tokens": 2390.0
+        },
+        "randctrl_s3407": {
+          "macro_stem_acc": 0.2387,
+          "macro_ood_acc": 0.5556,
+          "stem_acc": 0.1575,
+          "ood_acc": 0.5385,
+          "json_tool_acc": 0.6667,
+          "humaneval_acc": 0.65,
+          "ifeval_acc": 0.35,
+          "solved_stem_count": 20,
+          "solved_stem_med_tokens": 1993.0,
+          "median_stem_tokens": 6144.0,
+          "p90_stem_tokens": 6144.0,
+          "hit_max_tokens": 0.5531,
+          "hit_eos": 0.4469,
+          "looping_rate": 0.3464,
+          "n_errors": 0,
+          "by_source": {
+            "MATH-500": {
+              "correct": 16,
+              "n": 25,
+              "acc": 0.64
+            },
+            "UGPhysics-QM": {
+              "correct": 1,
+              "n": 28,
+              "acc": 0.0357
+            },
+            "GPQA-Diamond": {
+              "correct": 3,
+              "n": 74,
+              "acc": 0.0405
+            },
+            "HumanEval": {
+              "correct": 13,
+              "n": 20,
+              "acc": 0.65
+            },
+            "IFEval": {
+              "correct": 7,
+              "n": 20,
+              "acc": 0.35
+            },
+            "JSON-ToolCall": {
+              "correct": 8,
+              "n": 12,
+              "acc": 0.6667
+            }
+          },
+          "n_total": 179,
+          "wall_seconds": 217.12,
+          "total_gen_tokens": 714103,
+          "tokens_per_sec": 3289.0,
+          "median_all_tokens": 5252.0
+        },
+        "randctrl_s42": {
+          "macro_stem_acc": 0.2164,
+          "macro_ood_acc": 0.6,
+          "stem_acc": 0.1339,
+          "ood_acc": 0.5769,
+          "json_tool_acc": 0.75,
+          "humaneval_acc": 0.65,
+          "ifeval_acc": 0.4,
+          "solved_stem_count": 17,
+          "solved_stem_med_tokens": 1938.0,
+          "median_stem_tokens": 6144.0,
+          "p90_stem_tokens": 6144.0,
+          "hit_max_tokens": 0.5307,
+          "hit_eos": 0.4693,
+          "looping_rate": 0.324,
+          "n_errors": 0,
+          "by_source": {
+            "MATH-500": {
+              "correct": 15,
+              "n": 25,
+              "acc": 0.6
+            },
+            "UGPhysics-QM": {
+              "correct": 1,
+              "n": 28,
+              "acc": 0.0357
+            },
+            "GPQA-Diamond": {
+              "correct": 1,
+              "n": 74,
+              "acc": 0.0135
+            },
+            "HumanEval": {
+              "correct": 13,
+              "n": 20,
+              "acc": 0.65
+            },
+            "IFEval": {
+              "correct": 8,
+              "n": 20,
+              "acc": 0.4
+            },
+            "JSON-ToolCall": {
+              "correct": 9,
+              "n": 12,
+              "acc": 0.75
+            }
+          },
+          "n_total": 179,
+          "wall_seconds": 211.86,
+          "total_gen_tokens": 701439,
+          "tokens_per_sec": 3310.82,
+          "median_all_tokens": 4449.0
+        },
+        "randctrl_s1337": {
+          "macro_stem_acc": 0.2301,
+          "macro_ood_acc": 0.6222,
+          "stem_acc": 0.1732,
+          "ood_acc": 0.6154,
+          "json_tool_acc": 0.6667,
+          "humaneval_acc": 0.75,
+          "ifeval_acc": 0.45,
+          "solved_stem_count": 22,
+          "solved_stem_med_tokens": 2814.0,
+          "median_stem_tokens": 6144.0,
+          "p90_stem_tokens": 6144.0,
+          "hit_max_tokens": 0.5084,
+          "hit_eos": 0.4916,
+          "looping_rate": 0.324,
+          "n_errors": 0,
+          "by_source": {
+            "MATH-500": {
+              "correct": 14,
+              "n": 25,
+              "acc": 0.56
+            },
+            "UGPhysics-QM": {
+              "correct": 1,
+              "n": 28,
+              "acc": 0.0357
+            },
+            "GPQA-Diamond": {
+              "correct": 7,
+              "n": 74,
+              "acc": 0.0946
+            },
+            "HumanEval": {
+              "correct": 15,
+              "n": 20,
+              "acc": 0.75
+            },
+            "IFEval": {
+              "correct": 9,
+              "n": 20,
+              "acc": 0.45
+            },
+            "JSON-ToolCall": {
+              "correct": 8,
+              "n": 12,
+              "acc": 0.6667
+            }
+          },
+          "n_total": 179,
+          "wall_seconds": 215.65,
+          "total_gen_tokens": 705547,
+          "tokens_per_sec": 3271.66,
+          "median_all_tokens": 4509.0
+        },
+        "randctrl_mean": {
+          "macro_stem_acc": 0.2284,
+          "macro_ood_acc": 0.5926,
+          "solved_stem_med_tokens": 2248.3
+        }
+      },
+      "comparisons": {
+        "oe_champion_vs_base_r1_distill_1.5b": {
+          "stem": {
+            "n_problems": 127,
+            "arm_mean": 0.4252,
+            "ref_mean": 0.1575,
+            "delta": 0.2677,
+            "ci95": [
+              0.189,
+              0.3543
+            ],
+            "perm_p": 5e-05
+          },
+          "ood": {
+            "n_problems": 52,
+            "arm_mean": 0.6538,
+            "ref_mean": 0.5192,
+            "delta": 0.1346,
+            "ci95": [
+              0.0,
+              0.2692
+            ],
+            "perm_p": 0.090195
+          },
+          "json_tool": {
+            "n_problems": 12,
+            "arm_mean": 0.8333,
+            "ref_mean": 0.8333,
+            "delta": 0.0,
+            "ci95": [
+              -0.25,
+              0.25
+            ],
+            "perm_p": 1.0
+          },
+          "humaneval": {
+            "n_problems": 20,
+            "arm_mean": 0.8,
+            "ref_mean": 0.65,
+            "delta": 0.15,
+            "ci95": [
+              -0.05,
+              0.35
+            ],
+            "perm_p": 0.375181
+          },
+          "ifeval": {
+            "n_problems": 20,
+            "arm_mean": 0.4,
+            "ref_mean": 0.2,
+            "delta": 0.2,
+            "ci95": [
+              0.0,
+              0.4
+            ],
+            "perm_p": 0.218639
+          },
+          "solved_stem_tokens": {
+            "n_problems": 19,
+            "arm_mean": 1742.3158,
+            "ref_mean": 2483.8421,
+            "delta": -741.5263,
+            "ci95": [
+              -1441.8263,
+              -134.3645
+            ],
+            "perm_p": 0.040248,
+            "rel_saving": 0.2985
+          }
+        },
+        "oe_champion_vs_wsp_quantum_seed_compose_r2": {
+          "stem": {
+            "n_problems": 127,
+            "arm_mean": 0.4252,
+            "ref_mean": 0.4409,
+            "delta": -0.0157,
+            "ci95": [
+              -0.0709,
+              0.0394
+            ],
+            "perm_p": 0.785861
+          },
+          "ood": {
+            "n_problems": 52,
+            "arm_mean": 0.6538,
+            "ref_mean": 0.5769,
+            "delta": 0.0769,
+            "ci95": [
+              -0.0577,
+              0.2115
+            ],
+            "perm_p": 0.39083
+          },
+          "json_tool": {
+            "n_problems": 12,
+            "arm_mean": 0.8333,
+            "ref_mean": 0.5833,
+            "delta": 0.25,
+            "ci95": [
+              0.0,
+              0.5
+            ],
+            "perm_p": 0.252487
+          },
+          "humaneval": {
+            "n_problems": 20,
+            "arm_mean": 0.8,
+            "ref_mean": 0.65,
+            "delta": 0.15,
+            "ci95": [
+              -0.05,
+              0.35
+            ],
+            "perm_p": 0.375131
+          },
+          "ifeval": {
+            "n_problems": 20,
+            "arm_mean": 0.4,
+            "ref_mean": 0.5,
+            "delta": -0.1,
+            "ci95": [
+              -0.3,
+              0.1
+            ],
+            "perm_p": 0.621369
+          },
+          "solved_stem_tokens": {
+            "n_problems": 48,
+            "arm_mean": 2108.2708,
+            "ref_mean": 2378.1458,
+            "delta": -269.875,
+            "ci95": [
+              -480.501,
+              -95.4786
+            ],
+            "perm_p": 0.0034,
+            "rel_saving": 0.1135
+          }
+        },
+        "oe_champion_vs_uniform_nemotron_r16": {
+          "stem": {
+            "n_problems": 127,
+            "arm_mean": 0.4252,
+            "ref_mean": 0.3701,
+            "delta": 0.0551,
+            "ci95": [
+              -0.0157,
+              0.126
+            ],
+            "perm_p": 0.20429
+          },
+          "ood": {
+            "n_problems": 52,
+            "arm_mean": 0.6538,
+            "ref_mean": 0.6538,
+            "delta": 0.0,
+            "ci95": [
+              -0.1538,
+              0.1538
+            ],
+            "perm_p": 1.0
+          },
+          "json_tool": {
+            "n_problems": 12,
+            "arm_mean": 0.8333,
+            "ref_mean": 0.8333,
+            "delta": 0.0,
+            "ci95": [
+              -0.3333,
+              0.3333
+            ],
+            "perm_p": 1.0
+          },
+          "humaneval": {
+            "n_problems": 20,
+            "arm_mean": 0.8,
+            "ref_mean": 0.6,
+            "delta": 0.2,
+            "ci95": [
+              0.0,
+              0.45
+            ],
+            "perm_p": 0.223489
+          },
+          "ifeval": {
+            "n_problems": 20,
+            "arm_mean": 0.4,
+            "ref_mean": 0.6,
+            "delta": -0.2,
+            "ci95": [
+              -0.4,
+              0.0
+            ],
+            "perm_p": 0.217589
+          },
+          "solved_stem_tokens": {
+            "n_problems": 39,
+            "arm_mean": 2094.2051,
+            "ref_mean": 3524.3846,
+            "delta": -1430.1795,
+            "ci95": [
+              -1734.1026,
+              -1143.3064
+            ],
+            "perm_p": 5e-05,
+            "rel_saving": 0.4058
+          }
+        },
+        "oe_champion_vs_randctrl_s3407": {
+          "stem": {
+            "n_problems": 127,
+            "arm_mean": 0.4252,
+            "ref_mean": 0.1575,
+            "delta": 0.2677,
+            "ci95": [
+              0.189,
+              0.3465
+            ],
+            "perm_p": 5e-05
+          },
+          "ood": {
+            "n_problems": 52,
+            "arm_mean": 0.6538,
+            "ref_mean": 0.5385,
+            "delta": 0.1154,
+            "ci95": [
+              -0.0192,
+              0.25
+            ],
+            "perm_p": 0.180241
+          },
+          "json_tool": {
+            "n_problems": 12,
+            "arm_mean": 0.8333,
+            "ref_mean": 0.6667,
+            "delta": 0.1667,
+            "ci95": [
+              -0.1667,
+              0.5
+            ],
+            "perm_p": 0.623019
+          },
+          "humaneval": {
+            "n_problems": 20,
+            "arm_mean": 0.8,
+            "ref_mean": 0.65,
+            "delta": 0.15,
+            "ci95": [
+              -0.05,
+              0.35
+            ],
+            "perm_p": 0.374681
+          },
+          "ifeval": {
+            "n_problems": 20,
+            "arm_mean": 0.4,
+            "ref_mean": 0.35,
+            "delta": 0.05,
+            "ci95": [
+              -0.15,
+              0.25
+            ],
+            "perm_p": 1.0
+          },
+          "solved_stem_tokens": {
+            "n_problems": 20,
+            "arm_mean": 1896.9,
+            "ref_mean": 2220.15,
+            "delta": -323.25,
+            "ci95": [
+              -880.5562,
+              142.755
+            ],
+            "perm_p": 0.251387,
+            "rel_saving": 0.1456
+          }
+        },
+        "oe_champion_vs_randctrl_s42": {
+          "stem": {
+            "n_problems": 127,
+            "arm_mean": 0.4252,
+            "ref_mean": 0.1339,
+            "delta": 0.2913,
+            "ci95": [
+              0.2126,
+              0.378
+            ],
+            "perm_p": 5e-05
+          },
+          "ood": {
+            "n_problems": 52,
+            "arm_mean": 0.6538,
+            "ref_mean": 0.5769,
+            "delta": 0.0769,
+            "ci95": [
+              -0.0577,
+              0.2115
+            ],
+            "perm_p": 0.429429
+          },
+          "json_tool": {
+            "n_problems": 12,
+            "arm_mean": 0.8333,
+            "ref_mean": 0.75,
+            "delta": 0.0833,
+            "ci95": [
+              -0.1667,
+              0.3333
+            ],
+            "perm_p": 1.0
+          },
+          "humaneval": {
+            "n_problems": 20,
+            "arm_mean": 0.8,
+            "ref_mean": 0.65,
+            "delta": 0.15,
+            "ci95": [
+              -0.05,
+              0.35
+            ],
+            "perm_p": 0.374681
+          },
+          "ifeval": {
+            "n_problems": 20,
+            "arm_mean": 0.4,
+            "ref_mean": 0.4,
+            "delta": 0.0,
+            "ci95": [
+              -0.25,
+              0.25
+            ],
+            "perm_p": 1.0
+          },
+          "solved_stem_tokens": {
+            "n_problems": 17,
+            "arm_mean": 1759.6471,
+            "ref_mean": 2091.5882,
+            "delta": -331.9412,
+            "ci95": [
+              -755.2956,
+              74.8309
+            ],
+            "perm_p": 0.145793,
+            "rel_saving": 0.1587
+          }
+        },
+        "oe_champion_vs_randctrl_s1337": {
+          "stem": {
+            "n_problems": 127,
+            "arm_mean": 0.4252,
+            "ref_mean": 0.1732,
+            "delta": 0.252,
+            "ci95": [
+              0.1732,
+              0.3386
+            ],
+            "perm_p": 5e-05
+          },
+          "ood": {
+            "n_problems": 52,
+            "arm_mean": 0.6538,
+            "ref_mean": 0.6154,
+            "delta": 0.0385,
+            "ci95": [
+              -0.1154,
+              0.1923
+            ],
+            "perm_p": 0.812859
+          },
+          "json_tool": {
+            "n_problems": 12,
+            "arm_mean": 0.8333,
+            "ref_mean": 0.6667,
+            "delta": 0.1667,
+            "ci95": [
+              -0.1667,
+              0.5
+            ],
+            "perm_p": 0.623019
+          },
+          "humaneval": {
+            "n_problems": 20,
+            "arm_mean": 0.8,
+            "ref_mean": 0.75,
+            "delta": 0.05,
+            "ci95": [
+              -0.15,
+              0.25
+            ],
+            "perm_p": 1.0
+          },
+          "ifeval": {
+            "n_problems": 20,
+            "arm_mean": 0.4,
+            "ref_mean": 0.45,
+            "delta": -0.05,
+            "ci95": [
+              -0.35,
+              0.25
+            ],
+            "perm_p": 1.0
+          },
+          "solved_stem_tokens": {
+            "n_problems": 20,
+            "arm_mean": 1799.15,
+            "ref_mean": 3138.5,
+            "delta": -1339.35,
+            "ci95": [
+              -2132.735,
+              -594.0137
+            ],
+            "perm_p": 0.00425,
+            "rel_saving": 0.4267
+          }
+        },
+        "oe_champion_vs_randctrl_mean": {
+          "stem": {
+            "n_problems": 127,
+            "arm_mean": 0.4252,
+            "ref_mean": 0.1549,
+            "delta": 0.2703,
+            "ci95": [
+              0.1995,
+              0.3439
+            ],
+            "perm_p": 5e-05
+          },
+          "ood": {
+            "n_problems": 52,
+            "arm_mean": 0.6538,
+            "ref_mean": 0.5769,
+            "delta": 0.0769,
+            "ci95": [
+              -0.0513,
+              0.2051
+            ],
+            "perm_p": 0.295485
+          },
+          "json_tool": {
+            "n_problems": 12,
+            "arm_mean": 0.8333,
+            "ref_mean": 0.6944,
+            "delta": 0.1389,
+            "ci95": [
+              -0.1389,
+              0.4167
+            ],
+            "perm_p": 0.437628
+          },
+          "humaneval": {
+            "n_problems": 20,
+            "arm_mean": 0.8,
+            "ref_mean": 0.6833,
+            "delta": 0.1167,
+            "ci95": [
+              -0.0667,
+              0.3
+            ],
+            "perm_p": 0.327534
+          },
+          "ifeval": {
+            "n_problems": 20,
+            "arm_mean": 0.4,
+            "ref_mean": 0.4,
+            "delta": 0.0,
+            "ci95": [
+              -0.2167,
+              0.2167
+            ],
+            "perm_p": 1.0
+          }
+        },
+        "oe_pareto_concise_vs_base_r1_distill_1.5b": {
+          "stem": {
+            "n_problems": 127,
+            "arm_mean": 0.4094,
+            "ref_mean": 0.1575,
+            "delta": 0.252,
+            "ci95": [
+              0.1732,
+              0.3307
+            ],
+            "perm_p": 5e-05
+          },
+          "ood": {
+            "n_problems": 52,
+            "arm_mean": 0.5385,
+            "ref_mean": 0.5192,
+            "delta": 0.0192,
+            "ci95": [
+              -0.1351,
+              0.1731
+            ],
+            "perm_p": 1.0
+          },
+          "json_tool": {
+            "n_problems": 12,
+            "arm_mean": 0.6667,
+            "ref_mean": 0.8333,
+            "delta": -0.1667,
+            "ci95": [
+              -0.5,
+              0.1667
+            ],
+            "perm_p": 0.621369
+          },
+          "humaneval": {
+            "n_problems": 20,
+            "arm_mean": 0.55,
+            "ref_mean": 0.65,
+            "delta": -0.1,
+            "ci95": [
+              -0.35,
+              0.15
+            ],
+            "perm_p": 0.729114
+          },
+          "ifeval": {
+            "n_problems": 20,
+            "arm_mean": 0.45,
+            "ref_mean": 0.2,
+            "delta": 0.25,
+            "ci95": [
+              0.0,
+              0.5
+            ],
+            "perm_p": 0.126444
+          },
+          "solved_stem_tokens": {
+            "n_problems": 19,
+            "arm_mean": 2057.7895,
+            "ref_mean": 2483.8421,
+            "delta": -426.0526,
+            "ci95": [
+              -1144.0868,
+              233.7461
+            ],
+            "perm_p": 0.259687,
+            "rel_saving": 0.1715
+          }
+        },
+        "oe_pareto_concise_vs_wsp_quantum_seed_compose_r2": {
+          "stem": {
+            "n_problems": 127,
+            "arm_mean": 0.4094,
+            "ref_mean": 0.4409,
+            "delta": -0.0315,
+            "ci95": [
+              -0.0866,
+              0.0236
+            ],
+            "perm_p": 0.427579
+          },
+          "ood": {
+            "n_problems": 52,
+            "arm_mean": 0.5385,
+            "ref_mean": 0.5769,
+            "delta": -0.0385,
+            "ci95": [
+              -0.1538,
+              0.0769
+            ],
+            "perm_p": 0.755362
+          },
+          "json_tool": {
+            "n_problems": 12,
+            "arm_mean": 0.6667,
+            "ref_mean": 0.5833,
+            "delta": 0.0833,
+            "ci95": [
+              -0.1667,
+              0.3333
+            ],
+            "perm_p": 1.0
+          },
+          "humaneval": {
+            "n_problems": 20,
+            "arm_mean": 0.55,
+            "ref_mean": 0.65,
+            "delta": -0.1,
+            "ci95": [
+              -0.3,
+              0.1
+            ],
+            "perm_p": 0.623019
+          },
+          "ifeval": {
+            "n_problems": 20,
+            "arm_mean": 0.45,
+            "ref_mean": 0.5,
+            "delta": -0.05,
+            "ci95": [
+              -0.2,
+              0.1
+            ],
+            "perm_p": 1.0
+          },
+          "solved_stem_tokens": {
+            "n_problems": 47,
+            "arm_mean": 2378.7872,
+            "ref_mean": 2330.8298,
+            "delta": 47.9574,
+            "ci95": [
+              -37.9596,
+              141.8559
+            ],
+            "perm_p": 0.315034,
+            "rel_saving": -0.0206
+          }
+        },
+        "oe_pareto_concise_vs_uniform_nemotron_r16": {
+          "stem": {
+            "n_problems": 127,
+            "arm_mean": 0.4094,
+            "ref_mean": 0.3701,
+            "delta": 0.0394,
+            "ci95": [
+              -0.0315,
+              0.1102
+            ],
+            "perm_p": 0.381881
+          },
+          "ood": {
+            "n_problems": 52,
+            "arm_mean": 0.5385,
+            "ref_mean": 0.6538,
+            "delta": -0.1154,
+            "ci95": [
+              -0.2692,
+              0.0385
+            ],
+            "perm_p": 0.20989
+          },
+          "json_tool": {
+            "n_problems": 12,
+            "arm_mean": 0.6667,
+            "ref_mean": 0.8333,
+            "delta": -0.1667,
+            "ci95": [
+              -0.5,
+              0.1667
+            ],
+            "perm_p": 0.623019
+          },
+          "humaneval": {
+            "n_problems": 20,
+            "arm_mean": 0.55,
+            "ref_mean": 0.6,
+            "delta": -0.05,
+            "ci95": [
+              -0.25,
+              0.15
+            ],
+            "perm_p": 1.0
+          },
+          "ifeval": {
+            "n_problems": 20,
+            "arm_mean": 0.45,
+            "ref_mean": 0.6,
+            "delta": -0.15,
+            "ci95": [
+              -0.4,
+              0.1
+            ],
+            "perm_p": 0.451577
+          },
+          "solved_stem_tokens": {
+            "n_problems": 39,
+            "arm_mean": 2350.6923,
+            "ref_mean": 3482.8974,
+            "delta": -1132.2051,
+            "ci95": [
+              -1484.5654,
+              -796.5577
+            ],
+            "perm_p": 5e-05,
+            "rel_saving": 0.3251
+          }
+        },
+        "oe_pareto_concise_vs_randctrl_s3407": {
+          "stem": {
+            "n_problems": 127,
+            "arm_mean": 0.4094,
+            "ref_mean": 0.1575,
+            "delta": 0.252,
+            "ci95": [
+              0.1811,
+              0.3307
+            ],
+            "perm_p": 5e-05
+          },
+          "ood": {
+            "n_problems": 52,
+            "arm_mean": 0.5385,
+            "ref_mean": 0.5385,
+            "delta": 0.0,
+            "ci95": [
+              -0.1346,
+              0.1346
+            ],
+            "perm_p": 1.0
+          },
+          "json_tool": {
+            "n_problems": 12,
+            "arm_mean": 0.6667,
+            "ref_mean": 0.6667,
+            "delta": 0.0,
+            "ci95": [
+              -0.3333,
+              0.3333
+            ],
+            "perm_p": 1.0
+          },
+          "humaneval": {
+            "n_problems": 20,
+            "arm_mean": 0.55,
+            "ref_mean": 0.65,
+            "delta": -0.1,
+            "ci95": [
+              -0.3,
+              0.1
+            ],
+            "perm_p": 0.622969
+          },
+          "ifeval": {
+            "n_problems": 20,
+            "arm_mean": 0.45,
+            "ref_mean": 0.35,
+            "delta": 0.1,
+            "ci95": [
+              -0.15,
+              0.35
+            ],
+            "perm_p": 0.685866
+          },
+          "solved_stem_tokens": {
+            "n_problems": 20,
+            "arm_mean": 2099.0,
+            "ref_mean": 2220.15,
+            "delta": -121.15,
+            "ci95": [
+              -694.3625,
+              354.6
+            ],
+            "perm_p": 0.691615,
+            "rel_saving": 0.0546
+          }
+        },
+        "oe_pareto_concise_vs_randctrl_s42": {
+          "stem": {
+            "n_problems": 127,
+            "arm_mean": 0.4094,
+            "ref_mean": 0.1339,
+            "delta": 0.2756,
+            "ci95": [
+              0.2047,
+              0.3543
+            ],
+            "perm_p": 5e-05
+          },
+          "ood": {
+            "n_problems": 52,
+            "arm_mean": 0.5385,
+            "ref_mean": 0.5769,
+            "delta": -0.0385,
+            "ci95": [
+              -0.1731,
+              0.0962
+            ],
+            "perm_p": 0.773911
+          },
+          "json_tool": {
+            "n_problems": 12,
+            "arm_mean": 0.6667,
+            "ref_mean": 0.75,
+            "delta": -0.0833,
+            "ci95": [
+              -0.4167,
+              0.25
+            ],
+            "perm_p": 1.0
+          },
+          "humaneval": {
+            "n_problems": 20,
+            "arm_mean": 0.55,
+            "ref_mean": 0.65,
+            "delta": -0.1,
+            "ci95": [
+              -0.25,
+              0.0
+            ],
+            "perm_p": 0.495325
+          },
+          "ifeval": {
+            "n_problems": 20,
+            "arm_mean": 0.45,
+            "ref_mean": 0.4,
+            "delta": 0.05,
+            "ci95": [
+              -0.15,
+              0.25
+            ],
+            "perm_p": 1.0
+          },
+          "solved_stem_tokens": {
+            "n_problems": 17,
+            "arm_mean": 1819.2941,
+            "ref_mean": 2091.5882,
+            "delta": -272.2941,
+            "ci95": [
+              -715.6603,
+              154.8338
+            ],
+            "perm_p": 0.250787,
+            "rel_saving": 0.1302
+          }
+        },
+        "oe_pareto_concise_vs_randctrl_s1337": {
+          "stem": {
+            "n_problems": 127,
+            "arm_mean": 0.4094,
+            "ref_mean": 0.1732,
+            "delta": 0.2362,
+            "ci95": [
+              0.1575,
+              0.3228
+            ],
+            "perm_p": 5e-05
+          },
+          "ood": {
+            "n_problems": 52,
+            "arm_mean": 0.5385,
+            "ref_mean": 0.6154,
+            "delta": -0.0769,
+            "ci95": [
+              -0.2308,
+              0.0769
+            ],
+            "perm_p": 0.479876
+          },
+          "json_tool": {
+            "n_problems": 12,
+            "arm_mean": 0.6667,
+            "ref_mean": 0.6667,
+            "delta": 0.0,
+            "ci95": [
+              -0.4167,
+              0.4167
+            ],
+            "perm_p": 1.0
+          },
+          "humaneval": {
+            "n_problems": 20,
+            "arm_mean": 0.55,
+            "ref_mean": 0.75,
+            "delta": -0.2,
+            "ci95": [
+              -0.4,
+              -0.05
+            ],
+            "perm_p": 0.125294
+          },
+          "ifeval": {
+            "n_problems": 20,
+            "arm_mean": 0.45,
+            "ref_mean": 0.45,
+            "delta": 0.0,
+            "ci95": [
+              -0.2512,
+              0.3
+            ],
+            "perm_p": 1.0
+          },
+          "solved_stem_tokens": {
+            "n_problems": 19,
+            "arm_mean": 2228.5263,
+            "ref_mean": 2980.3158,
+            "delta": -751.7895,
+            "ci95": [
+              -1539.9697,
+              -32.3013
+            ],
+            "perm_p": 0.074596,
+            "rel_saving": 0.2523
+          }
+        },
+        "oe_pareto_concise_vs_randctrl_mean": {
+          "stem": {
+            "n_problems": 127,
+            "arm_mean": 0.4094,
+            "ref_mean": 0.1549,
+            "delta": 0.2546,
+            "ci95": [
+              0.1837,
+              0.3281
+            ],
+            "perm_p": 5e-05
+          },
+          "ood": {
+            "n_problems": 52,
+            "arm_mean": 0.5385,
+            "ref_mean": 0.5769,
+            "delta": -0.0385,
+            "ci95": [
+              -0.1667,
+              0.0897
+            ],
+            "perm_p": 0.628419
+          },
+          "json_tool": {
+            "n_problems": 12,
+            "arm_mean": 0.6667,
+            "ref_mean": 0.6944,
+            "delta": -0.0278,
+            "ci95": [
+              -0.3889,
+              0.3056
+            ],
+            "perm_p": 1.0
+          },
+          "humaneval": {
+            "n_problems": 20,
+            "arm_mean": 0.55,
+            "ref_mean": 0.6833,
+            "delta": -0.1333,
+            "ci95": [
+              -0.2833,
+              -0.0167
+            ],
+            "perm_p": 0.127544
+          },
+          "ifeval": {
+            "n_problems": 20,
+            "arm_mean": 0.45,
+            "ref_mean": 0.4,
+            "delta": 0.05,
+            "ci95": [
+              -0.1667,
+              0.2667
+            ],
+            "perm_p": 0.765612
+          }
+        }
+      },
+      "acceptance_gates": {
+        "oe_champion": {
+          "gate1_beats_base_and_ge_seed": false,
+          "gate2_beats_uniform_nemotron_r16": true,
+          "gate3_beats_randctrl_mean_spectrum_matched": true,
+          "gate4_guardrails_intact": true,
+          "gate4_details": {
+            "macro_ood_ok": true,
+            "humaneval_ok": true,
+            "json_tool_ok": true,
+            "ifeval_ok": true,
+            "looping_ok": true,
+            "hit_max_ok": true
+          },
+          "all_4_gates_passed": false,
+          "seed_stem_delta": -0.0157
+        },
+        "oe_pareto_concise": {
+          "gate1_beats_base_and_ge_seed": false,
+          "gate2_beats_uniform_nemotron_r16": true,
+          "gate3_beats_randctrl_mean_spectrum_matched": true,
+          "gate4_guardrails_intact": false,
+          "gate4_details": {
+            "macro_ood_ok": true,
+            "humaneval_ok": false,
+            "json_tool_ok": false,
+            "ifeval_ok": true,
+            "looping_ok": true,
+            "hit_max_ok": true
+          },
+          "all_4_gates_passed": false,
+          "seed_stem_delta": -0.0315
+        }
+      }
+    },
+    "sampled_T0.6_k4": {
+      "arms": {
+        "base_r1_distill_1.5b": {
+          "macro_stem_acc": 0.3217,
+          "macro_ood_acc": 0.5556,
+          "stem_acc": 0.2323,
+          "ood_acc": 0.5385,
+          "json_tool_acc": 0.6667,
+          "humaneval_acc": 0.6875,
+          "ifeval_acc": 0.3125,
+          "solved_stem_count": 118,
+          "solved_stem_med_tokens": 2773.0,
+          "median_stem_tokens": 6144.0,
+          "p90_stem_tokens": 6144.0,
+          "hit_max_tokens": 0.3994,
+          "hit_eos": 0.6006,
+          "looping_rate": 0.1047,
+          "n_errors": 0,
+          "by_source": {
+            "MATH-500": {
+              "correct": 78,
+              "n": 100,
+              "acc": 0.78
+            },
+            "UGPhysics-QM": {
+              "correct": 9,
+              "n": 112,
+              "acc": 0.0804
+            },
+            "GPQA-Diamond": {
+              "correct": 31,
+              "n": 296,
+              "acc": 0.1047
+            },
+            "HumanEval": {
+              "correct": 55,
+              "n": 80,
+              "acc": 0.6875
+            },
+            "IFEval": {
+              "correct": 25,
+              "n": 80,
+              "acc": 0.3125
+            },
+            "JSON-ToolCall": {
+              "correct": 32,
+              "n": 48,
+              "acc": 0.6667
+            }
+          },
+          "n_total": 716,
+          "wall_seconds": 692.06,
+          "total_gen_tokens": 2634306,
+          "tokens_per_sec": 3806.46,
+          "median_all_tokens": 3788.5
+        },
+        "wsp_quantum_seed_compose_r2": {
+          "macro_stem_acc": 0.4614,
+          "macro_ood_acc": 0.5792,
+          "stem_acc": 0.4075,
+          "ood_acc": 0.5817,
+          "json_tool_acc": 0.5625,
+          "humaneval_acc": 0.7,
+          "ifeval_acc": 0.475,
+          "solved_stem_count": 207,
+          "solved_stem_med_tokens": 2346.0,
+          "median_stem_tokens": 2486.5,
+          "p90_stem_tokens": 3809.0,
+          "hit_max_tokens": 0.0293,
+          "hit_eos": 0.9707,
+          "looping_rate": 0.0726,
+          "n_errors": 0,
+          "by_source": {
+            "MATH-500": {
+              "correct": 90,
+              "n": 100,
+              "acc": 0.9
+            },
+            "UGPhysics-QM": {
+              "correct": 16,
+              "n": 112,
+              "acc": 0.1429
+            },
+            "GPQA-Diamond": {
+              "correct": 101,
+              "n": 296,
+              "acc": 0.3412
+            },
+            "HumanEval": {
+              "correct": 56,
+              "n": 80,
+              "acc": 0.7
+            },
+            "IFEval": {
+              "correct": 38,
+              "n": 80,
+              "acc": 0.475
+            },
+            "JSON-ToolCall": {
+              "correct": 27,
+              "n": 48,
+              "acc": 0.5625
+            }
+          },
+          "n_total": 716,
+          "wall_seconds": 407.77,
+          "total_gen_tokens": 1651912,
+          "tokens_per_sec": 4051.11,
+          "median_all_tokens": 2352.0
+        },
+        "uniform_nemotron_r16": {
+          "macro_stem_acc": 0.4238,
+          "macro_ood_acc": 0.6417,
+          "stem_acc": 0.374,
+          "ood_acc": 0.625,
+          "json_tool_acc": 0.75,
+          "humaneval_acc": 0.525,
+          "ifeval_acc": 0.65,
+          "solved_stem_count": 190,
+          "solved_stem_med_tokens": 3721.0,
+          "median_stem_tokens": 4972.5,
+          "p90_stem_tokens": 6144.0,
+          "hit_max_tokens": 0.2263,
+          "hit_eos": 0.7737,
+          "looping_rate": 0.0461,
+          "n_errors": 0,
+          "by_source": {
+            "MATH-500": {
+              "correct": 85,
+              "n": 100,
+              "acc": 0.85
+            },
+            "UGPhysics-QM": {
+              "correct": 12,
+              "n": 112,
+              "acc": 0.1071
+            },
+            "GPQA-Diamond": {
+              "correct": 93,
+              "n": 296,
+              "acc": 0.3142
+            },
+            "HumanEval": {
+              "correct": 42,
+              "n": 80,
+              "acc": 0.525
+            },
+            "IFEval": {
+              "correct": 52,
+              "n": 80,
+              "acc": 0.65
+            },
+            "JSON-ToolCall": {
+              "correct": 36,
+              "n": 48,
+              "acc": 0.75
+            }
+          },
+          "n_total": 716,
+          "wall_seconds": 755.24,
+          "total_gen_tokens": 2701625,
+          "tokens_per_sec": 3577.16,
+          "median_all_tokens": 4096.0
+        },
+        "oe_champion": {
+          "macro_stem_acc": 0.4536,
+          "macro_ood_acc": 0.65,
+          "stem_acc": 0.4055,
+          "ood_acc": 0.6346,
+          "json_tool_acc": 0.75,
+          "humaneval_acc": 0.7875,
+          "ifeval_acc": 0.4125,
+          "solved_stem_count": 206,
+          "solved_stem_med_tokens": 2052.5,
+          "median_stem_tokens": 2142.5,
+          "p90_stem_tokens": 3426.0,
+          "hit_max_tokens": 0.014,
+          "hit_eos": 0.986,
+          "looping_rate": 0.0531,
+          "n_errors": 0,
+          "by_source": {
+            "MATH-500": {
+              "correct": 87,
+              "n": 100,
+              "acc": 0.87
+            },
+            "UGPhysics-QM": {
+              "correct": 16,
+              "n": 112,
+              "acc": 0.1429
+            },
+            "GPQA-Diamond": {
+              "correct": 103,
+              "n": 296,
+              "acc": 0.348
+            },
+            "HumanEval": {
+              "correct": 63,
+              "n": 80,
+              "acc": 0.7875
+            },
+            "IFEval": {
+              "correct": 33,
+              "n": 80,
+              "acc": 0.4125
+            },
+            "JSON-ToolCall": {
+              "correct": 36,
+              "n": 48,
+              "acc": 0.75
+            }
+          },
+          "n_total": 716,
+          "wall_seconds": 352.58,
+          "total_gen_tokens": 1443689,
+          "tokens_per_sec": 4094.59,
+          "median_all_tokens": 2000.5
+        },
+        "oe_pareto_concise": {
+          "macro_stem_acc": 0.4569,
+          "macro_ood_acc": 0.5597,
+          "stem_acc": 0.4035,
+          "ood_acc": 0.5529,
+          "json_tool_acc": 0.6042,
+          "humaneval_acc": 0.625,
+          "ifeval_acc": 0.45,
+          "solved_stem_count": 205,
+          "solved_stem_med_tokens": 2352.0,
+          "median_stem_tokens": 2467.5,
+          "p90_stem_tokens": 3757.0,
+          "hit_max_tokens": 0.0349,
+          "hit_eos": 0.9651,
+          "looping_rate": 0.0587,
+          "n_errors": 0,
+          "by_source": {
+            "MATH-500": {
+              "correct": 89,
+              "n": 100,
+              "acc": 0.89
+            },
+            "UGPhysics-QM": {
+              "correct": 16,
+              "n": 112,
+              "acc": 0.1429
+            },
+            "GPQA-Diamond": {
+              "correct": 100,
+              "n": 296,
+              "acc": 0.3378
+            },
+            "HumanEval": {
+              "correct": 50,
+              "n": 80,
+              "acc": 0.625
+            },
+            "IFEval": {
+              "correct": 36,
+              "n": 80,
+              "acc": 0.45
+            },
+            "JSON-ToolCall": {
+              "correct": 29,
+              "n": 48,
+              "acc": 0.6042
+            }
+          },
+          "n_total": 716,
+          "wall_seconds": 407.63,
+          "total_gen_tokens": 1647005,
+          "tokens_per_sec": 4040.46,
+          "median_all_tokens": 2331.5
+        },
+        "randctrl_s3407": {
+          "macro_stem_acc": 0.3046,
+          "macro_ood_acc": 0.5403,
+          "stem_acc": 0.2205,
+          "ood_acc": 0.524,
+          "json_tool_acc": 0.6458,
+          "humaneval_acc": 0.625,
+          "ifeval_acc": 0.35,
+          "solved_stem_count": 112,
+          "solved_stem_med_tokens": 2694.5,
+          "median_stem_tokens": 6144.0,
+          "p90_stem_tokens": 6144.0,
+          "hit_max_tokens": 0.419,
+          "hit_eos": 0.581,
+          "looping_rate": 0.1006,
+          "n_errors": 0,
+          "by_source": {
+            "MATH-500": {
+              "correct": 75,
+              "n": 100,
+              "acc": 0.75
+            },
+            "UGPhysics-QM": {
+              "correct": 7,
+              "n": 112,
+              "acc": 0.0625
+            },
+            "GPQA-Diamond": {
+              "correct": 30,
+              "n": 296,
+              "acc": 0.1014
+            },
+            "HumanEval": {
+              "correct": 50,
+              "n": 80,
+              "acc": 0.625
+            },
+            "IFEval": {
+              "correct": 28,
+              "n": 80,
+              "acc": 0.35
+            },
+            "JSON-ToolCall": {
+              "correct": 31,
+              "n": 48,
+              "acc": 0.6458
+            }
+          },
+          "n_total": 716,
+          "wall_seconds": 762.94,
+          "total_gen_tokens": 2680538,
+          "tokens_per_sec": 3513.43,
+          "median_all_tokens": 4096.0
+        },
+        "randctrl_s42": {
+          "macro_stem_acc": 0.3112,
+          "macro_ood_acc": 0.5931,
+          "stem_acc": 0.2126,
+          "ood_acc": 0.5913,
+          "json_tool_acc": 0.6042,
+          "humaneval_acc": 0.7,
+          "ifeval_acc": 0.475,
+          "solved_stem_count": 108,
+          "solved_stem_med_tokens": 2318.5,
+          "median_stem_tokens": 6144.0,
+          "p90_stem_tokens": 6144.0,
+          "hit_max_tokens": 0.4064,
+          "hit_eos": 0.5936,
+          "looping_rate": 0.1034,
+          "n_errors": 0,
+          "by_source": {
+            "MATH-500": {
+              "correct": 75,
+              "n": 100,
+              "acc": 0.75
+            },
+            "UGPhysics-QM": {
+              "correct": 13,
+              "n": 112,
+              "acc": 0.1161
+            },
+            "GPQA-Diamond": {
+              "correct": 20,
+              "n": 296,
+              "acc": 0.0676
+            },
+            "HumanEval": {
+              "correct": 56,
+              "n": 80,
+              "acc": 0.7
+            },
+            "IFEval": {
+              "correct": 38,
+              "n": 80,
+              "acc": 0.475
+            },
+            "JSON-ToolCall": {
+              "correct": 29,
+              "n": 48,
+              "acc": 0.6042
+            }
+          },
+          "n_total": 716,
+          "wall_seconds": 747.1,
+          "total_gen_tokens": 2654072,
+          "tokens_per_sec": 3552.5,
+          "median_all_tokens": 3882.5
+        },
+        "randctrl_s1337": {
+          "macro_stem_acc": 0.3302,
+          "macro_ood_acc": 0.5236,
+          "stem_acc": 0.2323,
+          "ood_acc": 0.4952,
+          "json_tool_acc": 0.7083,
+          "humaneval_acc": 0.575,
+          "ifeval_acc": 0.2875,
+          "solved_stem_count": 118,
+          "solved_stem_med_tokens": 2809.5,
+          "median_stem_tokens": 6086.5,
+          "p90_stem_tokens": 6144.0,
+          "hit_max_tokens": 0.3897,
+          "hit_eos": 0.6103,
+          "looping_rate": 0.0894,
+          "n_errors": 0,
+          "by_source": {
+            "MATH-500": {
+              "correct": 81,
+              "n": 100,
+              "acc": 0.81
+            },
+            "UGPhysics-QM": {
+              "correct": 10,
+              "n": 112,
+              "acc": 0.0893
+            },
+            "GPQA-Diamond": {
+              "correct": 27,
+              "n": 296,
+              "acc": 0.0912
+            },
+            "HumanEval": {
+              "correct": 46,
+              "n": 80,
+              "acc": 0.575
+            },
+            "IFEval": {
+              "correct": 23,
+              "n": 80,
+              "acc": 0.2875
+            },
+            "JSON-ToolCall": {
+              "correct": 34,
+              "n": 48,
+              "acc": 0.7083
+            }
+          },
+          "n_total": 716,
+          "wall_seconds": 745.41,
+          "total_gen_tokens": 2629472,
+          "tokens_per_sec": 3527.57,
+          "median_all_tokens": 3900.0
+        },
+        "randctrl_mean": {
+          "macro_stem_acc": 0.3153,
+          "macro_ood_acc": 0.5523,
+          "solved_stem_med_tokens": 2607.5
+        }
+      },
+      "comparisons": {
+        "oe_champion_vs_base_r1_distill_1.5b": {
+          "stem": {
+            "n_problems": 127,
+            "arm_mean": 0.4055,
+            "ref_mean": 0.2323,
+            "delta": 0.1732,
+            "ci95": [
+              0.1161,
+              0.2323
+            ],
+            "perm_p": 5e-05
+          },
+          "ood": {
+            "n_problems": 52,
+            "arm_mean": 0.6346,
+            "ref_mean": 0.5385,
+            "delta": 0.0962,
+            "ci95": [
+              0.0192,
+              0.1731
+            ],
+            "perm_p": 0.023349
+          },
+          "json_tool": {
+            "n_problems": 12,
+            "arm_mean": 0.75,
+            "ref_mean": 0.6667,
+            "delta": 0.0833,
+            "ci95": [
+              -0.1458,
+              0.2917
+            ],
+            "perm_p": 0.612719
+          },
+          "humaneval": {
+            "n_problems": 20,
+            "arm_mean": 0.7875,
+            "ref_mean": 0.6875,
+            "delta": 0.1,
+            "ci95": [
+              0.0125,
+              0.225
+            ],
+            "perm_p": 0.107795
+          },
+          "ifeval": {
+            "n_problems": 20,
+            "arm_mean": 0.4125,
+            "ref_mean": 0.3125,
+            "delta": 0.1,
+            "ci95": [
+              0.0125,
+              0.2125
+            ],
+            "perm_p": 0.125444
+          },
+          "solved_stem_tokens": {
+            "n_problems": 37,
+            "arm_mean": 1991.7162,
+            "ref_mean": 3009.027,
+            "delta": -1017.3108,
+            "ci95": [
+              -1460.0243,
+              -610.4838
+            ],
+            "perm_p": 5e-05,
+            "rel_saving": 0.3381
+          }
+        },
+        "oe_champion_vs_wsp_quantum_seed_compose_r2": {
+          "stem": {
+            "n_problems": 127,
+            "arm_mean": 0.4055,
+            "ref_mean": 0.4075,
+            "delta": -0.002,
+            "ci95": [
+              -0.0374,
+              0.0315
+            ],
+            "perm_p": 1.0
+          },
+          "ood": {
+            "n_problems": 52,
+            "arm_mean": 0.6346,
+            "ref_mean": 0.5817,
+            "delta": 0.0529,
+            "ci95": [
+              -0.0096,
+              0.1202
+            ],
+            "perm_p": 0.147793
+          },
+          "json_tool": {
+            "n_problems": 12,
+            "arm_mean": 0.75,
+            "ref_mean": 0.5625,
+            "delta": 0.1875,
+            "ci95": [
+              0.0417,
+              0.3542
+            ],
+            "perm_p": 0.079246
+          },
+          "humaneval": {
+            "n_problems": 20,
+            "arm_mean": 0.7875,
+            "ref_mean": 0.7,
+            "delta": 0.0875,
+            "ci95": [
+              0.0122,
+              0.175
+            ],
+            "perm_p": 0.125444
+          },
+          "ifeval": {
+            "n_problems": 20,
+            "arm_mean": 0.4125,
+            "ref_mean": 0.475,
+            "delta": -0.0625,
+            "ci95": [
+              -0.1375,
+              0.0125
+            ],
+            "perm_p": 0.240088
+          },
+          "solved_stem_tokens": {
+            "n_problems": 57,
+            "arm_mean": 2047.2018,
+            "ref_mean": 2345.9386,
+            "delta": -298.7368,
+            "ci95": [
+              -402.9136,
+              -198.7272
+            ],
+            "perm_p": 5e-05,
+            "rel_saving": 0.1273
+          }
+        },
+        "oe_champion_vs_uniform_nemotron_r16": {
+          "stem": {
+            "n_problems": 127,
+            "arm_mean": 0.4055,
+            "ref_mean": 0.374,
+            "delta": 0.0315,
+            "ci95": [
+              -0.0079,
+              0.0709
+            ],
+            "perm_p": 0.140443
+          },
+          "ood": {
+            "n_problems": 52,
+            "arm_mean": 0.6346,
+            "ref_mean": 0.625,
+            "delta": 0.0096,
+            "ci95": [
+              -0.0913,
+              0.1106
+            ],
+            "perm_p": 0.924904
+          },
+          "json_tool": {
+            "n_problems": 12,
+            "arm_mean": 0.75,
+            "ref_mean": 0.75,
+            "delta": 0.0,
+            "ci95": [
+              -0.125,
+              0.1042
+            ],
+            "perm_p": 1.0
+          },
+          "humaneval": {
+            "n_problems": 20,
+            "arm_mean": 0.7875,
+            "ref_mean": 0.525,
+            "delta": 0.2625,
+            "ci95": [
+              0.1375,
+              0.4
+            ],
+            "perm_p": 0.00135
+          },
+          "ifeval": {
+            "n_problems": 20,
+            "arm_mean": 0.4125,
+            "ref_mean": 0.65,
+            "delta": -0.2375,
+            "ci95": [
+              -0.375,
+              -0.1125
+            ],
+            "perm_p": 0.0043
+          },
+          "solved_stem_tokens": {
+            "n_problems": 58,
+            "arm_mean": 2046.9569,
+            "ref_mean": 3935.2414,
+            "delta": -1888.2845,
+            "ci95": [
+              -2196.9058,
+              -1587.2024
+            ],
+            "perm_p": 5e-05,
+            "rel_saving": 0.4798
+          }
+        },
+        "oe_champion_vs_randctrl_s3407": {
+          "stem": {
+            "n_problems": 127,
+            "arm_mean": 0.4055,
+            "ref_mean": 0.2205,
+            "delta": 0.185,
+            "ci95": [
+              0.128,
+              0.2441
+            ],
+            "perm_p": 5e-05
+          },
+          "ood": {
+            "n_problems": 52,
+            "arm_mean": 0.6346,
+            "ref_mean": 0.524,
+            "delta": 0.1106,
+            "ci95": [
+              0.0433,
+              0.1827
+            ],
+            "perm_p": 0.00455
+          },
+          "json_tool": {
+            "n_problems": 12,
+            "arm_mean": 0.75,
+            "ref_mean": 0.6458,
+            "delta": 0.1042,
+            "ci95": [
+              -0.0833,
+              0.2917
+            ],
+            "perm_p": 0.421629
+          },
+          "humaneval": {
+            "n_problems": 20,
+            "arm_mean": 0.7875,
+            "ref_mean": 0.625,
+            "delta": 0.1625,
+            "ci95": [
+              0.075,
+              0.2625
+            ],
+            "perm_p": 0.00425
+          },
+          "ifeval": {
+            "n_problems": 20,
+            "arm_mean": 0.4125,
+            "ref_mean": 0.35,
+            "delta": 0.0625,
+            "ci95": [
+              -0.025,
+              0.175
+            ],
+            "perm_p": 0.39498
+          },
+          "solved_stem_tokens": {
+            "n_problems": 40,
+            "arm_mean": 1980.65,
+            "ref_mean": 3232.3,
+            "delta": -1251.65,
+            "ci95": [
+              -1712.7784,
+              -816.7094
+            ],
+            "perm_p": 5e-05,
+            "rel_saving": 0.3872
+          }
+        },
+        "oe_champion_vs_randctrl_s42": {
+          "stem": {
+            "n_problems": 127,
+            "arm_mean": 0.4055,
+            "ref_mean": 0.2126,
+            "delta": 0.1929,
+            "ci95": [
+              0.1339,
+              0.2539
+            ],
+            "perm_p": 5e-05
+          },
+          "ood": {
+            "n_problems": 52,
+            "arm_mean": 0.6346,
+            "ref_mean": 0.5913,
+            "delta": 0.0433,
+            "ci95": [
+              -0.024,
+              0.1154
+            ],
+            "perm_p": 0.295385
+          },
+          "json_tool": {
+            "n_problems": 12,
+            "arm_mean": 0.75,
+            "ref_mean": 0.6042,
+            "delta": 0.1458,
+            "ci95": [
+              -0.0625,
+              0.3542
+            ],
+            "perm_p": 0.277736
+          },
+          "humaneval": {
+            "n_problems": 20,
+            "arm_mean": 0.7875,
+            "ref_mean": 0.7,
+            "delta": 0.0875,
+            "ci95": [
+              0.0,
+              0.175
+            ],
+            "perm_p": 0.121794
+          },
+          "ifeval": {
+            "n_problems": 20,
+            "arm_mean": 0.4125,
+            "ref_mean": 0.475,
+            "delta": -0.0625,
+            "ci95": [
+              -0.15,
+              0.0125
+            ],
+            "perm_p": 0.313934
+          },
+          "solved_stem_tokens": {
+            "n_problems": 36,
+            "arm_mean": 2020.4583,
+            "ref_mean": 2806.75,
+            "delta": -786.2917,
+            "ci95": [
+              -1157.974,
+              -438.4993
+            ],
+            "perm_p": 0.0001,
+            "rel_saving": 0.2801
+          }
+        },
+        "oe_champion_vs_randctrl_s1337": {
+          "stem": {
+            "n_problems": 127,
+            "arm_mean": 0.4055,
+            "ref_mean": 0.2323,
+            "delta": 0.1732,
+            "ci95": [
+              0.1142,
+              0.2343
+            ],
+            "perm_p": 5e-05
+          },
+          "ood": {
+            "n_problems": 52,
+            "arm_mean": 0.6346,
+            "ref_mean": 0.4952,
+            "delta": 0.1394,
+            "ci95": [
+              0.0577,
+              0.2212
+            ],
+            "perm_p": 0.0021
+          },
+          "json_tool": {
+            "n_problems": 12,
+            "arm_mean": 0.75,
+            "ref_mean": 0.7083,
+            "delta": 0.0417,
+            "ci95": [
+              -0.1667,
+              0.2708
+            ],
+            "perm_p": 0.877706
+          },
+          "humaneval": {
+            "n_problems": 20,
+            "arm_mean": 0.7875,
+            "ref_mean": 0.575,
+            "delta": 0.2125,
+            "ci95": [
+              0.1,
+              0.3253
+            ],
+            "perm_p": 0.00425
+          },
+          "ifeval": {
+            "n_problems": 20,
+            "arm_mean": 0.4125,
+            "ref_mean": 0.2875,
+            "delta": 0.125,
+            "ci95": [
+              0.025,
+              0.225
+            ],
+            "perm_p": 0.052297
+          },
+          "solved_stem_tokens": {
+            "n_problems": 41,
+            "arm_mean": 2010.2073,
+            "ref_mean": 3264.6098,
+            "delta": -1254.4024,
+            "ci95": [
+              -1746.3299,
+              -781.0921
+            ],
+            "perm_p": 5e-05,
+            "rel_saving": 0.3842
+          }
+        },
+        "oe_champion_vs_randctrl_mean": {
+          "stem": {
+            "n_problems": 127,
+            "arm_mean": 0.4055,
+            "ref_mean": 0.2218,
+            "delta": 0.1837,
+            "ci95": [
+              0.1273,
+              0.2408
+            ],
+            "perm_p": 5e-05
+          },
+          "ood": {
+            "n_problems": 52,
+            "arm_mean": 0.6346,
+            "ref_mean": 0.5369,
+            "delta": 0.0978,
+            "ci95": [
+              0.0353,
+              0.1619
+            ],
+            "perm_p": 0.0037
+          },
+          "json_tool": {
+            "n_problems": 12,
+            "arm_mean": 0.75,
+            "ref_mean": 0.6528,
+            "delta": 0.0972,
+            "ci95": [
+              -0.0972,
+              0.2917
+            ],
+            "perm_p": 0.40908
+          },
+          "humaneval": {
+            "n_problems": 20,
+            "arm_mean": 0.7875,
+            "ref_mean": 0.6333,
+            "delta": 0.1542,
+            "ci95": [
+              0.075,
+              0.2375
+            ],
+            "perm_p": 0.0025
+          },
+          "ifeval": {
+            "n_problems": 20,
+            "arm_mean": 0.4125,
+            "ref_mean": 0.3708,
+            "delta": 0.0417,
+            "ci95": [
+              -0.0333,
+              0.1167
+            ],
+            "perm_p": 0.348783
+          }
+        },
+        "oe_pareto_concise_vs_base_r1_distill_1.5b": {
+          "stem": {
+            "n_problems": 127,
+            "arm_mean": 0.4035,
+            "ref_mean": 0.2323,
+            "delta": 0.1713,
+            "ci95": [
+              0.1102,
+              0.2343
+            ],
+            "perm_p": 5e-05
+          },
+          "ood": {
+            "n_problems": 52,
+            "arm_mean": 0.5529,
+            "ref_mean": 0.5385,
+            "delta": 0.0144,
+            "ci95": [
+              -0.0817,
+              0.1058
+            ],
+            "perm_p": 0.840158
+          },
+          "json_tool": {
+            "n_problems": 12,
+            "arm_mean": 0.6042,
+            "ref_mean": 0.6667,
+            "delta": -0.0625,
+            "ci95": [
+              -0.3125,
+              0.1875
+            ],
+            "perm_p": 0.765212
+          },
+          "humaneval": {
+            "n_problems": 20,
+            "arm_mean": 0.625,
+            "ref_mean": 0.6875,
+            "delta": -0.0625,
+            "ci95": [
+              -0.2,
+              0.0625
+            ],
+            "perm_p": 0.512424
+          },
+          "ifeval": {
+            "n_problems": 20,
+            "arm_mean": 0.45,
+            "ref_mean": 0.3125,
+            "delta": 0.1375,
+            "ci95": [
+              0.025,
+              0.2625
+            ],
+            "perm_p": 0.060247
+          },
+          "solved_stem_tokens": {
+            "n_problems": 37,
+            "arm_mean": 2270.5405,
+            "ref_mean": 3009.027,
+            "delta": -738.4865,
+            "ci95": [
+              -1196.2497,
+              -308.7554
+            ],
+            "perm_p": 0.00265,
+            "rel_saving": 0.2454
+          }
+        },
+        "oe_pareto_concise_vs_wsp_quantum_seed_compose_r2": {
+          "stem": {
+            "n_problems": 127,
+            "arm_mean": 0.4035,
+            "ref_mean": 0.4075,
+            "delta": -0.0039,
+            "ci95": [
+              -0.0374,
+              0.0295
+            ],
+            "perm_p": 0.908005
+          },
+          "ood": {
+            "n_problems": 52,
+            "arm_mean": 0.5529,
+            "ref_mean": 0.5817,
+            "delta": -0.0288,
+            "ci95": [
+              -0.101,
+              0.0385
+            ],
+            "perm_p": 0.507675
+          },
+          "json_tool": {
+            "n_problems": 12,
+            "arm_mean": 0.6042,
+            "ref_mean": 0.5625,
+            "delta": 0.0417,
+            "ci95": [
+              -0.1042,
+              0.2083
+            ],
+            "perm_p": 0.79631
+          },
+          "humaneval": {
+            "n_problems": 20,
+            "arm_mean": 0.625,
+            "ref_mean": 0.7,
+            "delta": -0.075,
+            "ci95": [
+              -0.2,
+              0.025
+            ],
+            "perm_p": 0.373931
+          },
+          "ifeval": {
+            "n_problems": 20,
+            "arm_mean": 0.45,
+            "ref_mean": 0.475,
+            "delta": -0.025,
+            "ci95": [
+              -0.125,
+              0.075
+            ],
+            "perm_p": 0.813359
+          },
+          "solved_stem_tokens": {
+            "n_problems": 56,
+            "arm_mean": 2301.6161,
+            "ref_mean": 2346.2321,
+            "delta": -44.6161,
+            "ci95": [
+              -112.7592,
+              23.125
+            ],
+            "perm_p": 0.210939,
+            "rel_saving": 0.019
+          }
+        },
+        "oe_pareto_concise_vs_uniform_nemotron_r16": {
+          "stem": {
+            "n_problems": 127,
+            "arm_mean": 0.4035,
+            "ref_mean": 0.374,
+            "delta": 0.0295,
+            "ci95": [
+              -0.0138,
+              0.0728
+            ],
+            "perm_p": 0.211639
+          },
+          "ood": {
+            "n_problems": 52,
+            "arm_mean": 0.5529,
+            "ref_mean": 0.625,
+            "delta": -0.0721,
+            "ci95": [
+              -0.1587,
+              0.0096
+            ],
+            "perm_p": 0.124944
+          },
+          "json_tool": {
+            "n_problems": 12,
+            "arm_mean": 0.6042,
+            "ref_mean": 0.75,
+            "delta": -0.1458,
+            "ci95": [
+              -0.3542,
+              0.0417
+            ],
+            "perm_p": 0.269537
+          },
+          "humaneval": {
+            "n_problems": 20,
+            "arm_mean": 0.625,
+            "ref_mean": 0.525,
+            "delta": 0.1,
+            "ci95": [
+              0.0125,
+              0.2
+            ],
+            "perm_p": 0.128094
+          },
+          "ifeval": {
+            "n_problems": 20,
+            "arm_mean": 0.45,
+            "ref_mean": 0.65,
+            "delta": -0.2,
+            "ci95": [
+              -0.325,
+              -0.0875
+            ],
+            "perm_p": 0.00425
+          },
+          "solved_stem_tokens": {
+            "n_problems": 58,
+            "arm_mean": 2352.9569,
+            "ref_mean": 3936.7759,
+            "delta": -1583.819,
+            "ci95": [
+              -1902.9744,
+              -1273.5726
+            ],
+            "perm_p": 5e-05,
+            "rel_saving": 0.4023
+          }
+        },
+        "oe_pareto_concise_vs_randctrl_s3407": {
+          "stem": {
+            "n_problems": 127,
+            "arm_mean": 0.4035,
+            "ref_mean": 0.2205,
+            "delta": 0.1831,
+            "ci95": [
+              0.122,
+              0.2441
+            ],
+            "perm_p": 5e-05
+          },
+          "ood": {
+            "n_problems": 52,
+            "arm_mean": 0.5529,
+            "ref_mean": 0.524,
+            "delta": 0.0288,
+            "ci95": [
+              -0.0481,
+              0.1058
+            ],
+            "perm_p": 0.550072
+          },
+          "json_tool": {
+            "n_problems": 12,
+            "arm_mean": 0.6042,
+            "ref_mean": 0.6458,
+            "delta": -0.0417,
+            "ci95": [
+              -0.25,
+              0.1458
+            ],
+            "perm_p": 0.842858
+          },
+          "humaneval": {
+            "n_problems": 20,
+            "arm_mean": 0.625,
+            "ref_mean": 0.625,
+            "delta": 0.0,
+            "ci95": [
+              -0.0875,
+              0.0875
+            ],
+            "perm_p": 1.0
+          },
+          "ifeval": {
+            "n_problems": 20,
+            "arm_mean": 0.45,
+            "ref_mean": 0.35,
+            "delta": 0.1,
+            "ci95": [
+              -0.025,
+              0.2375
+            ],
+            "perm_p": 0.238038
+          },
+          "solved_stem_tokens": {
+            "n_problems": 40,
+            "arm_mean": 2314.725,
+            "ref_mean": 3232.3,
+            "delta": -917.575,
+            "ci95": [
+              -1376.3681,
+              -481.6516
+            ],
+            "perm_p": 0.0002,
+            "rel_saving": 0.2839
+          }
+        },
+        "oe_pareto_concise_vs_randctrl_s42": {
+          "stem": {
+            "n_problems": 127,
+            "arm_mean": 0.4035,
+            "ref_mean": 0.2126,
+            "delta": 0.1909,
+            "ci95": [
+              0.126,
+              0.2559
+            ],
+            "perm_p": 5e-05
+          },
+          "ood": {
+            "n_problems": 52,
+            "arm_mean": 0.5529,
+            "ref_mean": 0.5913,
+            "delta": -0.0385,
+            "ci95": [
+              -0.1202,
+              0.0433
+            ],
+            "perm_p": 0.443078
+          },
+          "json_tool": {
+            "n_problems": 12,
+            "arm_mean": 0.6042,
+            "ref_mean": 0.6042,
+            "delta": 0.0,
+            "ci95": [
+              -0.1875,
+              0.1875
+            ],
+            "perm_p": 1.0
+          },
+          "humaneval": {
+            "n_problems": 20,
+            "arm_mean": 0.625,
+            "ref_mean": 0.7,
+            "delta": -0.075,
+            "ci95": [
+              -0.1875,
+              0.0375
+            ],
+            "perm_p": 0.325784
+          },
+          "ifeval": {
+            "n_problems": 20,
+            "arm_mean": 0.45,
+            "ref_mean": 0.475,
+            "delta": -0.025,
+            "ci95": [
+              -0.1625,
+              0.1125
+            ],
+            "perm_p": 0.871706
+          },
+          "solved_stem_tokens": {
+            "n_problems": 34,
+            "arm_mean": 2193.9412,
+            "ref_mean": 2704.3235,
+            "delta": -510.3824,
+            "ci95": [
+              -927.8342,
+              -104.279
+            ],
+            "perm_p": 0.021949,
+            "rel_saving": 0.1887
+          }
+        },
+        "oe_pareto_concise_vs_randctrl_s1337": {
+          "stem": {
+            "n_problems": 127,
+            "arm_mean": 0.4035,
+            "ref_mean": 0.2323,
+            "delta": 0.1713,
+            "ci95": [
+              0.1122,
+              0.2323
+            ],
+            "perm_p": 5e-05
+          },
+          "ood": {
+            "n_problems": 52,
+            "arm_mean": 0.5529,
+            "ref_mean": 0.4952,
+            "delta": 0.0577,
+            "ci95": [
+              -0.0288,
+              0.149
+            ],
+            "perm_p": 0.257537
+          },
+          "json_tool": {
+            "n_problems": 12,
+            "arm_mean": 0.6042,
+            "ref_mean": 0.7083,
+            "delta": -0.1042,
+            "ci95": [
+              -0.3125,
+              0.125
+            ],
+            "perm_p": 0.491925
+          },
+          "humaneval": {
+            "n_problems": 20,
+            "arm_mean": 0.625,
+            "ref_mean": 0.575,
+            "delta": 0.05,
+            "ci95": [
+              -0.0375,
+              0.15
+            ],
+            "perm_p": 0.501225
+          },
+          "ifeval": {
+            "n_problems": 20,
+            "arm_mean": 0.45,
+            "ref_mean": 0.2875,
+            "delta": 0.1625,
+            "ci95": [
+              0.0125,
+              0.325
+            ],
+            "perm_p": 0.078246
+          },
+          "solved_stem_tokens": {
+            "n_problems": 42,
+            "arm_mean": 2348.5952,
+            "ref_mean": 3332.7857,
+            "delta": -984.1905,
+            "ci95": [
+              -1491.5887,
+              -479.497
+            ],
+            "perm_p": 0.00045,
+            "rel_saving": 0.2953
+          }
+        },
+        "oe_pareto_concise_vs_randctrl_mean": {
+          "stem": {
+            "n_problems": 127,
+            "arm_mean": 0.4035,
+            "ref_mean": 0.2218,
+            "delta": 0.1818,
+            "ci95": [
+              0.1227,
+              0.2415
+            ],
+            "perm_p": 5e-05
+          },
+          "ood": {
+            "n_problems": 52,
+            "arm_mean": 0.5529,
+            "ref_mean": 0.5369,
+            "delta": 0.016,
+            "ci95": [
+              -0.0593,
+              0.0913
+            ],
+            "perm_p": 0.710314
+          },
+          "json_tool": {
+            "n_problems": 12,
+            "arm_mean": 0.6042,
+            "ref_mean": 0.6528,
+            "delta": -0.0486,
+            "ci95": [
+              -0.2361,
+              0.1389
+            ],
+            "perm_p": 0.686816
+          },
+          "humaneval": {
+            "n_problems": 20,
+            "arm_mean": 0.625,
+            "ref_mean": 0.6333,
+            "delta": -0.0083,
+            "ci95": [
+              -0.0918,
+              0.0708
+            ],
+            "perm_p": 0.923004
+          },
+          "ifeval": {
+            "n_problems": 20,
+            "arm_mean": 0.45,
+            "ref_mean": 0.3708,
+            "delta": 0.0792,
+            "ci95": [
+              -0.0458,
+              0.2125
+            ],
+            "perm_p": 0.281936
+          }
+        }
+      },
+      "acceptance_gates": {
+        "oe_champion": {
+          "gate1_beats_base_and_ge_seed": false,
+          "gate2_beats_uniform_nemotron_r16": true,
+          "gate3_beats_randctrl_mean_spectrum_matched": true,
+          "gate4_guardrails_intact": true,
+          "gate4_details": {
+            "macro_ood_ok": true,
+            "humaneval_ok": true,
+            "json_tool_ok": true,
+            "ifeval_ok": true,
+            "looping_ok": true,
+            "hit_max_ok": true
+          },
+          "all_4_gates_passed": false,
+          "seed_stem_delta": -0.002
+        },
+        "oe_pareto_concise": {
+          "gate1_beats_base_and_ge_seed": false,
+          "gate2_beats_uniform_nemotron_r16": true,
+          "gate3_beats_randctrl_mean_spectrum_matched": true,
+          "gate4_guardrails_intact": false,
+          "gate4_details": {
+            "macro_ood_ok": true,
+            "humaneval_ok": false,
+            "json_tool_ok": false,
+            "ifeval_ok": true,
+            "looping_ok": true,
+            "hit_max_ok": true
+          },
+          "all_4_gates_passed": false,
+          "seed_stem_delta": -0.0039
+        }
+      }
+    }
+  }
+}

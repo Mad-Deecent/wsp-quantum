@@ -6,9 +6,9 @@ This is a personal experiment riding on the shoulders of **actual** researchers 
 
 It's also a bit of a meta-experiment: giving my local AIs an objective and infrastructure to pursue it, and honestly measuring how effective they can be. For the unvarnished field notes on where the agents drifted into pretentious academic cosplay, left zombie claims behind, tripped over our own harness bugs, or quietly steered us onto single-turn benchmarks when my original curiosity was multi-turn fanouts, see **[META_NOTES.md](META_NOTES.md)**.
 
-> ## Status: CLOSED & FROZEN (2026-12-26)
+> ## Status: CLOSED & FROZEN (2026-12-27 — incl. Phase 9 Final Room Sweep)
 >
-> This lab notebook is **frozen as an archived experiment** (no further GPU runs planned here). Every number below is verified against the raw JSON summaries in `results/` and dataset digests in paper Appendix A. We're keeping all receipts, scripts, and negative results public — and moving the verification, provenance, and multi-turn lessons learned here into a fresh repository built around proven multi-turn agentic tooling.
+> This lab notebook is **frozen as an archived experiment** (no further GPU runs planned here). Every number below is verified against the raw JSON summaries in `results/` (and `phase9/results/` for the final sweep) and dataset digests in paper Appendix A. After an anonymous cold external review of the frozen Phase 1–8 repo, one final controlled room-clearing pass was added in [`phase9/`](phase9/README.md) to close the open questions on spectral width, distillation boundaries, and multi-donor LoRA cartridge composition. We're keeping all receipts, scripts, and negative results public.
 
 ---
 
@@ -29,8 +29,14 @@ It's also a bit of a meta-experiment: giving my local AIs an objective and infra
    - **Our largest token budget was `8,192` tokens** on GPQA-198 (`16K–32K+` untested; `DeepSeek-Prover-V1.5` hard-caps at `4,096`).
    - We didn't train the RL checkpoints ourselves — we dissected public checkpoints.
    - My original curiosity was **complex multi-turn research fanouts**. Because single-turn public benchmarks were faster and easier to grade, the project quietly drifted there (logged in [META_NOTES.md §8](META_NOTES.md)).
-6. **Why we're stopping here:**
+6. **Why we stopped Phases 1–8 here:**
    We got an honest, narrower answer than the hype, banked a small reusable CLI (`scripts/wsp_patch.py`, unit-tested inside a container), and cancelled the slow CPU-only `Qwen2.5-7B` census job mid-flight rather than sinking more time into diminishing returns.
+7. **One final room-clearing pass (`phase9/`, 2026-12-27) closed the open threads.**
+   Prompted by a cold external review, we ran a 9-pair GPU streaming SVD census (`<15s`/pair, finishing the cancelled `Qwen2.5-7B` census), tested why Phase 8 showed backup redundancy, mapped the exact distillation failure boundary, and ran a 3-family OpenEvolve search for a hot-swappable `vLLM` LoRA cartridge (`35.27 MB`, `r=16`, zero gradient training):
+   - **Pure RL vs. distillation split:** Across 7 pure-RL pairs, updates moved `<0.5%` of weights, kept embeddings/`lm_head` nearly frozen (`0.00%–0.44%`), and concentrated into `3.7–20.9` effective axes (`mean_stable_rank`). Teacher distillation + RL / OPD (`Nanbeige-3B`) moved `9.0%–40.5%` across `283–423` axes and rotated embeddings/`lm_head` by `9.9%–45.5%`.
+   - **Why Phase 8 had redundancy (and when it disappears):** On `Qwen2.5-1.5B → SimpleRL-Zoo-1.5B` (`stable_rank = 3.71`, `N=130`, `T=0.6, k=4`), axes `1–4` alone (`band_0_4`) recovered `84.1%` of the `bf16` RL lift (`16.92%` vs `2.69%` base, `p=5e-5`), while dropping `top_16` in exact `fp32` collapsed `avg@4` to `5.38%` (keeping only `12.9%` of the `fp32` lift). Redundancy tracks spectral width rather than holding across all RL updates — and much of the headline gain on base `Qwen2.5-1.5B` is termination/looping relief (`74.0%` → `43.7%` max-token truncation).
+   - **Exact distillation failure boundary:** On `Nanbeige4-3B-Thinking-2510 → 2511` (`stable_rank = 282.9`), `top_16` (`62.88%`) and `top_64` (`64.04%`) did not separate from 3-seed random controls (`62.76%` mean), and transplanting 100% of 2D projection deltas without the ~10% shifted embeddings/norms (`full_proj2d`) *dropped* accuracy to `57.69%` (`-5.19 pp` vs `base_2510`, `p=0.0017`; `-2.88 pp` vs `full_2511`, `p=0.0467`).
+   - **Zero-training multi-donor cartridge (`R1-Distill-Qwen-1.5B`, locked `N=179` holdout, `0` errors):** Combining cached SVD bases from `Nemotron`, `DLER`, and `DeepScaleR`, OpenEvolve discovered opposing layer-depth ramps (tapering `Nemotron` down `1.05 → 0.35` in late layers while ramping `DLER` up `0.65 → 1.35`). After a `T=0.6, k=4` dev rerank filtered out two greedy (`T=0`) mirages, `oe_champion` beat `base` (`+17.32 pp` micro-STEM, `p=5e-5`; `-49.1%` GPU wall-clock `352.6s` vs `692.1s`) and cut solved-STEM median tokens `-44.8%` vs uniform `r=16` (`2,052.5` vs `3,721.0`). Honestly reported: it **tied** our hand-tuned 2-donor seed on STEM (`40.55%` vs `40.75%`, `p=1.0`), while shaving another `-12.5%` off solved tokens and rescuing OOD guardrails (`JSON-ToolCall` `75.00%` vs `56.25%`; `6/6` Gate-4 checks passed).
 
 ---
 
@@ -67,7 +73,14 @@ Key paired checks:
 - **3-seed random controls on `heldout` `N=64` (`results/multiseed_randctrl_summary.json`):** Mean `13.02% ± 5.02%` (`3407`: `7/64`, `42`: `12/64`, `1337`: `6/64`); pooled `graft_r2` vs `seed=42` is n.s. (`p=0.2379`).
 - **Negative boundaries:** `QUASAR-4B` (`7.15%` shift → `0%` valid QASM vs `20.3%` random control); `DeepSeek-Prover-V1.5-Base` ↔ `V2-7B` invalidated (`hit_eos=0/64`, RoPE/template confounds, `results/stage7_verdict_invalidated.json`).
 - **Greedy Stage 7 (`results/stage7_v15_verified_summary_test.json`):** `sft_ref` `78/244`, `randctrl_r8` `80/244`, 9/9 grafts `83–89/244`, `rl_ref` `95/244`.
-- **Track B.1 & Track D:** `scripts/wsp_patch.py` passed all synthetic `torch` CLI unit tests inside the offline container (after catching a non-contiguous `safetensors` slice bug). The CPU-only `Qwen2.5-7B → {Open-Reasoner-Zero-7B, SimpleRL-Zoo}` SVD census was cancelled mid-run (`58m` in Pair 1) when we chose to freeze this notebook.
+- **Track B.1 & Track D:** `scripts/wsp_patch.py` passed all synthetic `torch` CLI unit tests inside the offline container (after catching a non-contiguous `safetensors` slice bug). The CPU-only `Qwen2.5-7B → {Open-Reasoner-Zero-7B, SimpleRL-Zoo}` SVD census was cancelled mid-run (`58m` in Pair 1) when we chose to freeze Phases 1–8 — then completed on GPU in Phase 9 below.
+
+### Phase 9 — Final Room Sweep (`phase9/`, 2026-12-27)
+Full tables, paired 20,000-draw permutation tests, 95% bootstrap CIs, and pre-launch bug catches are in [`phase9/README.md`](phase9/README.md). Verified JSON artifacts:
+- **9-pair GPU spectral census:** `phase9/results/census_*.json` (`Qwen2.5-1.5B/7B → {SimpleRL-Zoo, ORZ}`, `R1-Distill-1.5B → {DeepScaleR, DLER, Nemotron}`, `Nanbeige4-3B-Thinking-2510 → 2511`, `Nanbeige4.2-3B → 4.3-3B`).
+- **Slice 1A (`Qwen2.5-1.5B → SimpleRL-Zoo-1.5B`, 12 arms, `N=130`, `T=0.6, k=4`):** [`phase9/results/slice1_qwen15_simplerl_summary.json`](phase9/results/slice1_qwen15_simplerl_summary.json) — `band_0_4` `16.92%` vs `base` `2.69%` (`p=5e-5`), `top_16` `17.50%`, `fp32` `drop_top_16` `5.38%` (`12.9%` of `fp32` RL lift retained), `full_simplerl_ref` `19.62%`.
+- **Slice 1B (`Nanbeige4-3B-Thinking-2510 → 2511`, 9 arms, `N=130`, `T=0.6, k=4`):** [`phase9/results/slice1_nanbeige3b_kd_summary.json`](phase9/results/slice1_nanbeige3b_kd_summary.json) — `base_2510` `62.88%`, `top_16` `62.88%`, `top_64` `64.04%`, `randctrl_r64` mean `62.76%`, `drop_top_64` `57.69%`, `full_proj2d` `57.69%` (`-5.19 pp` vs `base_2510`, `p=0.0017`), `full_2511` `60.58%`.
+- **Slice 2 (3-family OpenEvolve LoRA distillery, locked `N=179` holdout, `0` errors):** [`phase9/results/phase2_holdout_tournament.json`](phase9/results/phase2_holdout_tournament.json) — `oe_champion` (`285b4278d66c`, `35.27 MB`, `r=16`) achieved `45.36%` macro-STEM / `40.55%` micro-STEM, `65.00%` macro-OOD (`HumanEval` `78.75%`, `IFEval` `41.25%`, `JSON-ToolCall` `75.00%`), `2,052.5` solved-STEM median tokens, and `352.58s` wall-clock GPU time.
 
 ---
 
@@ -82,12 +95,13 @@ Key paired checks:
 | `results/` | Verified per-stage JSON summaries: the source of every reported number |
 | `scripts/` | Deterministic, offline experiment workers (incl. `wsp_patch.py`) |
 | `k8s/` | Experiment-cluster job manifests (scrubbed of internal identifiers) |
+| `phase9/` | Self-contained Phase 9 final sweep: 9-pair GPU census, band/ABI sweeps, OpenEvolve LoRA distillery, and 32 unit tests |
 | `LICENSE` | MITNC-1.0 — see License below |
 
 ## Timeline & Reproducibility
 
 - **Origin:** WSP identification probes, mid-December 2026.
-- **Experiment regime:** December 23–26, 2026, offline on hardware-isolated MIG slices under fixed seeds with deterministic scorers; frozen splits carry MD5/SHA256 digests in paper Appendix A.
+- **Experiment regime:** December 23–27, 2026, offline on hardware-isolated MIG slices under fixed seeds with deterministic scorers; frozen splits carry MD5/SHA256 digests in paper Appendix A (Phases 1–8) and `phase9/STATE.json` (Phase 9).
 - **Closing gate:** `scripts/audit_paper_numbers.py` verifies `results/*.json` + `data/*.jsonl` digests, and `scripts/publish_research_repo.py` scrubs internal identifiers into a clean clone with a zero-hit PII gate.
 
 ## License

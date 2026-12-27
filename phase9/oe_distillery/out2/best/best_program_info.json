@@ -1,0 +1,30 @@
+{
+  "id": "3d57c7a7-3824-4f88-8af4-214c020deda5",
+  "generation": 4,
+  "iteration": 16,
+  "timestamp": 1798348094.303137,
+  "parent_id": "61069f72-d459-4aaf-917c-3fec6aeb3fd0",
+  "metrics": {
+    "combined_score": 0.581836,
+    "macro_stem_acc": 0.6067,
+    "macro_ood_acc": 0.7143,
+    "stem_acc": 0.5631,
+    "ood_acc": 0.6863,
+    "json_tool_acc": 0.9167,
+    "humaneval_acc": 0.7,
+    "ifeval_acc": 0.5263,
+    "tok_efficiency": 0.0,
+    "tok_saving": 0.0,
+    "raw_tok_saving": 0.0,
+    "guardrail_penalty": 0.0,
+    "solved_stem_med_tokens": 2042.0,
+    "median_stem_tokens": 2220.0,
+    "hit_max_tokens": 0.013,
+    "looping_rate": 0.1104,
+    "effective_rank": 16.0,
+    "adapter_mb": 35.269,
+    "eval_seconds": 85.54
+  },
+  "language": "python",
+  "saved_at": 1798348438.613163
+}

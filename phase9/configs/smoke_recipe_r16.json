@@ -1,0 +1,6 @@
+{
+  "name": "smoke_uniform_r16",
+  "global_alpha": 1.0,
+  "max_rank": 16,
+  "band_weights": {"0:16": 1.0}
+}

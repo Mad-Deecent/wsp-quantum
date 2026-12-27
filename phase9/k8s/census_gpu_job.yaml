@@ -1,0 +1,110 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: wsp-evolve-lineage-census
+  namespace: wsp-experiments
+  labels: {app: wsp-evolve-lineage-census}
+spec:
+  backoffLimit: 0
+  activeDeadlineSeconds: 1800
+  ttlSecondsAfterFinished: 3600
+  template:
+    metadata:
+      labels: {app: wsp-evolve-lineage-census}
+    spec:
+      restartPolicy: Never
+      serviceAccountName: research
+      nodeSelector: {kubernetes.io/hostname: <gpu-node>}
+      tolerations:
+        - {key: nvidia.com/gpu, operator: Exists, effect: NoSchedule}
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 1000
+        runAsGroup: 1000
+        fsGroup: 1000
+        fsGroupChangePolicy: OnRootMismatch
+        seccompProfile: {type: RuntimeDefault}
+      resourceClaims:
+        - {name: gpu, resourceClaimTemplateName: wsp-mig-1g24gb}
+      containers:
+        - name: worker
+          image: docker.io/unsloth/unsloth@sha256:16383ed66066efe49cf1523f5b15c0effaeabd7fa6c4690c9c6f9f4910dedafe
+          command: ["/bin/bash", "-c"]
+          args:
+            - |
+              set -euo pipefail
+              PY=/opt/unsloth-venv/bin/python
+              echo "=== WSP-EVOLVE TURBO GPU STREAMING CENSUS START $(date -u +%FT%TZ) ==="
+              "$PY" -c "import torch; print('CUDA available:', torch.cuda.is_available(), torch.cuda.get_device_name(0) if torch.cuda.is_available() else 'CPU')"
+              mkdir -p /work/results /work/bases /work/tmp
+
+              t0=$(date +%s)
+              echo "[1/5] 3B Dense Iterative RL: Nanbeige4-3B-Thinking-2510 -> 2511"
+              "$PY" -u /code/wsp_patch.py census \
+                /work/models/Nanbeige4-3B-Thinking-2510 \
+                /work/models/Nanbeige4-3B-Thinking-2511 \
+                --svd --device cuda \
+                -o /work/results/census_nanbeige_dense_2510_to_2511.json
+              echo "  -> elapsed: $(($(date +%s)-t0))s"
+
+              t1=$(date +%s)
+              echo "[2/5] 7B Reference (RO archive): Qwen2.5-7B -> Open-Reasoner-Zero-7B"
+              "$PY" -u /code/wsp_patch.py census \
+                /archive_ro/models/Qwen2.5-7B \
+                /archive_ro/models/Open-Reasoner-Zero-7B \
+                --svd --device cuda \
+                -o /work/results/census_qwen25_7b_to_orz.json
+              echo "  -> elapsed: $(($(date +%s)-t1))s"
+
+              t2=$(date +%s)
+              echo "[3/5] 7B Reference (RO archive): Qwen2.5-7B -> SimpleRL-Zoo"
+              "$PY" -u /code/wsp_patch.py census \
+                /archive_ro/models/Qwen2.5-7B \
+                /archive_ro/models/Qwen-2.5-7B-SimpleRL-Zoo \
+                --svd --device cuda \
+                -o /work/results/census_qwen25_7b_to_simplerlzoo.json
+              echo "  -> elapsed: $(($(date +%s)-t2))s"
+
+              t3=$(date +%s)
+              echo "[4/5] Caching top-64 SVD basis: Nanbeige4-3B-Thinking-2510 -> 2511..."
+              "$PY" -u /code/wsp_patch.py cache-svd \
+                /work/models/Nanbeige4-3B-Thinking-2510 \
+                /work/models/Nanbeige4-3B-Thinking-2511 \
+                --max-rank 64 --allow-config-mismatch --device cuda \
+                -o /work/bases/nanbeige_dense_2510_to_2511_r64
+              echo "  -> elapsed: $(($(date +%s)-t3))s"
+
+              t4=$(date +%s)
+              echo "[5/5] Caching top-64 SVD basis: Nanbeige4.2-3B -> Nanbeige4.3-3B..."
+              "$PY" -u /code/wsp_patch.py cache-svd \
+                /work/models/Nanbeige4.2-3B \
+                /work/models/Nanbeige4.3-3B \
+                --max-rank 64 --allow-config-mismatch --device cuda \
+                -o /work/bases/nanbeige_loop_42_to_43_r64
+              echo "  -> elapsed: $(($(date +%s)-t4))s"
+
+              echo "=== ALL CENSUSES + BASIS CACHES COMPLETE $(date -u +%FT%TZ) ==="
+              ls -lh /work/results/ /work/bases/*/
+          env:
+            - {name: HF_HOME, value: /work/hf}
+            - {name: HF_HUB_OFFLINE, value: "1"}
+            - {name: TRANSFORMERS_OFFLINE, value: "1"}
+            - {name: TMPDIR, value: /work/tmp}
+          resources:
+            claims: [{name: gpu}]
+            requests: {cpu: "2", memory: 12Gi, ephemeral-storage: 512Mi}
+            limits: {cpu: "6", memory: 32Gi, ephemeral-storage: 4Gi}
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities: {drop: ["ALL"]}
+          volumeMounts:
+            - {name: code, mountPath: /code, readOnly: true}
+            - {name: work, mountPath: /work}
+            - {name: archive-ro, mountPath: /archive_ro, readOnly: true}
+      volumes:
+        - name: code
+          configMap: {name: wsp-evolve-code}
+        - name: work
+          persistentVolumeClaim: {claimName: wsp-evolve-work}
+        - name: archive-ro
+          persistentVolumeClaim: {claimName: wsp-work}

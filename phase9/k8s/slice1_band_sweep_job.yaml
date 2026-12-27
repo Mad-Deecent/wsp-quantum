@@ -1,0 +1,86 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: wsp-evolve-slice1-band-sweep
+  namespace: wsp-experiments
+  labels: {app: wsp-evolve-slice1-band-sweep}
+spec:
+  backoffLimit: 0
+  activeDeadlineSeconds: 14400
+  ttlSecondsAfterFinished: 86400
+  template:
+    metadata:
+      labels: {app: wsp-evolve-slice1-band-sweep}
+    spec:
+      restartPolicy: Never
+      serviceAccountName: research
+      nodeSelector: {kubernetes.io/hostname: <gpu-node>}
+      tolerations:
+        - {key: nvidia.com/gpu, operator: Exists, effect: NoSchedule}
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 1000
+        runAsGroup: 1000
+        fsGroup: 1000
+        fsGroupChangePolicy: OnRootMismatch
+        seccompProfile: {type: RuntimeDefault}
+      resourceClaims:
+        - {name: gpu, resourceClaimTemplateName: wsp-mig-2g48gb}
+      containers:
+        - name: worker
+          image: docker.io/vllm/vllm-openai@sha256:b1c67f3e2b6921e829381cb6ba65cb1e3a781eed5f4cd73d71af134b4a64e52e
+          command: ["/bin/bash", "-c"]
+          args:
+            - |
+              set -euo pipefail
+              PY=$(command -v python3 || echo /usr/bin/python3)
+              echo "=== WSP-EVOLVE SLICE 1 BAND & BOUNDARY SWEEP START $(date -u +%FT%TZ) ==="
+              mkdir -p /work/results /work/loras /work/tmp/.cache/vllm /work/tmp/.cache/triton /work/tmp/.cache/torch_extensions
+              "$PY" -c "import torch, vllm; print('CUDA:', torch.cuda.is_available(), torch.cuda.get_device_name(0) if torch.cuda.is_available() else 'CPU', 'vLLM:', vllm.__version__)"
+              EXTRA_ARGS=()
+              if [ -n "${MAX_TOKENS:-}" ]; then
+                EXTRA_ARGS+=(--max-tokens "$MAX_TOKENS")
+              fi
+              "$PY" -u /code/slice1_vllm_band_sweep.py \
+                --track "${TRACK:-both}" \
+                --data /data/band_sweep_130.jsonl \
+                --work /work \
+                --wsp-patch /code/wsp_patch.py \
+                --n 4 \
+                --temperature 0.6 \
+                --top-p 0.95 \
+                --seed 3407 \
+                "${EXTRA_ARGS[@]}"
+              echo "=== WSP-EVOLVE SLICE 1 COMPLETE $(date -u +%FT%TZ) ==="
+              ls -lh /work/results/slice1_*_summary.json
+          env:
+            - {name: TRACK, value: "nanbeige3b_kd"}
+            # Leave MAX_TOKENS empty so Track A uses 4096 (ctx 6144) and Track B uses 6144 (ctx 8192).
+            - {name: MAX_TOKENS, value: ""}
+            - {name: HF_HOME, value: /work/hf}
+            - {name: HF_HUB_OFFLINE, value: "1"}
+            - {name: TRANSFORMERS_OFFLINE, value: "1"}
+            - {name: TMPDIR, value: /work/tmp}
+            - {name: HOME, value: /work/tmp}
+            - {name: XDG_CACHE_HOME, value: /work/tmp/.cache}
+            - {name: VLLM_CACHE_ROOT, value: /work/tmp/.cache/vllm}
+            - {name: TRITON_CACHE_DIR, value: /work/tmp/.cache/triton}
+            - {name: TORCH_EXTENSIONS_DIR, value: /work/tmp/.cache/torch_extensions}
+          resources:
+            claims: [{name: gpu}]
+            requests: {cpu: "2", memory: 14Gi, ephemeral-storage: 512Mi}
+            limits: {cpu: "6", memory: 44Gi, ephemeral-storage: 4Gi}
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities: {drop: ["ALL"]}
+          volumeMounts:
+            - {name: code, mountPath: /code, readOnly: true}
+            - {name: data, mountPath: /data, readOnly: true}
+            - {name: work, mountPath: /work}
+      volumes:
+        - name: code
+          configMap: {name: wsp-evolve-code}
+        - name: data
+          configMap: {name: wsp-evolve-data}
+        - name: work
+          persistentVolumeClaim: {claimName: wsp-evolve-work}

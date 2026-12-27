@@ -1,0 +1,6438 @@
+{
+  "track": "qwen15_simplerl",
+  "generated_at": "2026-12-27T06:59:24.728252+00:00",
+  "data_path": "/data/band_sweep_130.jsonl",
+  "data_md5": "4668e1aae11408a49a228cb973b0ce27",
+  "n_problems": 130,
+  "sources": [
+    "JSON-ToolCall",
+    "MATH-500",
+    "UGPhysics-QM"
+  ],
+  "precision": {
+    "lora_vllm_dtype": "bfloat16",
+    "standalone_vllm_dtype": "float32",
+    "lora_dtype": "bf16",
+    "patch_dtype": "fp32",
+    "merge_dtype": "fp32"
+  },
+  "sampling": {
+    "n": 4,
+    "temperature": 0.6,
+    "top_p": 0.95,
+    "seed": 3407,
+    "max_tokens": 4096,
+    "default_max_model_len": 6144
+  },
+  "framing_note": "All arms formatted with Ref (Qwen-2.5-1.5B-SimpleRL-Zoo) tokenizer chat template, pre-tokenized with add_special_tokens=False (no double-BOS), combined EOS stop_token_ids (base <|endoftext|>=151643 + ref <|im_end|>=151645). Unmerged LoRA arms run in vLLM bfloat16 (required by Triton _lora_shrink; lossless exponent scaling in activation space); standalone arms (base_fp32, drop_top_16, full_simplerl_ref) run in native vLLM float32 to eliminate bf16 ULP snapping.",
+  "eos_ids": [
+    151643,
+    151645
+  ],
+  "primary_top_arm": "top_16",
+  "randctrl_mean": {
+    "arms": [
+      "randctrl_r16_s3407",
+      "randctrl_r16_s42",
+      "randctrl_r16_s1337"
+    ],
+    "overall_avg_at_k": 0.032692,
+    "overall_pass_at_k": 0.125641,
+    "by_source": {
+      "JSON-ToolCall": {
+        "avg_at_k": 0.038195,
+        "pass_at_k": 0.152778
+      },
+      "MATH-500": {
+        "avg_at_k": 0.041667,
+        "pass_at_k": 0.16
+      },
+      "UGPhysics-QM": {
+        "avg_at_k": 0.022321,
+        "pass_at_k": 0.083333
+      }
+    }
+  },
+  "arms": {
+    "base": {
+      "overall": {
+        "n_problems": 130,
+        "n_samples": 520,
+        "k": 4.0,
+        "correct_samples": 14,
+        "correct_problems": 14,
+        "avg_at_k": 0.026923,
+        "pass_at_k": 0.107692,
+        "hit_eos_rate": 0.2596,
+        "hit_max_tokens_rate": 0.7404,
+        "closed_think_rate": 0.0,
+        "looping_rate": 0.7654,
+        "median_tokens": 4096.0,
+        "p90_tokens": 4096.0,
+        "wall_seconds": 398.013,
+        "tokens_per_sec": 4049.52,
+        "total_gen_tokens": 1611761
+      },
+      "by_source": {
+        "JSON-ToolCall": {
+          "n_problems": 24,
+          "n_samples": 96,
+          "k": 4.0,
+          "correct_samples": 3,
+          "correct_problems": 3,
+          "avg_at_k": 0.03125,
+          "pass_at_k": 0.125,
+          "hit_eos_rate": 0.4062,
+          "hit_max_tokens_rate": 0.5938,
+          "closed_think_rate": 0.0,
+          "looping_rate": 0.6042,
+          "median_tokens": 4096.0,
+          "p90_tokens": 4096.0
+        },
+        "MATH-500": {
+          "n_problems": 50,
+          "n_samples": 200,
+          "k": 4.0,
+          "correct_samples": 7,
+          "correct_problems": 7,
+          "avg_at_k": 0.035,
+          "pass_at_k": 0.14,
+          "hit_eos_rate": 0.23,
+          "hit_max_tokens_rate": 0.77,
+          "closed_think_rate": 0.0,
+          "looping_rate": 0.8,
+          "median_tokens": 4096.0,
+          "p90_tokens": 4096.0
+        },
+        "UGPhysics-QM": {
+          "n_problems": 56,
+          "n_samples": 224,
+          "k": 4.0,
+          "correct_samples": 4,
+          "correct_problems": 4,
+          "avg_at_k": 0.017857,
+          "pass_at_k": 0.071429,
+          "hit_eos_rate": 0.2232,
+          "hit_max_tokens_rate": 0.7768,
+          "closed_think_rate": 0.0,
+          "looping_rate": 0.8036,
+          "median_tokens": 4096.0,
+          "p90_tokens": 4096.0
+        }
+      }
+    },
+    "band_0_4": {
+      "overall": {
+        "n_problems": 130,
+        "n_samples": 520,
+        "k": 4.0,
+        "correct_samples": 88,
+        "correct_problems": 55,
+        "avg_at_k": 0.169231,
+        "pass_at_k": 0.423077,
+        "hit_eos_rate": 0.5308,
+        "hit_max_tokens_rate": 0.4692,
+        "closed_think_rate": 0.0,
+        "looping_rate": 0.5615,
+        "median_tokens": 1469.5,
+        "p90_tokens": 4096.0,
+        "wall_seconds": 326.953,
+        "tokens_per_sec": 3517.89,
+        "total_gen_tokens": 1150184
+      },
+      "by_source": {
+        "JSON-ToolCall": {
+          "n_problems": 24,
+          "n_samples": 96,
+          "k": 4.0,
+          "correct_samples": 7,
+          "correct_problems": 7,
+          "avg_at_k": 0.072917,
+          "pass_at_k": 0.291667,
+          "hit_eos_rate": 0.5833,
+          "hit_max_tokens_rate": 0.4167,
+          "closed_think_rate": 0.0,
+          "looping_rate": 0.4479,
+          "median_tokens": 116.5,
+          "p90_tokens": 4096.0
+        },
+        "MATH-500": {
+          "n_problems": 50,
+          "n_samples": 200,
+          "k": 4.0,
+          "correct_samples": 63,
+          "correct_problems": 34,
+          "avg_at_k": 0.315,
+          "pass_at_k": 0.68,
+          "hit_eos_rate": 0.545,
+          "hit_max_tokens_rate": 0.455,
+          "closed_think_rate": 0.0,
+          "looping_rate": 0.52,
+          "median_tokens": 1308.5,
+          "p90_tokens": 4096.0
+        },
+        "UGPhysics-QM": {
+          "n_problems": 56,
+          "n_samples": 224,
+          "k": 4.0,
+          "correct_samples": 18,
+          "correct_problems": 14,
+          "avg_at_k": 0.080357,
+          "pass_at_k": 0.25,
+          "hit_eos_rate": 0.4955,
+          "hit_max_tokens_rate": 0.5045,
+          "closed_think_rate": 0.0,
+          "looping_rate": 0.6473,
+          "median_tokens": 4096.0,
+          "p90_tokens": 4096.0
+        }
+      }
+    },
+    "band_4_16": {
+      "overall": {
+        "n_problems": 130,
+        "n_samples": 520,
+        "k": 4.0,
+        "correct_samples": 21,
+        "correct_problems": 19,
+        "avg_at_k": 0.040385,
+        "pass_at_k": 0.146154,
+        "hit_eos_rate": 0.2923,
+        "hit_max_tokens_rate": 0.7077,
+        "closed_think_rate": 0.0,
+        "looping_rate": 0.7365,
+        "median_tokens": 4096.0,
+        "p90_tokens": 4096.0,
+        "wall_seconds": 407.926,
+        "tokens_per_sec": 3806.93,
+        "total_gen_tokens": 1552948
+      },
+      "by_source": {
+        "JSON-ToolCall": {
+          "n_problems": 24,
+          "n_samples": 96,
+          "k": 4.0,
+          "correct_samples": 3,
+          "correct_problems": 3,
+          "avg_at_k": 0.03125,
+          "pass_at_k": 0.125,
+          "hit_eos_rate": 0.4062,
+          "hit_max_tokens_rate": 0.5938,
+          "closed_think_rate": 0.0,
+          "looping_rate": 0.6042,
+          "median_tokens": 4096.0,
+          "p90_tokens": 4096.0
+        },
+        "MATH-500": {
+          "n_problems": 50,
+          "n_samples": 200,
+          "k": 4.0,
+          "correct_samples": 13,
+          "correct_problems": 11,
+          "avg_at_k": 0.065,
+          "pass_at_k": 0.22,
+          "hit_eos_rate": 0.27,
+          "hit_max_tokens_rate": 0.73,
+          "closed_think_rate": 0.0,
+          "looping_rate": 0.75,
+          "median_tokens": 4096.0,
+          "p90_tokens": 4096.0
+        },
+        "UGPhysics-QM": {
+          "n_problems": 56,
+          "n_samples": 224,
+          "k": 4.0,
+          "correct_samples": 5,
+          "correct_problems": 5,
+          "avg_at_k": 0.022321,
+          "pass_at_k": 0.089286,
+          "hit_eos_rate": 0.2634,
+          "hit_max_tokens_rate": 0.7366,
+          "closed_think_rate": 0.0,
+          "looping_rate": 0.7812,
+          "median_tokens": 4096.0,
+          "p90_tokens": 4096.0
+        }
+      }
+    },
+    "band_16_32": {
+      "overall": {
+        "n_problems": 130,
+        "n_samples": 520,
+        "k": 4.0,
+        "correct_samples": 20,
+        "correct_problems": 19,
+        "avg_at_k": 0.038462,
+        "pass_at_k": 0.146154,
+        "hit_eos_rate": 0.2519,
+        "hit_max_tokens_rate": 0.7481,
+        "closed_think_rate": 0.0,
+        "looping_rate": 0.7635,
+        "median_tokens": 4096.0,
+        "p90_tokens": 4096.0,
+        "wall_seconds": 431.3,
+        "tokens_per_sec": 3774.59,
+        "total_gen_tokens": 1627980
+      },
+      "by_source": {
+        "JSON-ToolCall": {
+          "n_problems": 24,
+          "n_samples": 96,
+          "k": 4.0,
+          "correct_samples": 3,
+          "correct_problems": 3,
+          "avg_at_k": 0.03125,
+          "pass_at_k": 0.125,
+          "hit_eos_rate": 0.4062,
+          "hit_max_tokens_rate": 0.5938,
+          "closed_think_rate": 0.0,
+          "looping_rate": 0.6042,
+          "median_tokens": 4096.0,
+          "p90_tokens": 4096.0
+        },
+        "MATH-500": {
+          "n_problems": 50,
+          "n_samples": 200,
+          "k": 4.0,
+          "correct_samples": 11,
+          "correct_problems": 10,
+          "avg_at_k": 0.055,
+          "pass_at_k": 0.2,
+          "hit_eos_rate": 0.225,
+          "hit_max_tokens_rate": 0.775,
+          "closed_think_rate": 0.0,
+          "looping_rate": 0.78,
+          "median_tokens": 4096.0,
+          "p90_tokens": 4096.0
+        },
+        "UGPhysics-QM": {
+          "n_problems": 56,
+          "n_samples": 224,
+          "k": 4.0,
+          "correct_samples": 6,
+          "correct_problems": 6,
+          "avg_at_k": 0.026786,
+          "pass_at_k": 0.107143,
+          "hit_eos_rate": 0.2098,
+          "hit_max_tokens_rate": 0.7902,
+          "closed_think_rate": 0.0,
+          "looping_rate": 0.817,
+          "median_tokens": 4096.0,
+          "p90_tokens": 4096.0
+        }
+      }
+    },
+    "band_32_64": {
+      "overall": {
+        "n_problems": 130,
+        "n_samples": 520,
+        "k": 4.0,
+        "correct_samples": 22,
+        "correct_problems": 21,
+        "avg_at_k": 0.042308,
+        "pass_at_k": 0.161538,
+        "hit_eos_rate": 0.2481,
+        "hit_max_tokens_rate": 0.7519,
+        "closed_think_rate": 0.0,
+        "looping_rate": 0.7654,
+        "median_tokens": 4096.0,
+        "p90_tokens": 4096.0,
+        "wall_seconds": 431.617,
+        "tokens_per_sec": 3779.14,
+        "total_gen_tokens": 1631142
+      },
+      "by_source": {
+        "JSON-ToolCall": {
+          "n_problems": 24,
+          "n_samples": 96,
+          "k": 4.0,
+          "correct_samples": 4,
+          "correct_problems": 4,
+          "avg_at_k": 0.041667,
+          "pass_at_k": 0.166667,
+          "hit_eos_rate": 0.4479,
+          "hit_max_tokens_rate": 0.5521,
+          "closed_think_rate": 0.0,
+          "looping_rate": 0.5833,
+          "median_tokens": 4096.0,
+          "p90_tokens": 4096.0
+        },
+        "MATH-500": {
+          "n_problems": 50,
+          "n_samples": 200,
+          "k": 4.0,
+          "correct_samples": 10,
+          "correct_problems": 9,
+          "avg_at_k": 0.05,
+          "pass_at_k": 0.18,
+          "hit_eos_rate": 0.205,
+          "hit_max_tokens_rate": 0.795,
+          "closed_think_rate": 0.0,
+          "looping_rate": 0.81,
+          "median_tokens": 4096.0,
+          "p90_tokens": 4096.0
+        },
+        "UGPhysics-QM": {
+          "n_problems": 56,
+          "n_samples": 224,
+          "k": 4.0,
+          "correct_samples": 8,
+          "correct_problems": 8,
+          "avg_at_k": 0.035714,
+          "pass_at_k": 0.142857,
+          "hit_eos_rate": 0.2009,
+          "hit_max_tokens_rate": 0.7991,
+          "closed_think_rate": 0.0,
+          "looping_rate": 0.8036,
+          "median_tokens": 4096.0,
+          "p90_tokens": 4096.0
+        }
+      }
+    },
+    "top_16": {
+      "overall": {
+        "n_problems": 130,
+        "n_samples": 520,
+        "k": 4.0,
+        "correct_samples": 91,
+        "correct_problems": 50,
+        "avg_at_k": 0.175,
+        "pass_at_k": 0.384615,
+        "hit_eos_rate": 0.5635,
+        "hit_max_tokens_rate": 0.4365,
+        "closed_think_rate": 0.0,
+        "looping_rate": 0.5635,
+        "median_tokens": 1162.5,
+        "p90_tokens": 4096.0,
+        "wall_seconds": 294.821,
+        "tokens_per_sec": 3718.04,
+        "total_gen_tokens": 1096157
+      },
+      "by_source": {
+        "JSON-ToolCall": {
+          "n_problems": 24,
+          "n_samples": 96,
+          "k": 4.0,
+          "correct_samples": 5,
+          "correct_problems": 5,
+          "avg_at_k": 0.052083,
+          "pass_at_k": 0.208333,
+          "hit_eos_rate": 0.5625,
+          "hit_max_tokens_rate": 0.4375,
+          "closed_think_rate": 0.0,
+          "looping_rate": 0.4792,
+          "median_tokens": 131.0,
+          "p90_tokens": 4096.0
+        },
+        "MATH-500": {
+          "n_problems": 50,
+          "n_samples": 200,
+          "k": 4.0,
+          "correct_samples": 66,
+          "correct_problems": 32,
+          "avg_at_k": 0.33,
+          "pass_at_k": 0.64,
+          "hit_eos_rate": 0.585,
+          "hit_max_tokens_rate": 0.415,
+          "closed_think_rate": 0.0,
+          "looping_rate": 0.49,
+          "median_tokens": 995.0,
+          "p90_tokens": 4096.0
+        },
+        "UGPhysics-QM": {
+          "n_problems": 56,
+          "n_samples": 224,
+          "k": 4.0,
+          "correct_samples": 20,
+          "correct_problems": 13,
+          "avg_at_k": 0.089286,
+          "pass_at_k": 0.232143,
+          "hit_eos_rate": 0.5446,
+          "hit_max_tokens_rate": 0.4554,
+          "closed_think_rate": 0.0,
+          "looping_rate": 0.6652,
+          "median_tokens": 1611.0,
+          "p90_tokens": 4096.0
+        }
+      }
+    },
+    "randctrl_r16_s3407": {
+      "overall": {
+        "n_problems": 130,
+        "n_samples": 520,
+        "k": 4.0,
+        "correct_samples": 20,
+        "correct_problems": 18,
+        "avg_at_k": 0.038462,
+        "pass_at_k": 0.138462,
+        "hit_eos_rate": 0.2577,
+        "hit_max_tokens_rate": 0.7423,
+        "closed_think_rate": 0.0,
+        "looping_rate": 0.7538,
+        "median_tokens": 4096.0,
+        "p90_tokens": 4096.0,
+        "wall_seconds": 421.886,
+        "tokens_per_sec": 3828.2,
+        "total_gen_tokens": 1615066
+      },
+      "by_source": {
+        "JSON-ToolCall": {
+          "n_problems": 24,
+          "n_samples": 96,
+          "k": 4.0,
+          "correct_samples": 3,
+          "correct_problems": 3,
+          "avg_at_k": 0.03125,
+          "pass_at_k": 0.125,
+          "hit_eos_rate": 0.4479,
+          "hit_max_tokens_rate": 0.5521,
+          "closed_think_rate": 0.0,
+          "looping_rate": 0.5521,
+          "median_tokens": 4096.0,
+          "p90_tokens": 4096.0
+        },
+        "MATH-500": {
+          "n_problems": 50,
+          "n_samples": 200,
+          "k": 4.0,
+          "correct_samples": 10,
+          "correct_problems": 9,
+          "avg_at_k": 0.05,
+          "pass_at_k": 0.18,
+          "hit_eos_rate": 0.205,
+          "hit_max_tokens_rate": 0.795,
+          "closed_think_rate": 0.0,
+          "looping_rate": 0.82,
+          "median_tokens": 4096.0,
+          "p90_tokens": 4096.0
+        },
+        "UGPhysics-QM": {
+          "n_problems": 56,
+          "n_samples": 224,
+          "k": 4.0,
+          "correct_samples": 7,
+          "correct_problems": 6,
+          "avg_at_k": 0.03125,
+          "pass_at_k": 0.107143,
+          "hit_eos_rate": 0.2232,
+          "hit_max_tokens_rate": 0.7768,
+          "closed_think_rate": 0.0,
+          "looping_rate": 0.7812,
+          "median_tokens": 4096.0,
+          "p90_tokens": 4096.0
+        }
+      }
+    },
+    "randctrl_r16_s42": {
+      "overall": {
+        "n_problems": 130,
+        "n_samples": 520,
+        "k": 4.0,
+        "correct_samples": 16,
+        "correct_problems": 16,
+        "avg_at_k": 0.030769,
+        "pass_at_k": 0.123077,
+        "hit_eos_rate": 0.2442,
+        "hit_max_tokens_rate": 0.7558,
+        "closed_think_rate": 0.0,
+        "looping_rate": 0.7788,
+        "median_tokens": 4096.0,
+        "p90_tokens": 4096.0,
+        "wall_seconds": 438.125,
+        "tokens_per_sec": 3757.83,
+        "total_gen_tokens": 1646398
+      },
+      "by_source": {
+        "JSON-ToolCall": {
+          "n_problems": 24,
+          "n_samples": 96,
+          "k": 4.0,
+          "correct_samples": 4,
+          "correct_problems": 4,
+          "avg_at_k": 0.041667,
+          "pass_at_k": 0.166667,
+          "hit_eos_rate": 0.3854,
+          "hit_max_tokens_rate": 0.6146,
+          "closed_think_rate": 0.0,
+          "looping_rate": 0.625,
+          "median_tokens": 4096.0,
+          "p90_tokens": 4096.0
+        },
+        "MATH-500": {
+          "n_problems": 50,
+          "n_samples": 200,
+          "k": 4.0,
+          "correct_samples": 9,
+          "correct_problems": 9,
+          "avg_at_k": 0.045,
+          "pass_at_k": 0.18,
+          "hit_eos_rate": 0.185,
+          "hit_max_tokens_rate": 0.815,
+          "closed_think_rate": 0.0,
+          "looping_rate": 0.815,
+          "median_tokens": 4096.0,
+          "p90_tokens": 4096.0
+        },
+        "UGPhysics-QM": {
+          "n_problems": 56,
+          "n_samples": 224,
+          "k": 4.0,
+          "correct_samples": 3,
+          "correct_problems": 3,
+          "avg_at_k": 0.013393,
+          "pass_at_k": 0.053571,
+          "hit_eos_rate": 0.2366,
+          "hit_max_tokens_rate": 0.7634,
+          "closed_think_rate": 0.0,
+          "looping_rate": 0.8125,
+          "median_tokens": 4096.0,
+          "p90_tokens": 4096.0
+        }
+      }
+    },
+    "randctrl_r16_s1337": {
+      "overall": {
+        "n_problems": 130,
+        "n_samples": 520,
+        "k": 4.0,
+        "correct_samples": 15,
+        "correct_problems": 15,
+        "avg_at_k": 0.028846,
+        "pass_at_k": 0.115385,
+        "hit_eos_rate": 0.2538,
+        "hit_max_tokens_rate": 0.7462,
+        "closed_think_rate": 0.0,
+        "looping_rate": 0.7731,
+        "median_tokens": 4096.0,
+        "p90_tokens": 4096.0,
+        "wall_seconds": 429.71,
+        "tokens_per_sec": 3787.59,
+        "total_gen_tokens": 1627563
+      },
+      "by_source": {
+        "JSON-ToolCall": {
+          "n_problems": 24,
+          "n_samples": 96,
+          "k": 4.0,
+          "correct_samples": 4,
+          "correct_problems": 4,
+          "avg_at_k": 0.041667,
+          "pass_at_k": 0.166667,
+          "hit_eos_rate": 0.4479,
+          "hit_max_tokens_rate": 0.5521,
+          "closed_think_rate": 0.0,
+          "looping_rate": 0.5729,
+          "median_tokens": 4096.0,
+          "p90_tokens": 4096.0
+        },
+        "MATH-500": {
+          "n_problems": 50,
+          "n_samples": 200,
+          "k": 4.0,
+          "correct_samples": 6,
+          "correct_problems": 6,
+          "avg_at_k": 0.03,
+          "pass_at_k": 0.12,
+          "hit_eos_rate": 0.17,
+          "hit_max_tokens_rate": 0.83,
+          "closed_think_rate": 0.0,
+          "looping_rate": 0.865,
+          "median_tokens": 4096.0,
+          "p90_tokens": 4096.0
+        },
+        "UGPhysics-QM": {
+          "n_problems": 56,
+          "n_samples": 224,
+          "k": 4.0,
+          "correct_samples": 5,
+          "correct_problems": 5,
+          "avg_at_k": 0.022321,
+          "pass_at_k": 0.089286,
+          "hit_eos_rate": 0.2455,
+          "hit_max_tokens_rate": 0.7545,
+          "closed_think_rate": 0.0,
+          "looping_rate": 0.7768,
+          "median_tokens": 4096.0,
+          "p90_tokens": 4096.0
+        }
+      }
+    },
+    "base_fp32": {
+      "overall": {
+        "n_problems": 130,
+        "n_samples": 520,
+        "k": 4.0,
+        "correct_samples": 17,
+        "correct_problems": 17,
+        "avg_at_k": 0.032692,
+        "pass_at_k": 0.130769,
+        "hit_eos_rate": 0.2519,
+        "hit_max_tokens_rate": 0.7481,
+        "closed_think_rate": 0.0,
+        "looping_rate": 0.7712,
+        "median_tokens": 4096.0,
+        "p90_tokens": 4096.0,
+        "wall_seconds": 1637.954,
+        "tokens_per_sec": 991.8,
+        "total_gen_tokens": 1624520
+      },
+      "by_source": {
+        "JSON-ToolCall": {
+          "n_problems": 24,
+          "n_samples": 96,
+          "k": 4.0,
+          "correct_samples": 3,
+          "correct_problems": 3,
+          "avg_at_k": 0.03125,
+          "pass_at_k": 0.125,
+          "hit_eos_rate": 0.4479,
+          "hit_max_tokens_rate": 0.5521,
+          "closed_think_rate": 0.0,
+          "looping_rate": 0.5625,
+          "median_tokens": 4096.0,
+          "p90_tokens": 4096.0
+        },
+        "MATH-500": {
+          "n_problems": 50,
+          "n_samples": 200,
+          "k": 4.0,
+          "correct_samples": 10,
+          "correct_problems": 10,
+          "avg_at_k": 0.05,
+          "pass_at_k": 0.2,
+          "hit_eos_rate": 0.22,
+          "hit_max_tokens_rate": 0.78,
+          "closed_think_rate": 0.0,
+          "looping_rate": 0.8,
+          "median_tokens": 4096.0,
+          "p90_tokens": 4096.0
+        },
+        "UGPhysics-QM": {
+          "n_problems": 56,
+          "n_samples": 224,
+          "k": 4.0,
+          "correct_samples": 4,
+          "correct_problems": 4,
+          "avg_at_k": 0.017857,
+          "pass_at_k": 0.071429,
+          "hit_eos_rate": 0.1964,
+          "hit_max_tokens_rate": 0.8036,
+          "closed_think_rate": 0.0,
+          "looping_rate": 0.8348,
+          "median_tokens": 4096.0,
+          "p90_tokens": 4096.0
+        }
+      }
+    },
+    "drop_top_16": {
+      "overall": {
+        "n_problems": 130,
+        "n_samples": 520,
+        "k": 4.0,
+        "correct_samples": 28,
+        "correct_problems": 24,
+        "avg_at_k": 0.053846,
+        "pass_at_k": 0.184615,
+        "hit_eos_rate": 0.2538,
+        "hit_max_tokens_rate": 0.7462,
+        "closed_think_rate": 0.0,
+        "looping_rate": 0.75,
+        "median_tokens": 4096.0,
+        "p90_tokens": 4096.0,
+        "wall_seconds": 1646.892,
+        "tokens_per_sec": 983.96,
+        "total_gen_tokens": 1620484
+      },
+      "by_source": {
+        "JSON-ToolCall": {
+          "n_problems": 24,
+          "n_samples": 96,
+          "k": 4.0,
+          "correct_samples": 3,
+          "correct_problems": 3,
+          "avg_at_k": 0.03125,
+          "pass_at_k": 0.125,
+          "hit_eos_rate": 0.4375,
+          "hit_max_tokens_rate": 0.5625,
+          "closed_think_rate": 0.0,
+          "looping_rate": 0.5833,
+          "median_tokens": 4096.0,
+          "p90_tokens": 4096.0
+        },
+        "MATH-500": {
+          "n_problems": 50,
+          "n_samples": 200,
+          "k": 4.0,
+          "correct_samples": 17,
+          "correct_problems": 14,
+          "avg_at_k": 0.085,
+          "pass_at_k": 0.28,
+          "hit_eos_rate": 0.22,
+          "hit_max_tokens_rate": 0.78,
+          "closed_think_rate": 0.0,
+          "looping_rate": 0.775,
+          "median_tokens": 4096.0,
+          "p90_tokens": 4096.0
+        },
+        "UGPhysics-QM": {
+          "n_problems": 56,
+          "n_samples": 224,
+          "k": 4.0,
+          "correct_samples": 8,
+          "correct_problems": 7,
+          "avg_at_k": 0.035714,
+          "pass_at_k": 0.125,
+          "hit_eos_rate": 0.2054,
+          "hit_max_tokens_rate": 0.7946,
+          "closed_think_rate": 0.0,
+          "looping_rate": 0.7991,
+          "median_tokens": 4096.0,
+          "p90_tokens": 4096.0
+        }
+      }
+    },
+    "full_simplerl_ref": {
+      "overall": {
+        "n_problems": 130,
+        "n_samples": 520,
+        "k": 4.0,
+        "correct_samples": 102,
+        "correct_problems": 56,
+        "avg_at_k": 0.196154,
+        "pass_at_k": 0.430769,
+        "hit_eos_rate": 0.5962,
+        "hit_max_tokens_rate": 0.4038,
+        "closed_think_rate": 0.0,
+        "looping_rate": 0.5115,
+        "median_tokens": 1097.0,
+        "p90_tokens": 4096.0,
+        "wall_seconds": 938.739,
+        "tokens_per_sec": 1121.94,
+        "total_gen_tokens": 1053208
+      },
+      "by_source": {
+        "JSON-ToolCall": {
+          "n_problems": 24,
+          "n_samples": 96,
+          "k": 4.0,
+          "correct_samples": 9,
+          "correct_problems": 8,
+          "avg_at_k": 0.09375,
+          "pass_at_k": 0.333333,
+          "hit_eos_rate": 0.5938,
+          "hit_max_tokens_rate": 0.4062,
+          "closed_think_rate": 0.0,
+          "looping_rate": 0.4583,
+          "median_tokens": 127.5,
+          "p90_tokens": 4096.0
+        },
+        "MATH-500": {
+          "n_problems": 50,
+          "n_samples": 200,
+          "k": 4.0,
+          "correct_samples": 65,
+          "correct_problems": 31,
+          "avg_at_k": 0.325,
+          "pass_at_k": 0.62,
+          "hit_eos_rate": 0.615,
+          "hit_max_tokens_rate": 0.385,
+          "closed_think_rate": 0.0,
+          "looping_rate": 0.42,
+          "median_tokens": 929.0,
+          "p90_tokens": 4096.0
+        },
+        "UGPhysics-QM": {
+          "n_problems": 56,
+          "n_samples": 224,
+          "k": 4.0,
+          "correct_samples": 28,
+          "correct_problems": 17,
+          "avg_at_k": 0.125,
+          "pass_at_k": 0.303571,
+          "hit_eos_rate": 0.5804,
+          "hit_max_tokens_rate": 0.4196,
+          "closed_think_rate": 0.0,
+          "looping_rate": 0.6161,
+          "median_tokens": 1446.0,
+          "p90_tokens": 4096.0
+        }
+      }
+    }
+  },
+  "comparisons": {
+    "vs_base": {
+      "band_0_4": {
+        "overall": {
+          "n_problems": 130,
+          "k_a": 4.0,
+          "k_b": 4.0,
+          "avg_a": 0.026923,
+          "avg_b": 0.169231,
+          "delta_avg": 0.142308,
+          "perm_p": 5e-05,
+          "ci95": [
+            0.105769,
+            0.178846
+          ],
+          "pass_k_a": 0.107692,
+          "pass_k_b": 0.423077,
+          "delta_pass_k": 0.315385,
+          "pass_k_perm_p": 5e-05,
+          "pass_k_ci95": [
+            0.238462,
+            0.4
+          ],
+          "mcnemar": {
+            "n_problems": 130,
+            "rescues": 42,
+            "regressions": 1,
+            "net": 41,
+            "mcnemar_p": 0.0
+          }
+        },
+        "by_source": {
+          "JSON-ToolCall": {
+            "n_problems": 24,
+            "k_a": 4.0,
+            "k_b": 4.0,
+            "avg_a": 0.03125,
+            "avg_b": 0.072917,
+            "delta_avg": 0.041667,
+            "perm_p": 0.217839,
+            "ci95": [
+              0.0,
+              0.09375
+            ],
+            "pass_k_a": 0.125,
+            "pass_k_b": 0.291667,
+            "delta_pass_k": 0.166667,
+            "pass_k_perm_p": 0.218989,
+            "pass_k_ci95": [
+              0.0,
+              0.375
+            ],
+            "mcnemar": {
+              "n_problems": 24,
+              "rescues": 5,
+              "regressions": 1,
+              "net": 4,
+              "mcnemar_p": 0.21875
+            }
+          },
+          "MATH-500": {
+            "n_problems": 50,
+            "k_a": 4.0,
+            "k_b": 4.0,
+            "avg_a": 0.035,
+            "avg_b": 0.315,
+            "delta_avg": 0.28,
+            "perm_p": 5e-05,
+            "ci95": [
+              0.21,
+              0.355
+            ],
+            "pass_k_a": 0.14,
+            "pass_k_b": 0.68,
+            "delta_pass_k": 0.54,
+            "pass_k_perm_p": 5e-05,
+            "pass_k_ci95": [
+              0.4,
+              0.68
+            ],
+            "mcnemar": {
+              "n_problems": 50,
+              "rescues": 27,
+              "regressions": 0,
+              "net": 27,
+              "mcnemar_p": 0.0
+            }
+          },
+          "UGPhysics-QM": {
+            "n_problems": 56,
+            "k_a": 4.0,
+            "k_b": 4.0,
+            "avg_a": 0.017857,
+            "avg_b": 0.080357,
+            "delta_avg": 0.0625,
+            "perm_p": 0.0005,
+            "ci95": [
+              0.03125,
+              0.098214
+            ],
+            "pass_k_a": 0.071429,
+            "pass_k_b": 0.25,
+            "delta_pass_k": 0.178571,
+            "pass_k_perm_p": 0.0018,
+            "pass_k_ci95": [
+              0.089286,
+              0.285714
+            ],
+            "mcnemar": {
+              "n_problems": 56,
+              "rescues": 10,
+              "regressions": 0,
+              "net": 10,
+              "mcnemar_p": 0.001953
+            }
+          }
+        }
+      },
+      "band_4_16": {
+        "overall": {
+          "n_problems": 130,
+          "k_a": 4.0,
+          "k_b": 4.0,
+          "avg_a": 0.026923,
+          "avg_b": 0.040385,
+          "delta_avg": 0.013462,
+          "perm_p": 0.122244,
+          "ci95": [
+            0.0,
+            0.028846
+          ],
+          "pass_k_a": 0.107692,
+          "pass_k_b": 0.146154,
+          "delta_pass_k": 0.038462,
+          "pass_k_perm_p": 0.223239,
+          "pass_k_ci95": [
+            -0.007692,
+            0.092308
+          ],
+          "mcnemar": {
+            "n_problems": 130,
+            "rescues": 8,
+            "regressions": 3,
+            "net": 5,
+            "mcnemar_p": 0.226562
+          }
+        },
+        "by_source": {
+          "JSON-ToolCall": {
+            "n_problems": 24,
+            "k_a": 4.0,
+            "k_b": 4.0,
+            "avg_a": 0.03125,
+            "avg_b": 0.03125,
+            "delta_avg": 0.0,
+            "perm_p": 1.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "pass_k_a": 0.125,
+            "pass_k_b": 0.125,
+            "delta_pass_k": 0.0,
+            "pass_k_perm_p": 1.0,
+            "pass_k_ci95": [
+              0.0,
+              0.0
+            ],
+            "mcnemar": {
+              "n_problems": 24,
+              "rescues": 0,
+              "regressions": 0,
+              "net": 0,
+              "mcnemar_p": 1.0
+            }
+          },
+          "MATH-500": {
+            "n_problems": 50,
+            "k_a": 4.0,
+            "k_b": 4.0,
+            "avg_a": 0.035,
+            "avg_b": 0.065,
+            "delta_avg": 0.03,
+            "perm_p": 0.146243,
+            "ci95": [
+              0.0,
+              0.065
+            ],
+            "pass_k_a": 0.14,
+            "pass_k_b": 0.22,
+            "delta_pass_k": 0.08,
+            "pass_k_perm_p": 0.285186,
+            "pass_k_ci95": [
+              -0.02,
+              0.18
+            ],
+            "mcnemar": {
+              "n_problems": 50,
+              "rescues": 6,
+              "regressions": 2,
+              "net": 4,
+              "mcnemar_p": 0.289062
+            }
+          },
+          "UGPhysics-QM": {
+            "n_problems": 56,
+            "k_a": 4.0,
+            "k_b": 4.0,
+            "avg_a": 0.017857,
+            "avg_b": 0.022321,
+            "delta_avg": 0.004464,
+            "perm_p": 1.0,
+            "ci95": [
+              -0.008929,
+              0.017857
+            ],
+            "pass_k_a": 0.071429,
+            "pass_k_b": 0.089286,
+            "delta_pass_k": 0.017857,
+            "pass_k_perm_p": 1.0,
+            "pass_k_ci95": [
+              -0.035714,
+              0.089286
+            ],
+            "mcnemar": {
+              "n_problems": 56,
+              "rescues": 2,
+              "regressions": 1,
+              "net": 1,
+              "mcnemar_p": 1.0
+            }
+          }
+        }
+      },
+      "band_16_32": {
+        "overall": {
+          "n_problems": 130,
+          "k_a": 4.0,
+          "k_b": 4.0,
+          "avg_a": 0.026923,
+          "avg_b": 0.038462,
+          "delta_avg": 0.011538,
+          "perm_p": 0.175291,
+          "ci95": [
+            -0.001923,
+            0.026923
+          ],
+          "pass_k_a": 0.107692,
+          "pass_k_b": 0.146154,
+          "delta_pass_k": 0.038462,
+          "pass_k_perm_p": 0.220839,
+          "pass_k_ci95": [
+            -0.007692,
+            0.084808
+          ],
+          "mcnemar": {
+            "n_problems": 130,
+            "rescues": 8,
+            "regressions": 3,
+            "net": 5,
+            "mcnemar_p": 0.226562
+          }
+        },
+        "by_source": {
+          "JSON-ToolCall": {
+            "n_problems": 24,
+            "k_a": 4.0,
+            "k_b": 4.0,
+            "avg_a": 0.03125,
+            "avg_b": 0.03125,
+            "delta_avg": 0.0,
+            "perm_p": 1.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "pass_k_a": 0.125,
+            "pass_k_b": 0.125,
+            "delta_pass_k": 0.0,
+            "pass_k_perm_p": 1.0,
+            "pass_k_ci95": [
+              0.0,
+              0.0
+            ],
+            "mcnemar": {
+              "n_problems": 24,
+              "rescues": 0,
+              "regressions": 0,
+              "net": 0,
+              "mcnemar_p": 1.0
+            }
+          },
+          "MATH-500": {
+            "n_problems": 50,
+            "k_a": 4.0,
+            "k_b": 4.0,
+            "avg_a": 0.035,
+            "avg_b": 0.055,
+            "delta_avg": 0.02,
+            "perm_p": 0.363982,
+            "ci95": [
+              -0.01,
+              0.05
+            ],
+            "pass_k_a": 0.14,
+            "pass_k_b": 0.2,
+            "delta_pass_k": 0.06,
+            "pass_k_perm_p": 0.452627,
+            "pass_k_ci95": [
+              -0.04,
+              0.16
+            ],
+            "mcnemar": {
+              "n_problems": 50,
+              "rescues": 5,
+              "regressions": 2,
+              "net": 3,
+              "mcnemar_p": 0.453125
+            }
+          },
+          "UGPhysics-QM": {
+            "n_problems": 56,
+            "k_a": 4.0,
+            "k_b": 4.0,
+            "avg_a": 0.017857,
+            "avg_b": 0.026786,
+            "delta_avg": 0.008929,
+            "perm_p": 0.620569,
+            "ci95": [
+              -0.008929,
+              0.026786
+            ],
+            "pass_k_a": 0.071429,
+            "pass_k_b": 0.107143,
+            "delta_pass_k": 0.035714,
+            "pass_k_perm_p": 0.624919,
+            "pass_k_ci95": [
+              -0.035714,
+              0.107143
+            ],
+            "mcnemar": {
+              "n_problems": 56,
+              "rescues": 3,
+              "regressions": 1,
+              "net": 2,
+              "mcnemar_p": 0.625
+            }
+          }
+        }
+      },
+      "band_32_64": {
+        "overall": {
+          "n_problems": 130,
+          "k_a": 4.0,
+          "k_b": 4.0,
+          "avg_a": 0.026923,
+          "avg_b": 0.042308,
+          "delta_avg": 0.015385,
+          "perm_p": 0.092395,
+          "ci95": [
+            0.0,
+            0.032692
+          ],
+          "pass_k_a": 0.107692,
+          "pass_k_b": 0.161538,
+          "delta_pass_k": 0.053846,
+          "pass_k_perm_p": 0.120894,
+          "pass_k_ci95": [
+            0.0,
+            0.115385
+          ],
+          "mcnemar": {
+            "n_problems": 130,
+            "rescues": 11,
+            "regressions": 4,
+            "net": 7,
+            "mcnemar_p": 0.118469
+          }
+        },
+        "by_source": {
+          "JSON-ToolCall": {
+            "n_problems": 24,
+            "k_a": 4.0,
+            "k_b": 4.0,
+            "avg_a": 0.03125,
+            "avg_b": 0.041667,
+            "delta_avg": 0.010417,
+            "perm_p": 1.0,
+            "ci95": [
+              0.0,
+              0.03125
+            ],
+            "pass_k_a": 0.125,
+            "pass_k_b": 0.166667,
+            "delta_pass_k": 0.041667,
+            "pass_k_perm_p": 1.0,
+            "pass_k_ci95": [
+              0.0,
+              0.125
+            ],
+            "mcnemar": {
+              "n_problems": 24,
+              "rescues": 1,
+              "regressions": 0,
+              "net": 1,
+              "mcnemar_p": 1.0
+            }
+          },
+          "MATH-500": {
+            "n_problems": 50,
+            "k_a": 4.0,
+            "k_b": 4.0,
+            "avg_a": 0.035,
+            "avg_b": 0.05,
+            "delta_avg": 0.015,
+            "perm_p": 0.560072,
+            "ci95": [
+              -0.015,
+              0.05
+            ],
+            "pass_k_a": 0.14,
+            "pass_k_b": 0.18,
+            "delta_pass_k": 0.04,
+            "pass_k_perm_p": 0.730463,
+            "pass_k_ci95": [
+              -0.06,
+              0.16
+            ],
+            "mcnemar": {
+              "n_problems": 50,
+              "rescues": 5,
+              "regressions": 3,
+              "net": 2,
+              "mcnemar_p": 0.726562
+            }
+          },
+          "UGPhysics-QM": {
+            "n_problems": 56,
+            "k_a": 4.0,
+            "k_b": 4.0,
+            "avg_a": 0.017857,
+            "avg_b": 0.035714,
+            "delta_avg": 0.017857,
+            "perm_p": 0.216439,
+            "ci95": [
+              0.0,
+              0.040179
+            ],
+            "pass_k_a": 0.071429,
+            "pass_k_b": 0.142857,
+            "delta_pass_k": 0.071429,
+            "pass_k_perm_p": 0.212939,
+            "pass_k_ci95": [
+              0.0,
+              0.160714
+            ],
+            "mcnemar": {
+              "n_problems": 56,
+              "rescues": 5,
+              "regressions": 1,
+              "net": 4,
+              "mcnemar_p": 0.21875
+            }
+          }
+        }
+      },
+      "top_16": {
+        "overall": {
+          "n_problems": 130,
+          "k_a": 4.0,
+          "k_b": 4.0,
+          "avg_a": 0.026923,
+          "avg_b": 0.175,
+          "delta_avg": 0.148077,
+          "perm_p": 5e-05,
+          "ci95": [
+            0.107692,
+            0.190385
+          ],
+          "pass_k_a": 0.107692,
+          "pass_k_b": 0.384615,
+          "delta_pass_k": 0.276923,
+          "pass_k_perm_p": 5e-05,
+          "pass_k_ci95": [
+            0.192308,
+            0.361538
+          ],
+          "mcnemar": {
+            "n_problems": 130,
+            "rescues": 38,
+            "regressions": 2,
+            "net": 36,
+            "mcnemar_p": 0.0
+          }
+        },
+        "by_source": {
+          "JSON-ToolCall": {
+            "n_problems": 24,
+            "k_a": 4.0,
+            "k_b": 4.0,
+            "avg_a": 0.03125,
+            "avg_b": 0.052083,
+            "delta_avg": 0.020833,
+            "perm_p": 0.618819,
+            "ci95": [
+              -0.020833,
+              0.0625
+            ],
+            "pass_k_a": 0.125,
+            "pass_k_b": 0.208333,
+            "delta_pass_k": 0.083333,
+            "pass_k_perm_p": 0.628469,
+            "pass_k_ci95": [
+              -0.083333,
+              0.25
+            ],
+            "mcnemar": {
+              "n_problems": 24,
+              "rescues": 3,
+              "regressions": 1,
+              "net": 2,
+              "mcnemar_p": 0.625
+            }
+          },
+          "MATH-500": {
+            "n_problems": 50,
+            "k_a": 4.0,
+            "k_b": 4.0,
+            "avg_a": 0.035,
+            "avg_b": 0.33,
+            "delta_avg": 0.295,
+            "perm_p": 5e-05,
+            "ci95": [
+              0.22,
+              0.38
+            ],
+            "pass_k_a": 0.14,
+            "pass_k_b": 0.64,
+            "delta_pass_k": 0.5,
+            "pass_k_perm_p": 5e-05,
+            "pass_k_ci95": [
+              0.36,
+              0.64
+            ],
+            "mcnemar": {
+              "n_problems": 50,
+              "rescues": 25,
+              "regressions": 0,
+              "net": 25,
+              "mcnemar_p": 0.0
+            }
+          },
+          "UGPhysics-QM": {
+            "n_problems": 56,
+            "k_a": 4.0,
+            "k_b": 4.0,
+            "avg_a": 0.017857,
+            "avg_b": 0.089286,
+            "delta_avg": 0.071429,
+            "perm_p": 0.0024,
+            "ci95": [
+              0.03125,
+              0.116071
+            ],
+            "pass_k_a": 0.071429,
+            "pass_k_b": 0.232143,
+            "delta_pass_k": 0.160714,
+            "pass_k_perm_p": 0.010599,
+            "pass_k_ci95": [
+              0.053571,
+              0.267857
+            ],
+            "mcnemar": {
+              "n_problems": 56,
+              "rescues": 10,
+              "regressions": 1,
+              "net": 9,
+              "mcnemar_p": 0.011719
+            }
+          }
+        }
+      },
+      "randctrl_r16_s3407": {
+        "overall": {
+          "n_problems": 130,
+          "k_a": 4.0,
+          "k_b": 4.0,
+          "avg_a": 0.026923,
+          "avg_b": 0.038462,
+          "delta_avg": 0.011538,
+          "perm_p": 0.270786,
+          "ci95": [
+            -0.003846,
+            0.028846
+          ],
+          "pass_k_a": 0.107692,
+          "pass_k_b": 0.138462,
+          "delta_pass_k": 0.030769,
+          "pass_k_perm_p": 0.418579,
+          "pass_k_ci95": [
+            -0.023077,
+            0.084615
+          ],
+          "mcnemar": {
+            "n_problems": 130,
+            "rescues": 9,
+            "regressions": 5,
+            "net": 4,
+            "mcnemar_p": 0.42395
+          }
+        },
+        "by_source": {
+          "JSON-ToolCall": {
+            "n_problems": 24,
+            "k_a": 4.0,
+            "k_b": 4.0,
+            "avg_a": 0.03125,
+            "avg_b": 0.03125,
+            "delta_avg": 0.0,
+            "perm_p": 1.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "pass_k_a": 0.125,
+            "pass_k_b": 0.125,
+            "delta_pass_k": 0.0,
+            "pass_k_perm_p": 1.0,
+            "pass_k_ci95": [
+              0.0,
+              0.0
+            ],
+            "mcnemar": {
+              "n_problems": 24,
+              "rescues": 0,
+              "regressions": 0,
+              "net": 0,
+              "mcnemar_p": 1.0
+            }
+          },
+          "MATH-500": {
+            "n_problems": 50,
+            "k_a": 4.0,
+            "k_b": 4.0,
+            "avg_a": 0.035,
+            "avg_b": 0.05,
+            "delta_avg": 0.015,
+            "perm_p": 0.532923,
+            "ci95": [
+              -0.01,
+              0.045
+            ],
+            "pass_k_a": 0.14,
+            "pass_k_b": 0.18,
+            "delta_pass_k": 0.04,
+            "pass_k_perm_p": 0.687216,
+            "pass_k_ci95": [
+              -0.06,
+              0.14
+            ],
+            "mcnemar": {
+              "n_problems": 50,
+              "rescues": 4,
+              "regressions": 2,
+              "net": 2,
+              "mcnemar_p": 0.6875
+            }
+          },
+          "UGPhysics-QM": {
+            "n_problems": 56,
+            "k_a": 4.0,
+            "k_b": 4.0,
+            "avg_a": 0.017857,
+            "avg_b": 0.03125,
+            "delta_avg": 0.013393,
+            "perm_p": 0.562272,
+            "ci95": [
+              -0.013393,
+              0.044643
+            ],
+            "pass_k_a": 0.071429,
+            "pass_k_b": 0.107143,
+            "delta_pass_k": 0.035714,
+            "pass_k_perm_p": 0.726964,
+            "pass_k_ci95": [
+              -0.053571,
+              0.142857
+            ],
+            "mcnemar": {
+              "n_problems": 56,
+              "rescues": 5,
+              "regressions": 3,
+              "net": 2,
+              "mcnemar_p": 0.726562
+            }
+          }
+        }
+      },
+      "randctrl_r16_s42": {
+        "overall": {
+          "n_problems": 130,
+          "k_a": 4.0,
+          "k_b": 4.0,
+          "avg_a": 0.026923,
+          "avg_b": 0.030769,
+          "delta_avg": 0.003846,
+          "perm_p": 0.774611,
+          "ci95": [
+            -0.009615,
+            0.017308
+          ],
+          "pass_k_a": 0.107692,
+          "pass_k_b": 0.123077,
+          "delta_pass_k": 0.015385,
+          "pass_k_perm_p": 0.770311,
+          "pass_k_ci95": [
+            -0.038462,
+            0.069231
+          ],
+          "mcnemar": {
+            "n_problems": 130,
+            "rescues": 7,
+            "regressions": 5,
+            "net": 2,
+            "mcnemar_p": 0.774414
+          }
+        },
+        "by_source": {
+          "JSON-ToolCall": {
+            "n_problems": 24,
+            "k_a": 4.0,
+            "k_b": 4.0,
+            "avg_a": 0.03125,
+            "avg_b": 0.041667,
+            "delta_avg": 0.010417,
+            "perm_p": 1.0,
+            "ci95": [
+              0.0,
+              0.03125
+            ],
+            "pass_k_a": 0.125,
+            "pass_k_b": 0.166667,
+            "delta_pass_k": 0.041667,
+            "pass_k_perm_p": 1.0,
+            "pass_k_ci95": [
+              0.0,
+              0.125
+            ],
+            "mcnemar": {
+              "n_problems": 24,
+              "rescues": 1,
+              "regressions": 0,
+              "net": 1,
+              "mcnemar_p": 1.0
+            }
+          },
+          "MATH-500": {
+            "n_problems": 50,
+            "k_a": 4.0,
+            "k_b": 4.0,
+            "avg_a": 0.035,
+            "avg_b": 0.045,
+            "delta_avg": 0.01,
+            "perm_p": 0.682766,
+            "ci95": [
+              -0.015,
+              0.035
+            ],
+            "pass_k_a": 0.14,
+            "pass_k_b": 0.18,
+            "delta_pass_k": 0.04,
+            "pass_k_perm_p": 0.688166,
+            "pass_k_ci95": [
+              -0.06,
+              0.14
+            ],
+            "mcnemar": {
+              "n_problems": 50,
+              "rescues": 4,
+              "regressions": 2,
+              "net": 2,
+              "mcnemar_p": 0.6875
+            }
+          },
+          "UGPhysics-QM": {
+            "n_problems": 56,
+            "k_a": 4.0,
+            "k_b": 4.0,
+            "avg_a": 0.017857,
+            "avg_b": 0.013393,
+            "delta_avg": -0.004464,
+            "perm_p": 1.0,
+            "ci95": [
+              -0.022321,
+              0.013393
+            ],
+            "pass_k_a": 0.071429,
+            "pass_k_b": 0.053571,
+            "delta_pass_k": -0.017857,
+            "pass_k_perm_p": 1.0,
+            "pass_k_ci95": [
+              -0.107143,
+              0.053571
+            ],
+            "mcnemar": {
+              "n_problems": 56,
+              "rescues": 2,
+              "regressions": 3,
+              "net": -1,
+              "mcnemar_p": 1.0
+            }
+          }
+        }
+      },
+      "randctrl_r16_s1337": {
+        "overall": {
+          "n_problems": 130,
+          "k_a": 4.0,
+          "k_b": 4.0,
+          "avg_a": 0.026923,
+          "avg_b": 0.028846,
+          "delta_avg": 0.001923,
+          "perm_p": 1.0,
+          "ci95": [
+            -0.009615,
+            0.015385
+          ],
+          "pass_k_a": 0.107692,
+          "pass_k_b": 0.115385,
+          "delta_pass_k": 0.007692,
+          "pass_k_perm_p": 1.0,
+          "pass_k_ci95": [
+            -0.038462,
+            0.061538
+          ],
+          "mcnemar": {
+            "n_problems": 130,
+            "rescues": 6,
+            "regressions": 5,
+            "net": 1,
+            "mcnemar_p": 1.0
+          }
+        },
+        "by_source": {
+          "JSON-ToolCall": {
+            "n_problems": 24,
+            "k_a": 4.0,
+            "k_b": 4.0,
+            "avg_a": 0.03125,
+            "avg_b": 0.041667,
+            "delta_avg": 0.010417,
+            "perm_p": 1.0,
+            "ci95": [
+              -0.020833,
+              0.052083
+            ],
+            "pass_k_a": 0.125,
+            "pass_k_b": 0.166667,
+            "delta_pass_k": 0.041667,
+            "pass_k_perm_p": 1.0,
+            "pass_k_ci95": [
+              -0.083333,
+              0.166667
+            ],
+            "mcnemar": {
+              "n_problems": 24,
+              "rescues": 2,
+              "regressions": 1,
+              "net": 1,
+              "mcnemar_p": 1.0
+            }
+          },
+          "MATH-500": {
+            "n_problems": 50,
+            "k_a": 4.0,
+            "k_b": 4.0,
+            "avg_a": 0.035,
+            "avg_b": 0.03,
+            "delta_avg": -0.005,
+            "perm_p": 1.0,
+            "ci95": [
+              -0.025,
+              0.01
+            ],
+            "pass_k_a": 0.14,
+            "pass_k_b": 0.12,
+            "delta_pass_k": -0.02,
+            "pass_k_perm_p": 1.0,
+            "pass_k_ci95": [
+              -0.08,
+              0.04
+            ],
+            "mcnemar": {
+              "n_problems": 50,
+              "rescues": 1,
+              "regressions": 2,
+              "net": -1,
+              "mcnemar_p": 1.0
+            }
+          },
+          "UGPhysics-QM": {
+            "n_problems": 56,
+            "k_a": 4.0,
+            "k_b": 4.0,
+            "avg_a": 0.017857,
+            "avg_b": 0.022321,
+            "delta_avg": 0.004464,
+            "perm_p": 1.0,
+            "ci95": [
+              -0.013393,
+              0.022321
+            ],
+            "pass_k_a": 0.071429,
+            "pass_k_b": 0.089286,
+            "delta_pass_k": 0.017857,
+            "pass_k_perm_p": 1.0,
+            "pass_k_ci95": [
+              -0.053571,
+              0.107143
+            ],
+            "mcnemar": {
+              "n_problems": 56,
+              "rescues": 3,
+              "regressions": 2,
+              "net": 1,
+              "mcnemar_p": 1.0
+            }
+          }
+        }
+      },
+      "base_fp32": {
+        "overall": {
+          "n_problems": 130,
+          "k_a": 4.0,
+          "k_b": 4.0,
+          "avg_a": 0.026923,
+          "avg_b": 0.032692,
+          "delta_avg": 0.005769,
+          "perm_p": 0.544323,
+          "ci95": [
+            -0.005769,
+            0.019231
+          ],
+          "pass_k_a": 0.107692,
+          "pass_k_b": 0.130769,
+          "delta_pass_k": 0.023077,
+          "pass_k_perm_p": 0.549323,
+          "pass_k_ci95": [
+            -0.023077,
+            0.069423
+          ],
+          "mcnemar": {
+            "n_problems": 130,
+            "rescues": 7,
+            "regressions": 4,
+            "net": 3,
+            "mcnemar_p": 0.548828
+          }
+        },
+        "by_source": {
+          "JSON-ToolCall": {
+            "n_problems": 24,
+            "k_a": 4.0,
+            "k_b": 4.0,
+            "avg_a": 0.03125,
+            "avg_b": 0.03125,
+            "delta_avg": 0.0,
+            "perm_p": 1.0,
+            "ci95": [
+              -0.03125,
+              0.03125
+            ],
+            "pass_k_a": 0.125,
+            "pass_k_b": 0.125,
+            "delta_pass_k": 0.0,
+            "pass_k_perm_p": 1.0,
+            "pass_k_ci95": [
+              -0.125,
+              0.125
+            ],
+            "mcnemar": {
+              "n_problems": 24,
+              "rescues": 1,
+              "regressions": 1,
+              "net": 0,
+              "mcnemar_p": 1.0
+            }
+          },
+          "MATH-500": {
+            "n_problems": 50,
+            "k_a": 4.0,
+            "k_b": 4.0,
+            "avg_a": 0.035,
+            "avg_b": 0.05,
+            "delta_avg": 0.015,
+            "perm_p": 0.445378,
+            "ci95": [
+              -0.01,
+              0.04
+            ],
+            "pass_k_a": 0.14,
+            "pass_k_b": 0.2,
+            "delta_pass_k": 0.06,
+            "pass_k_perm_p": 0.454227,
+            "pass_k_ci95": [
+              -0.04,
+              0.16
+            ],
+            "mcnemar": {
+              "n_problems": 50,
+              "rescues": 5,
+              "regressions": 2,
+              "net": 3,
+              "mcnemar_p": 0.453125
+            }
+          },
+          "UGPhysics-QM": {
+            "n_problems": 56,
+            "k_a": 4.0,
+            "k_b": 4.0,
+            "avg_a": 0.017857,
+            "avg_b": 0.017857,
+            "delta_avg": 0.0,
+            "perm_p": 1.0,
+            "ci95": [
+              -0.013393,
+              0.013393
+            ],
+            "pass_k_a": 0.071429,
+            "pass_k_b": 0.071429,
+            "delta_pass_k": 0.0,
+            "pass_k_perm_p": 1.0,
+            "pass_k_ci95": [
+              -0.053571,
+              0.053571
+            ],
+            "mcnemar": {
+              "n_problems": 56,
+              "rescues": 1,
+              "regressions": 1,
+              "net": 0,
+              "mcnemar_p": 1.0
+            }
+          }
+        }
+      },
+      "drop_top_16": {
+        "overall": {
+          "n_problems": 130,
+          "k_a": 4.0,
+          "k_b": 4.0,
+          "avg_a": 0.026923,
+          "avg_b": 0.053846,
+          "delta_avg": 0.026923,
+          "perm_p": 0.00295,
+          "ci95": [
+            0.011538,
+            0.044231
+          ],
+          "pass_k_a": 0.107692,
+          "pass_k_b": 0.184615,
+          "delta_pass_k": 0.076923,
+          "pass_k_perm_p": 0.013849,
+          "pass_k_ci95": [
+            0.023077,
+            0.130769
+          ],
+          "mcnemar": {
+            "n_problems": 130,
+            "rescues": 12,
+            "regressions": 2,
+            "net": 10,
+            "mcnemar_p": 0.012939
+          }
+        },
+        "by_source": {
+          "JSON-ToolCall": {
+            "n_problems": 24,
+            "k_a": 4.0,
+            "k_b": 4.0,
+            "avg_a": 0.03125,
+            "avg_b": 0.03125,
+            "delta_avg": 0.0,
+            "perm_p": 1.0,
+            "ci95": [
+              -0.03125,
+              0.03125
+            ],
+            "pass_k_a": 0.125,
+            "pass_k_b": 0.125,
+            "delta_pass_k": 0.0,
+            "pass_k_perm_p": 1.0,
+            "pass_k_ci95": [
+              -0.125,
+              0.125
+            ],
+            "mcnemar": {
+              "n_problems": 24,
+              "rescues": 1,
+              "regressions": 1,
+              "net": 0,
+              "mcnemar_p": 1.0
+            }
+          },
+          "MATH-500": {
+            "n_problems": 50,
+            "k_a": 4.0,
+            "k_b": 4.0,
+            "avg_a": 0.035,
+            "avg_b": 0.085,
+            "delta_avg": 0.05,
+            "perm_p": 0.017999,
+            "ci95": [
+              0.015,
+              0.09
+            ],
+            "pass_k_a": 0.14,
+            "pass_k_b": 0.28,
+            "delta_pass_k": 0.14,
+            "pass_k_perm_p": 0.040498,
+            "pass_k_ci95": [
+              0.04,
+              0.26
+            ],
+            "mcnemar": {
+              "n_problems": 50,
+              "rescues": 8,
+              "regressions": 1,
+              "net": 7,
+              "mcnemar_p": 0.039062
+            }
+          },
+          "UGPhysics-QM": {
+            "n_problems": 56,
+            "k_a": 4.0,
+            "k_b": 4.0,
+            "avg_a": 0.017857,
+            "avg_b": 0.035714,
+            "delta_avg": 0.017857,
+            "perm_p": 0.123744,
+            "ci95": [
+              0.004464,
+              0.035714
+            ],
+            "pass_k_a": 0.071429,
+            "pass_k_b": 0.125,
+            "delta_pass_k": 0.053571,
+            "pass_k_perm_p": 0.250387,
+            "pass_k_ci95": [
+              0.0,
+              0.125
+            ],
+            "mcnemar": {
+              "n_problems": 56,
+              "rescues": 3,
+              "regressions": 0,
+              "net": 3,
+              "mcnemar_p": 0.25
+            }
+          }
+        }
+      },
+      "full_simplerl_ref": {
+        "overall": {
+          "n_problems": 130,
+          "k_a": 4.0,
+          "k_b": 4.0,
+          "avg_a": 0.026923,
+          "avg_b": 0.196154,
+          "delta_avg": 0.169231,
+          "perm_p": 5e-05,
+          "ci95": [
+            0.126923,
+            0.215385
+          ],
+          "pass_k_a": 0.107692,
+          "pass_k_b": 0.430769,
+          "delta_pass_k": 0.323077,
+          "pass_k_perm_p": 5e-05,
+          "pass_k_ci95": [
+            0.230769,
+            0.407692
+          ],
+          "mcnemar": {
+            "n_problems": 130,
+            "rescues": 45,
+            "regressions": 3,
+            "net": 42,
+            "mcnemar_p": 0.0
+          }
+        },
+        "by_source": {
+          "JSON-ToolCall": {
+            "n_problems": 24,
+            "k_a": 4.0,
+            "k_b": 4.0,
+            "avg_a": 0.03125,
+            "avg_b": 0.09375,
+            "delta_avg": 0.0625,
+            "perm_p": 0.150042,
+            "ci95": [
+              0.0,
+              0.135417
+            ],
+            "pass_k_a": 0.125,
+            "pass_k_b": 0.333333,
+            "delta_pass_k": 0.208333,
+            "pass_k_perm_p": 0.178241,
+            "pass_k_ci95": [
+              -0.041667,
+              0.416667
+            ],
+            "mcnemar": {
+              "n_problems": 24,
+              "rescues": 7,
+              "regressions": 2,
+              "net": 5,
+              "mcnemar_p": 0.179688
+            }
+          },
+          "MATH-500": {
+            "n_problems": 50,
+            "k_a": 4.0,
+            "k_b": 4.0,
+            "avg_a": 0.035,
+            "avg_b": 0.325,
+            "delta_avg": 0.29,
+            "perm_p": 5e-05,
+            "ci95": [
+              0.214875,
+              0.375
+            ],
+            "pass_k_a": 0.14,
+            "pass_k_b": 0.62,
+            "delta_pass_k": 0.48,
+            "pass_k_perm_p": 5e-05,
+            "pass_k_ci95": [
+              0.34,
+              0.62
+            ],
+            "mcnemar": {
+              "n_problems": 50,
+              "rescues": 24,
+              "regressions": 0,
+              "net": 24,
+              "mcnemar_p": 0.0
+            }
+          },
+          "UGPhysics-QM": {
+            "n_problems": 56,
+            "k_a": 4.0,
+            "k_b": 4.0,
+            "avg_a": 0.017857,
+            "avg_b": 0.125,
+            "delta_avg": 0.107143,
+            "perm_p": 0.00015,
+            "ci95": [
+              0.058036,
+              0.160714
+            ],
+            "pass_k_a": 0.071429,
+            "pass_k_b": 0.303571,
+            "delta_pass_k": 0.232143,
+            "pass_k_perm_p": 0.00095,
+            "pass_k_ci95": [
+              0.107143,
+              0.357143
+            ],
+            "mcnemar": {
+              "n_problems": 56,
+              "rescues": 14,
+              "regressions": 1,
+              "net": 13,
+              "mcnemar_p": 0.000977
+            }
+          }
+        }
+      }
+    },
+    "vs_full_simplerl_ref": {
+      "base": {
+        "overall": {
+          "n_problems": 130,
+          "k_a": 4.0,
+          "k_b": 4.0,
+          "avg_a": 0.196154,
+          "avg_b": 0.026923,
+          "delta_avg": -0.169231,
+          "perm_p": 5e-05,
+          "ci95": [
+            -0.215385,
+            -0.126875
+          ],
+          "pass_k_a": 0.430769,
+          "pass_k_b": 0.107692,
+          "delta_pass_k": -0.323077,
+          "pass_k_perm_p": 5e-05,
+          "pass_k_ci95": [
+            -0.407692,
+            -0.238462
+          ],
+          "mcnemar": {
+            "n_problems": 130,
+            "rescues": 3,
+            "regressions": 45,
+            "net": -42,
+            "mcnemar_p": 0.0
+          }
+        },
+        "by_source": {
+          "JSON-ToolCall": {
+            "n_problems": 24,
+            "k_a": 4.0,
+            "k_b": 4.0,
+            "avg_a": 0.09375,
+            "avg_b": 0.03125,
+            "delta_avg": -0.0625,
+            "perm_p": 0.149393,
+            "ci95": [
+              -0.125,
+              0.0
+            ],
+            "pass_k_a": 0.333333,
+            "pass_k_b": 0.125,
+            "delta_pass_k": -0.208333,
+            "pass_k_perm_p": 0.177291,
+            "pass_k_ci95": [
+              -0.416667,
+              0.0
+            ],
+            "mcnemar": {
+              "n_problems": 24,
+              "rescues": 2,
+              "regressions": 7,
+              "net": -5,
+              "mcnemar_p": 0.179688
+            }
+          },
+          "MATH-500": {
+            "n_problems": 50,
+            "k_a": 4.0,
+            "k_b": 4.0,
+            "avg_a": 0.325,
+            "avg_b": 0.035,
+            "delta_avg": -0.29,
+            "perm_p": 5e-05,
+            "ci95": [
+              -0.375,
+              -0.21
+            ],
+            "pass_k_a": 0.62,
+            "pass_k_b": 0.14,
+            "delta_pass_k": -0.48,
+            "pass_k_perm_p": 5e-05,
+            "pass_k_ci95": [
+              -0.62,
+              -0.34
+            ],
+            "mcnemar": {
+              "n_problems": 50,
+              "rescues": 0,
+              "regressions": 24,
+              "net": -24,
+              "mcnemar_p": 0.0
+            }
+          },
+          "UGPhysics-QM": {
+            "n_problems": 56,
+            "k_a": 4.0,
+            "k_b": 4.0,
+            "avg_a": 0.125,
+            "avg_b": 0.017857,
+            "delta_avg": -0.107143,
+            "perm_p": 0.00025,
+            "ci95": [
+              -0.160714,
+              -0.058036
+            ],
+            "pass_k_a": 0.303571,
+            "pass_k_b": 0.071429,
+            "delta_pass_k": -0.232143,
+            "pass_k_perm_p": 0.00095,
+            "pass_k_ci95": [
+              -0.357143,
+              -0.107143
+            ],
+            "mcnemar": {
+              "n_problems": 56,
+              "rescues": 1,
+              "regressions": 14,
+              "net": -13,
+              "mcnemar_p": 0.000977
+            }
+          }
+        }
+      },
+      "band_0_4": {
+        "overall": {
+          "n_problems": 130,
+          "k_a": 4.0,
+          "k_b": 4.0,
+          "avg_a": 0.196154,
+          "avg_b": 0.169231,
+          "delta_avg": -0.026923,
+          "perm_p": 0.128294,
+          "ci95": [
+            -0.059615,
+            0.003846
+          ],
+          "pass_k_a": 0.430769,
+          "pass_k_b": 0.423077,
+          "delta_pass_k": -0.007692,
+          "pass_k_perm_p": 1.0,
+          "pass_k_ci95": [
+            -0.084615,
+            0.069231
+          ],
+          "mcnemar": {
+            "n_problems": 130,
+            "rescues": 12,
+            "regressions": 13,
+            "net": -1,
+            "mcnemar_p": 1.0
+          }
+        },
+        "by_source": {
+          "JSON-ToolCall": {
+            "n_problems": 24,
+            "k_a": 4.0,
+            "k_b": 4.0,
+            "avg_a": 0.09375,
+            "avg_b": 0.072917,
+            "delta_avg": -0.020833,
+            "perm_p": 0.728014,
+            "ci95": [
+              -0.083333,
+              0.03125
+            ],
+            "pass_k_a": 0.333333,
+            "pass_k_b": 0.291667,
+            "delta_pass_k": -0.041667,
+            "pass_k_perm_p": 1.0,
+            "pass_k_ci95": [
+              -0.25,
+              0.166667
+            ],
+            "mcnemar": {
+              "n_problems": 24,
+              "rescues": 3,
+              "regressions": 4,
+              "net": -1,
+              "mcnemar_p": 1.0
+            }
+          },
+          "MATH-500": {
+            "n_problems": 50,
+            "k_a": 4.0,
+            "k_b": 4.0,
+            "avg_a": 0.325,
+            "avg_b": 0.315,
+            "delta_avg": -0.01,
+            "perm_p": 0.870256,
+            "ci95": [
+              -0.07,
+              0.045
+            ],
+            "pass_k_a": 0.62,
+            "pass_k_b": 0.68,
+            "delta_pass_k": 0.06,
+            "pass_k_perm_p": 0.370681,
+            "pass_k_ci95": [
+              -0.02,
+              0.14
+            ],
+            "mcnemar": {
+              "n_problems": 50,
+              "rescues": 4,
+              "regressions": 1,
+              "net": 3,
+              "mcnemar_p": 0.375
+            }
+          },
+          "UGPhysics-QM": {
+            "n_problems": 56,
+            "k_a": 4.0,
+            "k_b": 4.0,
+            "avg_a": 0.125,
+            "avg_b": 0.080357,
+            "delta_avg": -0.044643,
+            "perm_p": 0.086396,
+            "ci95": [
+              -0.09375,
+              0.0
+            ],
+            "pass_k_a": 0.303571,
+            "pass_k_b": 0.25,
+            "delta_pass_k": -0.053571,
+            "pass_k_perm_p": 0.577771,
+            "pass_k_ci95": [
+              -0.178571,
+              0.071429
+            ],
+            "mcnemar": {
+              "n_problems": 56,
+              "rescues": 5,
+              "regressions": 8,
+              "net": -3,
+              "mcnemar_p": 0.581055
+            }
+          }
+        }
+      },
+      "band_4_16": {
+        "overall": {
+          "n_problems": 130,
+          "k_a": 4.0,
+          "k_b": 4.0,
+          "avg_a": 0.196154,
+          "avg_b": 0.040385,
+          "delta_avg": -0.155769,
+          "perm_p": 5e-05,
+          "ci95": [
+            -0.196154,
+            -0.117308
+          ],
+          "pass_k_a": 0.430769,
+          "pass_k_b": 0.146154,
+          "delta_pass_k": -0.284615,
+          "pass_k_perm_p": 5e-05,
+          "pass_k_ci95": [
+            -0.369231,
+            -0.207692
+          ],
+          "mcnemar": {
+            "n_problems": 130,
+            "rescues": 2,
+            "regressions": 39,
+            "net": -37,
+            "mcnemar_p": 0.0
+          }
+        },
+        "by_source": {
+          "JSON-ToolCall": {
+            "n_problems": 24,
+            "k_a": 4.0,
+            "k_b": 4.0,
+            "avg_a": 0.09375,
+            "avg_b": 0.03125,
+            "delta_avg": -0.0625,
+            "perm_p": 0.144843,
+            "ci95": [
+              -0.125,
+              0.0
+            ],
+            "pass_k_a": 0.333333,
+            "pass_k_b": 0.125,
+            "delta_pass_k": -0.208333,
+            "pass_k_perm_p": 0.179191,
+            "pass_k_ci95": [
+              -0.458333,
+              0.0
+            ],
+            "mcnemar": {
+              "n_problems": 24,
+              "rescues": 2,
+              "regressions": 7,
+              "net": -5,
+              "mcnemar_p": 0.179688
+            }
+          },
+          "MATH-500": {
+            "n_problems": 50,
+            "k_a": 4.0,
+            "k_b": 4.0,
+            "avg_a": 0.325,
+            "avg_b": 0.065,
+            "delta_avg": -0.26,
+            "perm_p": 5e-05,
+            "ci95": [
+              -0.335,
+              -0.19
+            ],
+            "pass_k_a": 0.62,
+            "pass_k_b": 0.22,
+            "delta_pass_k": -0.4,
+            "pass_k_perm_p": 5e-05,
+            "pass_k_ci95": [
+              -0.54,
+              -0.26
+            ],
+            "mcnemar": {
+              "n_problems": 50,
+              "rescues": 0,
+              "regressions": 20,
+              "net": -20,
+              "mcnemar_p": 2e-06
+            }
+          },
+          "UGPhysics-QM": {
+            "n_problems": 56,
+            "k_a": 4.0,
+            "k_b": 4.0,
+            "avg_a": 0.125,
+            "avg_b": 0.022321,
+            "delta_avg": -0.102679,
+            "perm_p": 5e-05,
+            "ci95": [
+              -0.147433,
+              -0.058036
+            ],
+            "pass_k_a": 0.303571,
+            "pass_k_b": 0.089286,
+            "delta_pass_k": -0.214286,
+            "pass_k_perm_p": 0.0004,
+            "pass_k_ci95": [
+              -0.321429,
+              -0.107143
+            ],
+            "mcnemar": {
+              "n_problems": 56,
+              "rescues": 0,
+              "regressions": 12,
+              "net": -12,
+              "mcnemar_p": 0.000488
+            }
+          }
+        }
+      },
+      "band_16_32": {
+        "overall": {
+          "n_problems": 130,
+          "k_a": 4.0,
+          "k_b": 4.0,
+          "avg_a": 0.196154,
+          "avg_b": 0.038462,
+          "delta_avg": -0.157692,
+          "perm_p": 5e-05,
+          "ci95": [
+            -0.2,
+            -0.117308
+          ],
+          "pass_k_a": 0.430769,
+          "pass_k_b": 0.146154,
+          "delta_pass_k": -0.284615,
+          "pass_k_perm_p": 5e-05,
+          "pass_k_ci95": [
+            -0.369231,
+            -0.2
+          ],
+          "mcnemar": {
+            "n_problems": 130,
+            "rescues": 3,
+            "regressions": 40,
+            "net": -37,
+            "mcnemar_p": 0.0
+          }
+        },
+        "by_source": {
+          "JSON-ToolCall": {
+            "n_problems": 24,
+            "k_a": 4.0,
+            "k_b": 4.0,
+            "avg_a": 0.09375,
+            "avg_b": 0.03125,
+            "delta_avg": -0.0625,
+            "perm_p": 0.147093,
+            "ci95": [
+              -0.135417,
+              0.0
+            ],
+            "pass_k_a": 0.333333,
+            "pass_k_b": 0.125,
+            "delta_pass_k": -0.208333,
+            "pass_k_perm_p": 0.180191,
+            "pass_k_ci95": [
+              -0.458333,
+              0.041667
+            ],
+            "mcnemar": {
+              "n_problems": 24,
+              "rescues": 2,
+              "regressions": 7,
+              "net": -5,
+              "mcnemar_p": 0.179688
+            }
+          },
+          "MATH-500": {
+            "n_problems": 50,
+            "k_a": 4.0,
+            "k_b": 4.0,
+            "avg_a": 0.325,
+            "avg_b": 0.055,
+            "delta_avg": -0.27,
+            "perm_p": 5e-05,
+            "ci95": [
+              -0.35,
+              -0.195
+            ],
+            "pass_k_a": 0.62,
+            "pass_k_b": 0.2,
+            "delta_pass_k": -0.42,
+            "pass_k_perm_p": 5e-05,
+            "pass_k_ci95": [
+              -0.56,
+              -0.28
+            ],
+            "mcnemar": {
+              "n_problems": 50,
+              "rescues": 0,
+              "regressions": 21,
+              "net": -21,
+              "mcnemar_p": 1e-06
+            }
+          },
+          "UGPhysics-QM": {
+            "n_problems": 56,
+            "k_a": 4.0,
+            "k_b": 4.0,
+            "avg_a": 0.125,
+            "avg_b": 0.026786,
+            "delta_avg": -0.098214,
+            "perm_p": 0.00025,
+            "ci95": [
+              -0.147321,
+              -0.053571
+            ],
+            "pass_k_a": 0.303571,
+            "pass_k_b": 0.107143,
+            "delta_pass_k": -0.196429,
+            "pass_k_perm_p": 0.0042,
+            "pass_k_ci95": [
+              -0.303571,
+              -0.089286
+            ],
+            "mcnemar": {
+              "n_problems": 56,
+              "rescues": 1,
+              "regressions": 12,
+              "net": -11,
+              "mcnemar_p": 0.003418
+            }
+          }
+        }
+      },
+      "band_32_64": {
+        "overall": {
+          "n_problems": 130,
+          "k_a": 4.0,
+          "k_b": 4.0,
+          "avg_a": 0.196154,
+          "avg_b": 0.042308,
+          "delta_avg": -0.153846,
+          "perm_p": 5e-05,
+          "ci95": [
+            -0.196154,
+            -0.113462
+          ],
+          "pass_k_a": 0.430769,
+          "pass_k_b": 0.161538,
+          "delta_pass_k": -0.269231,
+          "pass_k_perm_p": 5e-05,
+          "pass_k_ci95": [
+            -0.353846,
+            -0.176923
+          ],
+          "mcnemar": {
+            "n_problems": 130,
+            "rescues": 4,
+            "regressions": 39,
+            "net": -35,
+            "mcnemar_p": 0.0
+          }
+        },
+        "by_source": {
+          "JSON-ToolCall": {
+            "n_problems": 24,
+            "k_a": 4.0,
+            "k_b": 4.0,
+            "avg_a": 0.09375,
+            "avg_b": 0.041667,
+            "delta_avg": -0.052083,
+            "perm_p": 0.232688,
+            "ci95": [
+              -0.125,
+              0.010417
+            ],
+            "pass_k_a": 0.333333,
+            "pass_k_b": 0.166667,
+            "delta_pass_k": -0.166667,
+            "pass_k_perm_p": 0.284286,
+            "pass_k_ci95": [
+              -0.375,
+              0.041667
+            ],
+            "mcnemar": {
+              "n_problems": 24,
+              "rescues": 2,
+              "regressions": 6,
+              "net": -4,
+              "mcnemar_p": 0.289062
+            }
+          },
+          "MATH-500": {
+            "n_problems": 50,
+            "k_a": 4.0,
+            "k_b": 4.0,
+            "avg_a": 0.325,
+            "avg_b": 0.05,
+            "delta_avg": -0.275,
+            "perm_p": 5e-05,
+            "ci95": [
+              -0.355,
+              -0.2
+            ],
+            "pass_k_a": 0.62,
+            "pass_k_b": 0.18,
+            "delta_pass_k": -0.44,
+            "pass_k_perm_p": 5e-05,
+            "pass_k_ci95": [
+              -0.58,
+              -0.3
+            ],
+            "mcnemar": {
+              "n_problems": 50,
+              "rescues": 0,
+              "regressions": 22,
+              "net": -22,
+              "mcnemar_p": 0.0
+            }
+          },
+          "UGPhysics-QM": {
+            "n_problems": 56,
+            "k_a": 4.0,
+            "k_b": 4.0,
+            "avg_a": 0.125,
+            "avg_b": 0.035714,
+            "delta_avg": -0.089286,
+            "perm_p": 0.00095,
+            "ci95": [
+              -0.142857,
+              -0.040179
+            ],
+            "pass_k_a": 0.303571,
+            "pass_k_b": 0.142857,
+            "delta_pass_k": -0.160714,
+            "pass_k_perm_p": 0.021999,
+            "pass_k_ci95": [
+              -0.285714,
+              -0.053571
+            ],
+            "mcnemar": {
+              "n_problems": 56,
+              "rescues": 2,
+              "regressions": 11,
+              "net": -9,
+              "mcnemar_p": 0.022461
+            }
+          }
+        }
+      },
+      "top_16": {
+        "overall": {
+          "n_problems": 130,
+          "k_a": 4.0,
+          "k_b": 4.0,
+          "avg_a": 0.196154,
+          "avg_b": 0.175,
+          "delta_avg": -0.021154,
+          "perm_p": 0.166492,
+          "ci95": [
+            -0.048077,
+            0.005769
+          ],
+          "pass_k_a": 0.430769,
+          "pass_k_b": 0.384615,
+          "delta_pass_k": -0.046154,
+          "pass_k_perm_p": 0.266637,
+          "pass_k_ci95": [
+            -0.115385,
+            0.023077
+          ],
+          "mcnemar": {
+            "n_problems": 130,
+            "rescues": 7,
+            "regressions": 13,
+            "net": -6,
+            "mcnemar_p": 0.263176
+          }
+        },
+        "by_source": {
+          "JSON-ToolCall": {
+            "n_problems": 24,
+            "k_a": 4.0,
+            "k_b": 4.0,
+            "avg_a": 0.09375,
+            "avg_b": 0.052083,
+            "delta_avg": -0.041667,
+            "perm_p": 0.223439,
+            "ci95": [
+              -0.09375,
+              0.0
+            ],
+            "pass_k_a": 0.333333,
+            "pass_k_b": 0.208333,
+            "delta_pass_k": -0.125,
+            "pass_k_perm_p": 0.373831,
+            "pass_k_ci95": [
+              -0.333333,
+              0.041667
+            ],
+            "mcnemar": {
+              "n_problems": 24,
+              "rescues": 1,
+              "regressions": 4,
+              "net": -3,
+              "mcnemar_p": 0.375
+            }
+          },
+          "MATH-500": {
+            "n_problems": 50,
+            "k_a": 4.0,
+            "k_b": 4.0,
+            "avg_a": 0.325,
+            "avg_b": 0.33,
+            "delta_avg": 0.005,
+            "perm_p": 1.0,
+            "ci95": [
+              -0.04,
+              0.05
+            ],
+            "pass_k_a": 0.62,
+            "pass_k_b": 0.64,
+            "delta_pass_k": 0.02,
+            "pass_k_perm_p": 1.0,
+            "pass_k_ci95": [
+              -0.04,
+              0.08
+            ],
+            "mcnemar": {
+              "n_problems": 50,
+              "rescues": 2,
+              "regressions": 1,
+              "net": 1,
+              "mcnemar_p": 1.0
+            }
+          },
+          "UGPhysics-QM": {
+            "n_problems": 56,
+            "k_a": 4.0,
+            "k_b": 4.0,
+            "avg_a": 0.125,
+            "avg_b": 0.089286,
+            "delta_avg": -0.035714,
+            "perm_p": 0.154492,
+            "ci95": [
+              -0.075893,
+              0.004464
+            ],
+            "pass_k_a": 0.303571,
+            "pass_k_b": 0.232143,
+            "delta_pass_k": -0.071429,
+            "pass_k_perm_p": 0.387481,
+            "pass_k_ci95": [
+              -0.196429,
+              0.053571
+            ],
+            "mcnemar": {
+              "n_problems": 56,
+              "rescues": 4,
+              "regressions": 8,
+              "net": -4,
+              "mcnemar_p": 0.387695
+            }
+          }
+        }
+      },
+      "randctrl_r16_s3407": {
+        "overall": {
+          "n_problems": 130,
+          "k_a": 4.0,
+          "k_b": 4.0,
+          "avg_a": 0.196154,
+          "avg_b": 0.038462,
+          "delta_avg": -0.157692,
+          "perm_p": 5e-05,
+          "ci95": [
+            -0.200048,
+            -0.117308
+          ],
+          "pass_k_a": 0.430769,
+          "pass_k_b": 0.138462,
+          "delta_pass_k": -0.292308,
+          "pass_k_perm_p": 5e-05,
+          "pass_k_ci95": [
+            -0.384615,
+            -0.2
+          ],
+          "mcnemar": {
+            "n_problems": 130,
+            "rescues": 4,
+            "regressions": 42,
+            "net": -38,
+            "mcnemar_p": 0.0
+          }
+        },
+        "by_source": {
+          "JSON-ToolCall": {
+            "n_problems": 24,
+            "k_a": 4.0,
+            "k_b": 4.0,
+            "avg_a": 0.09375,
+            "avg_b": 0.03125,
+            "delta_avg": -0.0625,
+            "perm_p": 0.147543,
+            "ci95": [
+              -0.125,
+              0.0
+            ],
+            "pass_k_a": 0.333333,
+            "pass_k_b": 0.125,
+            "delta_pass_k": -0.208333,
+            "pass_k_perm_p": 0.177741,
+            "pass_k_ci95": [
+              -0.458333,
+              0.041667
+            ],
+            "mcnemar": {
+              "n_problems": 24,
+              "rescues": 2,
+              "regressions": 7,
+              "net": -5,
+              "mcnemar_p": 0.179688
+            }
+          },
+          "MATH-500": {
+            "n_problems": 50,
+            "k_a": 4.0,
+            "k_b": 4.0,
+            "avg_a": 0.325,
+            "avg_b": 0.05,
+            "delta_avg": -0.275,
+            "perm_p": 5e-05,
+            "ci95": [
+              -0.35,
+              -0.204875
+            ],
+            "pass_k_a": 0.62,
+            "pass_k_b": 0.18,
+            "delta_pass_k": -0.44,
+            "pass_k_perm_p": 5e-05,
+            "pass_k_ci95": [
+              -0.58,
+              -0.3
+            ],
+            "mcnemar": {
+              "n_problems": 50,
+              "rescues": 0,
+              "regressions": 22,
+              "net": -22,
+              "mcnemar_p": 0.0
+            }
+          },
+          "UGPhysics-QM": {
+            "n_problems": 56,
+            "k_a": 4.0,
+            "k_b": 4.0,
+            "avg_a": 0.125,
+            "avg_b": 0.03125,
+            "delta_avg": -0.09375,
+            "perm_p": 0.00105,
+            "ci95": [
+              -0.147321,
+              -0.044643
+            ],
+            "pass_k_a": 0.303571,
+            "pass_k_b": 0.107143,
+            "delta_pass_k": -0.196429,
+            "pass_k_perm_p": 0.0061,
+            "pass_k_ci95": [
+              -0.321429,
+              -0.071429
+            ],
+            "mcnemar": {
+              "n_problems": 56,
+              "rescues": 2,
+              "regressions": 13,
+              "net": -11,
+              "mcnemar_p": 0.007385
+            }
+          }
+        }
+      },
+      "randctrl_r16_s42": {
+        "overall": {
+          "n_problems": 130,
+          "k_a": 4.0,
+          "k_b": 4.0,
+          "avg_a": 0.196154,
+          "avg_b": 0.030769,
+          "delta_avg": -0.165385,
+          "perm_p": 5e-05,
+          "ci95": [
+            -0.207692,
+            -0.126923
+          ],
+          "pass_k_a": 0.430769,
+          "pass_k_b": 0.123077,
+          "delta_pass_k": -0.307692,
+          "pass_k_perm_p": 5e-05,
+          "pass_k_ci95": [
+            -0.392308,
+            -0.223077
+          ],
+          "mcnemar": {
+            "n_problems": 130,
+            "rescues": 2,
+            "regressions": 42,
+            "net": -40,
+            "mcnemar_p": 0.0
+          }
+        },
+        "by_source": {
+          "JSON-ToolCall": {
+            "n_problems": 24,
+            "k_a": 4.0,
+            "k_b": 4.0,
+            "avg_a": 0.09375,
+            "avg_b": 0.041667,
+            "delta_avg": -0.052083,
+            "perm_p": 0.182041,
+            "ci95": [
+              -0.114583,
+              0.010417
+            ],
+            "pass_k_a": 0.333333,
+            "pass_k_b": 0.166667,
+            "delta_pass_k": -0.166667,
+            "pass_k_perm_p": 0.284636,
+            "pass_k_ci95": [
+              -0.375,
+              0.041667
+            ],
+            "mcnemar": {
+              "n_problems": 24,
+              "rescues": 2,
+              "regressions": 6,
+              "net": -4,
+              "mcnemar_p": 0.289062
+            }
+          },
+          "MATH-500": {
+            "n_problems": 50,
+            "k_a": 4.0,
+            "k_b": 4.0,
+            "avg_a": 0.325,
+            "avg_b": 0.045,
+            "delta_avg": -0.28,
+            "perm_p": 5e-05,
+            "ci95": [
+              -0.355,
+              -0.205
+            ],
+            "pass_k_a": 0.62,
+            "pass_k_b": 0.18,
+            "delta_pass_k": -0.44,
+            "pass_k_perm_p": 5e-05,
+            "pass_k_ci95": [
+              -0.58,
+              -0.3
+            ],
+            "mcnemar": {
+              "n_problems": 50,
+              "rescues": 0,
+              "regressions": 22,
+              "net": -22,
+              "mcnemar_p": 0.0
+            }
+          },
+          "UGPhysics-QM": {
+            "n_problems": 56,
+            "k_a": 4.0,
+            "k_b": 4.0,
+            "avg_a": 0.125,
+            "avg_b": 0.013393,
+            "delta_avg": -0.111607,
+            "perm_p": 0.00015,
+            "ci95": [
+              -0.169643,
+              -0.0625
+            ],
+            "pass_k_a": 0.303571,
+            "pass_k_b": 0.053571,
+            "delta_pass_k": -0.25,
+            "pass_k_perm_p": 5e-05,
+            "pass_k_ci95": [
+              -0.357143,
+              -0.142857
+            ],
+            "mcnemar": {
+              "n_problems": 56,
+              "rescues": 0,
+              "regressions": 14,
+              "net": -14,
+              "mcnemar_p": 0.000122
+            }
+          }
+        }
+      },
+      "randctrl_r16_s1337": {
+        "overall": {
+          "n_problems": 130,
+          "k_a": 4.0,
+          "k_b": 4.0,
+          "avg_a": 0.196154,
+          "avg_b": 0.028846,
+          "delta_avg": -0.167308,
+          "perm_p": 5e-05,
+          "ci95": [
+            -0.21351,
+            -0.123077
+          ],
+          "pass_k_a": 0.430769,
+          "pass_k_b": 0.115385,
+          "delta_pass_k": -0.315385,
+          "pass_k_perm_p": 5e-05,
+          "pass_k_ci95": [
+            -0.407692,
+            -0.215385
+          ],
+          "mcnemar": {
+            "n_problems": 130,
+            "rescues": 6,
+            "regressions": 47,
+            "net": -41,
+            "mcnemar_p": 0.0
+          }
+        },
+        "by_source": {
+          "JSON-ToolCall": {
+            "n_problems": 24,
+            "k_a": 4.0,
+            "k_b": 4.0,
+            "avg_a": 0.09375,
+            "avg_b": 0.041667,
+            "delta_avg": -0.052083,
+            "perm_p": 0.274536,
+            "ci95": [
+              -0.125,
+              0.020833
+            ],
+            "pass_k_a": 0.333333,
+            "pass_k_b": 0.166667,
+            "delta_pass_k": -0.166667,
+            "pass_k_perm_p": 0.338833,
+            "pass_k_ci95": [
+              -0.416667,
+              0.083333
+            ],
+            "mcnemar": {
+              "n_problems": 24,
+              "rescues": 3,
+              "regressions": 7,
+              "net": -4,
+              "mcnemar_p": 0.34375
+            }
+          },
+          "MATH-500": {
+            "n_problems": 50,
+            "k_a": 4.0,
+            "k_b": 4.0,
+            "avg_a": 0.325,
+            "avg_b": 0.03,
+            "delta_avg": -0.295,
+            "perm_p": 5e-05,
+            "ci95": [
+              -0.375,
+              -0.215
+            ],
+            "pass_k_a": 0.62,
+            "pass_k_b": 0.12,
+            "delta_pass_k": -0.5,
+            "pass_k_perm_p": 5e-05,
+            "pass_k_ci95": [
+              -0.64,
+              -0.36
+            ],
+            "mcnemar": {
+              "n_problems": 50,
+              "rescues": 0,
+              "regressions": 25,
+              "net": -25,
+              "mcnemar_p": 0.0
+            }
+          },
+          "UGPhysics-QM": {
+            "n_problems": 56,
+            "k_a": 4.0,
+            "k_b": 4.0,
+            "avg_a": 0.125,
+            "avg_b": 0.022321,
+            "delta_avg": -0.102679,
+            "perm_p": 0.00095,
+            "ci95": [
+              -0.160826,
+              -0.044643
+            ],
+            "pass_k_a": 0.303571,
+            "pass_k_b": 0.089286,
+            "delta_pass_k": -0.214286,
+            "pass_k_perm_p": 0.0078,
+            "pass_k_ci95": [
+              -0.357143,
+              -0.071429
+            ],
+            "mcnemar": {
+              "n_problems": 56,
+              "rescues": 3,
+              "regressions": 15,
+              "net": -12,
+              "mcnemar_p": 0.007538
+            }
+          }
+        }
+      },
+      "base_fp32": {
+        "overall": {
+          "n_problems": 130,
+          "k_a": 4.0,
+          "k_b": 4.0,
+          "avg_a": 0.196154,
+          "avg_b": 0.032692,
+          "delta_avg": -0.163462,
+          "perm_p": 5e-05,
+          "ci95": [
+            -0.207692,
+            -0.123077
+          ],
+          "pass_k_a": 0.430769,
+          "pass_k_b": 0.130769,
+          "delta_pass_k": -0.3,
+          "pass_k_perm_p": 5e-05,
+          "pass_k_ci95": [
+            -0.384615,
+            -0.215385
+          ],
+          "mcnemar": {
+            "n_problems": 130,
+            "rescues": 3,
+            "regressions": 42,
+            "net": -39,
+            "mcnemar_p": 0.0
+          }
+        },
+        "by_source": {
+          "JSON-ToolCall": {
+            "n_problems": 24,
+            "k_a": 4.0,
+            "k_b": 4.0,
+            "avg_a": 0.09375,
+            "avg_b": 0.03125,
+            "delta_avg": -0.0625,
+            "perm_p": 0.147443,
+            "ci95": [
+              -0.125,
+              0.0
+            ],
+            "pass_k_a": 0.333333,
+            "pass_k_b": 0.125,
+            "delta_pass_k": -0.208333,
+            "pass_k_perm_p": 0.182541,
+            "pass_k_ci95": [
+              -0.458333,
+              0.001042
+            ],
+            "mcnemar": {
+              "n_problems": 24,
+              "rescues": 2,
+              "regressions": 7,
+              "net": -5,
+              "mcnemar_p": 0.179688
+            }
+          },
+          "MATH-500": {
+            "n_problems": 50,
+            "k_a": 4.0,
+            "k_b": 4.0,
+            "avg_a": 0.325,
+            "avg_b": 0.05,
+            "delta_avg": -0.275,
+            "perm_p": 5e-05,
+            "ci95": [
+              -0.355,
+              -0.2
+            ],
+            "pass_k_a": 0.62,
+            "pass_k_b": 0.2,
+            "delta_pass_k": -0.42,
+            "pass_k_perm_p": 5e-05,
+            "pass_k_ci95": [
+              -0.56,
+              -0.28
+            ],
+            "mcnemar": {
+              "n_problems": 50,
+              "rescues": 0,
+              "regressions": 21,
+              "net": -21,
+              "mcnemar_p": 1e-06
+            }
+          },
+          "UGPhysics-QM": {
+            "n_problems": 56,
+            "k_a": 4.0,
+            "k_b": 4.0,
+            "avg_a": 0.125,
+            "avg_b": 0.017857,
+            "delta_avg": -0.107143,
+            "perm_p": 0.0004,
+            "ci95": [
+              -0.160714,
+              -0.058036
+            ],
+            "pass_k_a": 0.303571,
+            "pass_k_b": 0.071429,
+            "delta_pass_k": -0.232143,
+            "pass_k_perm_p": 0.0014,
+            "pass_k_ci95": [
+              -0.357143,
+              -0.107143
+            ],
+            "mcnemar": {
+              "n_problems": 56,
+              "rescues": 1,
+              "regressions": 14,
+              "net": -13,
+              "mcnemar_p": 0.000977
+            }
+          }
+        }
+      },
+      "drop_top_16": {
+        "overall": {
+          "n_problems": 130,
+          "k_a": 4.0,
+          "k_b": 4.0,
+          "avg_a": 0.196154,
+          "avg_b": 0.053846,
+          "delta_avg": -0.142308,
+          "perm_p": 5e-05,
+          "ci95": [
+            -0.182692,
+            -0.103846
+          ],
+          "pass_k_a": 0.430769,
+          "pass_k_b": 0.184615,
+          "delta_pass_k": -0.246154,
+          "pass_k_perm_p": 5e-05,
+          "pass_k_ci95": [
+            -0.330769,
+            -0.161538
+          ],
+          "mcnemar": {
+            "n_problems": 130,
+            "rescues": 4,
+            "regressions": 36,
+            "net": -32,
+            "mcnemar_p": 0.0
+          }
+        },
+        "by_source": {
+          "JSON-ToolCall": {
+            "n_problems": 24,
+            "k_a": 4.0,
+            "k_b": 4.0,
+            "avg_a": 0.09375,
+            "avg_b": 0.03125,
+            "delta_avg": -0.0625,
+            "perm_p": 0.150642,
+            "ci95": [
+              -0.125,
+              0.0
+            ],
+            "pass_k_a": 0.333333,
+            "pass_k_b": 0.125,
+            "delta_pass_k": -0.208333,
+            "pass_k_perm_p": 0.183241,
+            "pass_k_ci95": [
+              -0.458333,
+              0.041667
+            ],
+            "mcnemar": {
+              "n_problems": 24,
+              "rescues": 2,
+              "regressions": 7,
+              "net": -5,
+              "mcnemar_p": 0.179688
+            }
+          },
+          "MATH-500": {
+            "n_problems": 50,
+            "k_a": 4.0,
+            "k_b": 4.0,
+            "avg_a": 0.325,
+            "avg_b": 0.085,
+            "delta_avg": -0.24,
+            "perm_p": 5e-05,
+            "ci95": [
+              -0.315,
+              -0.165
+            ],
+            "pass_k_a": 0.62,
+            "pass_k_b": 0.28,
+            "delta_pass_k": -0.34,
+            "pass_k_perm_p": 0.0002,
+            "pass_k_ci95": [
+              -0.48,
+              -0.2
+            ],
+            "mcnemar": {
+              "n_problems": 50,
+              "rescues": 1,
+              "regressions": 18,
+              "net": -17,
+              "mcnemar_p": 7.6e-05
+            }
+          },
+          "UGPhysics-QM": {
+            "n_problems": 56,
+            "k_a": 4.0,
+            "k_b": 4.0,
+            "avg_a": 0.125,
+            "avg_b": 0.035714,
+            "delta_avg": -0.089286,
+            "perm_p": 0.0006,
+            "ci95": [
+              -0.138393,
+              -0.044643
+            ],
+            "pass_k_a": 0.303571,
+            "pass_k_b": 0.125,
+            "delta_pass_k": -0.178571,
+            "pass_k_perm_p": 0.00585,
+            "pass_k_ci95": [
+              -0.285714,
+              -0.071429
+            ],
+            "mcnemar": {
+              "n_problems": 56,
+              "rescues": 1,
+              "regressions": 11,
+              "net": -10,
+              "mcnemar_p": 0.006348
+            }
+          }
+        }
+      }
+    },
+    "vs_top_16": {
+      "base": {
+        "overall": {
+          "n_problems": 130,
+          "k_a": 4.0,
+          "k_b": 4.0,
+          "avg_a": 0.175,
+          "avg_b": 0.026923,
+          "delta_avg": -0.148077,
+          "perm_p": 5e-05,
+          "ci95": [
+            -0.190385,
+            -0.107692
+          ],
+          "pass_k_a": 0.384615,
+          "pass_k_b": 0.107692,
+          "delta_pass_k": -0.276923,
+          "pass_k_perm_p": 5e-05,
+          "pass_k_ci95": [
+            -0.361538,
+            -0.2
+          ],
+          "mcnemar": {
+            "n_problems": 130,
+            "rescues": 2,
+            "regressions": 38,
+            "net": -36,
+            "mcnemar_p": 0.0
+          }
+        },
+        "by_source": {
+          "JSON-ToolCall": {
+            "n_problems": 24,
+            "k_a": 4.0,
+            "k_b": 4.0,
+            "avg_a": 0.052083,
+            "avg_b": 0.03125,
+            "delta_avg": -0.020833,
+            "perm_p": 0.623919,
+            "ci95": [
+              -0.0625,
+              0.020833
+            ],
+            "pass_k_a": 0.208333,
+            "pass_k_b": 0.125,
+            "delta_pass_k": -0.083333,
+            "pass_k_perm_p": 0.621519,
+            "pass_k_ci95": [
+              -0.25,
+              0.083333
+            ],
+            "mcnemar": {
+              "n_problems": 24,
+              "rescues": 1,
+              "regressions": 3,
+              "net": -2,
+              "mcnemar_p": 0.625
+            }
+          },
+          "MATH-500": {
+            "n_problems": 50,
+            "k_a": 4.0,
+            "k_b": 4.0,
+            "avg_a": 0.33,
+            "avg_b": 0.035,
+            "delta_avg": -0.295,
+            "perm_p": 5e-05,
+            "ci95": [
+              -0.375,
+              -0.22
+            ],
+            "pass_k_a": 0.64,
+            "pass_k_b": 0.14,
+            "delta_pass_k": -0.5,
+            "pass_k_perm_p": 5e-05,
+            "pass_k_ci95": [
+              -0.64,
+              -0.36
+            ],
+            "mcnemar": {
+              "n_problems": 50,
+              "rescues": 0,
+              "regressions": 25,
+              "net": -25,
+              "mcnemar_p": 0.0
+            }
+          },
+          "UGPhysics-QM": {
+            "n_problems": 56,
+            "k_a": 4.0,
+            "k_b": 4.0,
+            "avg_a": 0.089286,
+            "avg_b": 0.017857,
+            "delta_avg": -0.071429,
+            "perm_p": 0.00255,
+            "ci95": [
+              -0.116071,
+              -0.03125
+            ],
+            "pass_k_a": 0.232143,
+            "pass_k_b": 0.071429,
+            "delta_pass_k": -0.160714,
+            "pass_k_perm_p": 0.011399,
+            "pass_k_ci95": [
+              -0.267857,
+              -0.053571
+            ],
+            "mcnemar": {
+              "n_problems": 56,
+              "rescues": 1,
+              "regressions": 10,
+              "net": -9,
+              "mcnemar_p": 0.011719
+            }
+          }
+        }
+      },
+      "band_0_4": {
+        "overall": {
+          "n_problems": 130,
+          "k_a": 4.0,
+          "k_b": 4.0,
+          "avg_a": 0.175,
+          "avg_b": 0.169231,
+          "delta_avg": -0.005769,
+          "perm_p": 0.770411,
+          "ci95": [
+            -0.030769,
+            0.019231
+          ],
+          "pass_k_a": 0.384615,
+          "pass_k_b": 0.423077,
+          "delta_pass_k": 0.038462,
+          "pass_k_perm_p": 0.328834,
+          "pass_k_ci95": [
+            -0.023077,
+            0.1
+          ],
+          "mcnemar": {
+            "n_problems": 130,
+            "rescues": 11,
+            "regressions": 6,
+            "net": 5,
+            "mcnemar_p": 0.332306
+          }
+        },
+        "by_source": {
+          "JSON-ToolCall": {
+            "n_problems": 24,
+            "k_a": 4.0,
+            "k_b": 4.0,
+            "avg_a": 0.052083,
+            "avg_b": 0.072917,
+            "delta_avg": 0.020833,
+            "perm_p": 0.504775,
+            "ci95": [
+              0.0,
+              0.052083
+            ],
+            "pass_k_a": 0.208333,
+            "pass_k_b": 0.291667,
+            "delta_pass_k": 0.083333,
+            "pass_k_perm_p": 0.505775,
+            "pass_k_ci95": [
+              0.0,
+              0.208333
+            ],
+            "mcnemar": {
+              "n_problems": 24,
+              "rescues": 2,
+              "regressions": 0,
+              "net": 2,
+              "mcnemar_p": 0.5
+            }
+          },
+          "MATH-500": {
+            "n_problems": 50,
+            "k_a": 4.0,
+            "k_b": 4.0,
+            "avg_a": 0.33,
+            "avg_b": 0.315,
+            "delta_avg": -0.015,
+            "perm_p": 0.693815,
+            "ci95": [
+              -0.065,
+              0.035
+            ],
+            "pass_k_a": 0.64,
+            "pass_k_b": 0.68,
+            "delta_pass_k": 0.04,
+            "pass_k_perm_p": 0.686766,
+            "pass_k_ci95": [
+              -0.04,
+              0.14
+            ],
+            "mcnemar": {
+              "n_problems": 50,
+              "rescues": 4,
+              "regressions": 2,
+              "net": 2,
+              "mcnemar_p": 0.6875
+            }
+          },
+          "UGPhysics-QM": {
+            "n_problems": 56,
+            "k_a": 4.0,
+            "k_b": 4.0,
+            "avg_a": 0.089286,
+            "avg_b": 0.080357,
+            "delta_avg": -0.008929,
+            "perm_p": 0.816759,
+            "ci95": [
+              -0.049107,
+              0.026786
+            ],
+            "pass_k_a": 0.232143,
+            "pass_k_b": 0.25,
+            "delta_pass_k": 0.017857,
+            "pass_k_perm_p": 1.0,
+            "pass_k_ci95": [
+              -0.089286,
+              0.125
+            ],
+            "mcnemar": {
+              "n_problems": 56,
+              "rescues": 5,
+              "regressions": 4,
+              "net": 1,
+              "mcnemar_p": 1.0
+            }
+          }
+        }
+      },
+      "band_4_16": {
+        "overall": {
+          "n_problems": 130,
+          "k_a": 4.0,
+          "k_b": 4.0,
+          "avg_a": 0.175,
+          "avg_b": 0.040385,
+          "delta_avg": -0.134615,
+          "perm_p": 5e-05,
+          "ci95": [
+            -0.173077,
+            -0.1
+          ],
+          "pass_k_a": 0.384615,
+          "pass_k_b": 0.146154,
+          "delta_pass_k": -0.238462,
+          "pass_k_perm_p": 5e-05,
+          "pass_k_ci95": [
+            -0.315385,
+            -0.169231
+          ],
+          "mcnemar": {
+            "n_problems": 130,
+            "rescues": 1,
+            "regressions": 32,
+            "net": -31,
+            "mcnemar_p": 0.0
+          }
+        },
+        "by_source": {
+          "JSON-ToolCall": {
+            "n_problems": 24,
+            "k_a": 4.0,
+            "k_b": 4.0,
+            "avg_a": 0.052083,
+            "avg_b": 0.03125,
+            "delta_avg": -0.020833,
+            "perm_p": 0.621519,
+            "ci95": [
+              -0.0625,
+              0.020833
+            ],
+            "pass_k_a": 0.208333,
+            "pass_k_b": 0.125,
+            "delta_pass_k": -0.083333,
+            "pass_k_perm_p": 0.618969,
+            "pass_k_ci95": [
+              -0.25,
+              0.083333
+            ],
+            "mcnemar": {
+              "n_problems": 24,
+              "rescues": 1,
+              "regressions": 3,
+              "net": -2,
+              "mcnemar_p": 0.625
+            }
+          },
+          "MATH-500": {
+            "n_problems": 50,
+            "k_a": 4.0,
+            "k_b": 4.0,
+            "avg_a": 0.33,
+            "avg_b": 0.065,
+            "delta_avg": -0.265,
+            "perm_p": 5e-05,
+            "ci95": [
+              -0.335,
+              -0.195
+            ],
+            "pass_k_a": 0.64,
+            "pass_k_b": 0.22,
+            "delta_pass_k": -0.42,
+            "pass_k_perm_p": 5e-05,
+            "pass_k_ci95": [
+              -0.56,
+              -0.28
+            ],
+            "mcnemar": {
+              "n_problems": 50,
+              "rescues": 0,
+              "regressions": 21,
+              "net": -21,
+              "mcnemar_p": 1e-06
+            }
+          },
+          "UGPhysics-QM": {
+            "n_problems": 56,
+            "k_a": 4.0,
+            "k_b": 4.0,
+            "avg_a": 0.089286,
+            "avg_b": 0.022321,
+            "delta_avg": -0.066964,
+            "perm_p": 0.00045,
+            "ci95": [
+              -0.102679,
+              -0.03125
+            ],
+            "pass_k_a": 0.232143,
+            "pass_k_b": 0.089286,
+            "delta_pass_k": -0.142857,
+            "pass_k_perm_p": 0.00675,
+            "pass_k_ci95": [
+              -0.232143,
+              -0.053571
+            ],
+            "mcnemar": {
+              "n_problems": 56,
+              "rescues": 0,
+              "regressions": 8,
+              "net": -8,
+              "mcnemar_p": 0.007812
+            }
+          }
+        }
+      },
+      "band_16_32": {
+        "overall": {
+          "n_problems": 130,
+          "k_a": 4.0,
+          "k_b": 4.0,
+          "avg_a": 0.175,
+          "avg_b": 0.038462,
+          "delta_avg": -0.136538,
+          "perm_p": 5e-05,
+          "ci95": [
+            -0.176923,
+            -0.1
+          ],
+          "pass_k_a": 0.384615,
+          "pass_k_b": 0.146154,
+          "delta_pass_k": -0.238462,
+          "pass_k_perm_p": 5e-05,
+          "pass_k_ci95": [
+            -0.315385,
+            -0.161538
+          ],
+          "mcnemar": {
+            "n_problems": 130,
+            "rescues": 1,
+            "regressions": 32,
+            "net": -31,
+            "mcnemar_p": 0.0
+          }
+        },
+        "by_source": {
+          "JSON-ToolCall": {
+            "n_problems": 24,
+            "k_a": 4.0,
+            "k_b": 4.0,
+            "avg_a": 0.052083,
+            "avg_b": 0.03125,
+            "delta_avg": -0.020833,
+            "perm_p": 0.624719,
+            "ci95": [
+              -0.0625,
+              0.020833
+            ],
+            "pass_k_a": 0.208333,
+            "pass_k_b": 0.125,
+            "delta_pass_k": -0.083333,
+            "pass_k_perm_p": 0.626519,
+            "pass_k_ci95": [
+              -0.25,
+              0.083333
+            ],
+            "mcnemar": {
+              "n_problems": 24,
+              "rescues": 1,
+              "regressions": 3,
+              "net": -2,
+              "mcnemar_p": 0.625
+            }
+          },
+          "MATH-500": {
+            "n_problems": 50,
+            "k_a": 4.0,
+            "k_b": 4.0,
+            "avg_a": 0.33,
+            "avg_b": 0.055,
+            "delta_avg": -0.275,
+            "perm_p": 5e-05,
+            "ci95": [
+              -0.35,
+              -0.2
+            ],
+            "pass_k_a": 0.64,
+            "pass_k_b": 0.2,
+            "delta_pass_k": -0.44,
+            "pass_k_perm_p": 5e-05,
+            "pass_k_ci95": [
+              -0.58,
+              -0.3
+            ],
+            "mcnemar": {
+              "n_problems": 50,
+              "rescues": 0,
+              "regressions": 22,
+              "net": -22,
+              "mcnemar_p": 0.0
+            }
+          },
+          "UGPhysics-QM": {
+            "n_problems": 56,
+            "k_a": 4.0,
+            "k_b": 4.0,
+            "avg_a": 0.089286,
+            "avg_b": 0.026786,
+            "delta_avg": -0.0625,
+            "perm_p": 0.00105,
+            "ci95": [
+              -0.098214,
+              -0.03125
+            ],
+            "pass_k_a": 0.232143,
+            "pass_k_b": 0.107143,
+            "delta_pass_k": -0.125,
+            "pass_k_perm_p": 0.015199,
+            "pass_k_ci95": [
+              -0.214286,
+              -0.053571
+            ],
+            "mcnemar": {
+              "n_problems": 56,
+              "rescues": 0,
+              "regressions": 7,
+              "net": -7,
+              "mcnemar_p": 0.015625
+            }
+          }
+        }
+      },
+      "band_32_64": {
+        "overall": {
+          "n_problems": 130,
+          "k_a": 4.0,
+          "k_b": 4.0,
+          "avg_a": 0.175,
+          "avg_b": 0.042308,
+          "delta_avg": -0.132692,
+          "perm_p": 5e-05,
+          "ci95": [
+            -0.175,
+            -0.092308
+          ],
+          "pass_k_a": 0.384615,
+          "pass_k_b": 0.161538,
+          "delta_pass_k": -0.223077,
+          "pass_k_perm_p": 5e-05,
+          "pass_k_ci95": [
+            -0.3,
+            -0.146154
+          ],
+          "mcnemar": {
+            "n_problems": 130,
+            "rescues": 3,
+            "regressions": 32,
+            "net": -29,
+            "mcnemar_p": 0.0
+          }
+        },
+        "by_source": {
+          "JSON-ToolCall": {
+            "n_problems": 24,
+            "k_a": 4.0,
+            "k_b": 4.0,
+            "avg_a": 0.052083,
+            "avg_b": 0.041667,
+            "delta_avg": -0.010417,
+            "perm_p": 1.0,
+            "ci95": [
+              -0.041667,
+              0.020833
+            ],
+            "pass_k_a": 0.208333,
+            "pass_k_b": 0.166667,
+            "delta_pass_k": -0.041667,
+            "pass_k_perm_p": 1.0,
+            "pass_k_ci95": [
+              -0.166667,
+              0.083333
+            ],
+            "mcnemar": {
+              "n_problems": 24,
+              "rescues": 1,
+              "regressions": 2,
+              "net": -1,
+              "mcnemar_p": 1.0
+            }
+          },
+          "MATH-500": {
+            "n_problems": 50,
+            "k_a": 4.0,
+            "k_b": 4.0,
+            "avg_a": 0.33,
+            "avg_b": 0.05,
+            "delta_avg": -0.28,
+            "perm_p": 5e-05,
+            "ci95": [
+              -0.365,
+              -0.2
+            ],
+            "pass_k_a": 0.64,
+            "pass_k_b": 0.18,
+            "delta_pass_k": -0.46,
+            "pass_k_perm_p": 5e-05,
+            "pass_k_ci95": [
+              -0.6,
+              -0.32
+            ],
+            "mcnemar": {
+              "n_problems": 50,
+              "rescues": 0,
+              "regressions": 23,
+              "net": -23,
+              "mcnemar_p": 0.0
+            }
+          },
+          "UGPhysics-QM": {
+            "n_problems": 56,
+            "k_a": 4.0,
+            "k_b": 4.0,
+            "avg_a": 0.089286,
+            "avg_b": 0.035714,
+            "delta_avg": -0.053571,
+            "perm_p": 0.015149,
+            "ci95": [
+              -0.09375,
+              -0.017857
+            ],
+            "pass_k_a": 0.232143,
+            "pass_k_b": 0.142857,
+            "delta_pass_k": -0.089286,
+            "pass_k_perm_p": 0.180091,
+            "pass_k_ci95": [
+              -0.196429,
+              0.017857
+            ],
+            "mcnemar": {
+              "n_problems": 56,
+              "rescues": 2,
+              "regressions": 7,
+              "net": -5,
+              "mcnemar_p": 0.179688
+            }
+          }
+        }
+      },
+      "randctrl_r16_s3407": {
+        "overall": {
+          "n_problems": 130,
+          "k_a": 4.0,
+          "k_b": 4.0,
+          "avg_a": 0.175,
+          "avg_b": 0.038462,
+          "delta_avg": -0.136538,
+          "perm_p": 5e-05,
+          "ci95": [
+            -0.178846,
+            -0.096154
+          ],
+          "pass_k_a": 0.384615,
+          "pass_k_b": 0.138462,
+          "delta_pass_k": -0.246154,
+          "pass_k_perm_p": 5e-05,
+          "pass_k_ci95": [
+            -0.330769,
+            -0.169231
+          ],
+          "mcnemar": {
+            "n_problems": 130,
+            "rescues": 2,
+            "regressions": 34,
+            "net": -32,
+            "mcnemar_p": 0.0
+          }
+        },
+        "by_source": {
+          "JSON-ToolCall": {
+            "n_problems": 24,
+            "k_a": 4.0,
+            "k_b": 4.0,
+            "avg_a": 0.052083,
+            "avg_b": 0.03125,
+            "delta_avg": -0.020833,
+            "perm_p": 0.622369,
+            "ci95": [
+              -0.0625,
+              0.020833
+            ],
+            "pass_k_a": 0.208333,
+            "pass_k_b": 0.125,
+            "delta_pass_k": -0.083333,
+            "pass_k_perm_p": 0.622169,
+            "pass_k_ci95": [
+              -0.25,
+              0.083333
+            ],
+            "mcnemar": {
+              "n_problems": 24,
+              "rescues": 1,
+              "regressions": 3,
+              "net": -2,
+              "mcnemar_p": 0.625
+            }
+          },
+          "MATH-500": {
+            "n_problems": 50,
+            "k_a": 4.0,
+            "k_b": 4.0,
+            "avg_a": 0.33,
+            "avg_b": 0.05,
+            "delta_avg": -0.28,
+            "perm_p": 5e-05,
+            "ci95": [
+              -0.36,
+              -0.205
+            ],
+            "pass_k_a": 0.64,
+            "pass_k_b": 0.18,
+            "delta_pass_k": -0.46,
+            "pass_k_perm_p": 5e-05,
+            "pass_k_ci95": [
+              -0.6,
+              -0.32
+            ],
+            "mcnemar": {
+              "n_problems": 50,
+              "rescues": 0,
+              "regressions": 23,
+              "net": -23,
+              "mcnemar_p": 0.0
+            }
+          },
+          "UGPhysics-QM": {
+            "n_problems": 56,
+            "k_a": 4.0,
+            "k_b": 4.0,
+            "avg_a": 0.089286,
+            "avg_b": 0.03125,
+            "delta_avg": -0.058036,
+            "perm_p": 0.00855,
+            "ci95": [
+              -0.098214,
+              -0.022321
+            ],
+            "pass_k_a": 0.232143,
+            "pass_k_b": 0.107143,
+            "delta_pass_k": -0.125,
+            "pass_k_perm_p": 0.040148,
+            "pass_k_ci95": [
+              -0.232143,
+              -0.035714
+            ],
+            "mcnemar": {
+              "n_problems": 56,
+              "rescues": 1,
+              "regressions": 8,
+              "net": -7,
+              "mcnemar_p": 0.039062
+            }
+          }
+        }
+      },
+      "randctrl_r16_s42": {
+        "overall": {
+          "n_problems": 130,
+          "k_a": 4.0,
+          "k_b": 4.0,
+          "avg_a": 0.175,
+          "avg_b": 0.030769,
+          "delta_avg": -0.144231,
+          "perm_p": 5e-05,
+          "ci95": [
+            -0.186538,
+            -0.105769
+          ],
+          "pass_k_a": 0.384615,
+          "pass_k_b": 0.123077,
+          "delta_pass_k": -0.261538,
+          "pass_k_perm_p": 5e-05,
+          "pass_k_ci95": [
+            -0.338462,
+            -0.184615
+          ],
+          "mcnemar": {
+            "n_problems": 130,
+            "rescues": 1,
+            "regressions": 35,
+            "net": -34,
+            "mcnemar_p": 0.0
+          }
+        },
+        "by_source": {
+          "JSON-ToolCall": {
+            "n_problems": 24,
+            "k_a": 4.0,
+            "k_b": 4.0,
+            "avg_a": 0.052083,
+            "avg_b": 0.041667,
+            "delta_avg": -0.010417,
+            "perm_p": 1.0,
+            "ci95": [
+              -0.041667,
+              0.020833
+            ],
+            "pass_k_a": 0.208333,
+            "pass_k_b": 0.166667,
+            "delta_pass_k": -0.041667,
+            "pass_k_perm_p": 1.0,
+            "pass_k_ci95": [
+              -0.166667,
+              0.083333
+            ],
+            "mcnemar": {
+              "n_problems": 24,
+              "rescues": 1,
+              "regressions": 2,
+              "net": -1,
+              "mcnemar_p": 1.0
+            }
+          },
+          "MATH-500": {
+            "n_problems": 50,
+            "k_a": 4.0,
+            "k_b": 4.0,
+            "avg_a": 0.33,
+            "avg_b": 0.045,
+            "delta_avg": -0.285,
+            "perm_p": 5e-05,
+            "ci95": [
+              -0.365,
+              -0.21
+            ],
+            "pass_k_a": 0.64,
+            "pass_k_b": 0.18,
+            "delta_pass_k": -0.46,
+            "pass_k_perm_p": 5e-05,
+            "pass_k_ci95": [
+              -0.6,
+              -0.32
+            ],
+            "mcnemar": {
+              "n_problems": 50,
+              "rescues": 0,
+              "regressions": 23,
+              "net": -23,
+              "mcnemar_p": 0.0
+            }
+          },
+          "UGPhysics-QM": {
+            "n_problems": 56,
+            "k_a": 4.0,
+            "k_b": 4.0,
+            "avg_a": 0.089286,
+            "avg_b": 0.013393,
+            "delta_avg": -0.075893,
+            "perm_p": 0.00075,
+            "ci95": [
+              -0.120536,
+              -0.040179
+            ],
+            "pass_k_a": 0.232143,
+            "pass_k_b": 0.053571,
+            "delta_pass_k": -0.178571,
+            "pass_k_perm_p": 0.0024,
+            "pass_k_ci95": [
+              -0.285714,
+              -0.089286
+            ],
+            "mcnemar": {
+              "n_problems": 56,
+              "rescues": 0,
+              "regressions": 10,
+              "net": -10,
+              "mcnemar_p": 0.001953
+            }
+          }
+        }
+      },
+      "randctrl_r16_s1337": {
+        "overall": {
+          "n_problems": 130,
+          "k_a": 4.0,
+          "k_b": 4.0,
+          "avg_a": 0.175,
+          "avg_b": 0.028846,
+          "delta_avg": -0.146154,
+          "perm_p": 5e-05,
+          "ci95": [
+            -0.190385,
+            -0.105769
+          ],
+          "pass_k_a": 0.384615,
+          "pass_k_b": 0.115385,
+          "delta_pass_k": -0.269231,
+          "pass_k_perm_p": 5e-05,
+          "pass_k_ci95": [
+            -0.361538,
+            -0.184615
+          ],
+          "mcnemar": {
+            "n_problems": 130,
+            "rescues": 4,
+            "regressions": 39,
+            "net": -35,
+            "mcnemar_p": 0.0
+          }
+        },
+        "by_source": {
+          "JSON-ToolCall": {
+            "n_problems": 24,
+            "k_a": 4.0,
+            "k_b": 4.0,
+            "avg_a": 0.052083,
+            "avg_b": 0.041667,
+            "delta_avg": -0.010417,
+            "perm_p": 1.0,
+            "ci95": [
+              -0.052083,
+              0.03125
+            ],
+            "pass_k_a": 0.208333,
+            "pass_k_b": 0.166667,
+            "delta_pass_k": -0.041667,
+            "pass_k_perm_p": 1.0,
+            "pass_k_ci95": [
+              -0.208333,
+              0.125
+            ],
+            "mcnemar": {
+              "n_problems": 24,
+              "rescues": 2,
+              "regressions": 3,
+              "net": -1,
+              "mcnemar_p": 1.0
+            }
+          },
+          "MATH-500": {
+            "n_problems": 50,
+            "k_a": 4.0,
+            "k_b": 4.0,
+            "avg_a": 0.33,
+            "avg_b": 0.03,
+            "delta_avg": -0.3,
+            "perm_p": 5e-05,
+            "ci95": [
+              -0.38,
+              -0.22
+            ],
+            "pass_k_a": 0.64,
+            "pass_k_b": 0.12,
+            "delta_pass_k": -0.52,
+            "pass_k_perm_p": 5e-05,
+            "pass_k_ci95": [
+              -0.66,
+              -0.38
+            ],
+            "mcnemar": {
+              "n_problems": 50,
+              "rescues": 0,
+              "regressions": 26,
+              "net": -26,
+              "mcnemar_p": 0.0
+            }
+          },
+          "UGPhysics-QM": {
+            "n_problems": 56,
+            "k_a": 4.0,
+            "k_b": 4.0,
+            "avg_a": 0.089286,
+            "avg_b": 0.022321,
+            "delta_avg": -0.066964,
+            "perm_p": 0.0088,
+            "ci95": [
+              -0.116071,
+              -0.022321
+            ],
+            "pass_k_a": 0.232143,
+            "pass_k_b": 0.089286,
+            "delta_pass_k": -0.142857,
+            "pass_k_perm_p": 0.035648,
+            "pass_k_ci95": [
+              -0.25,
+              -0.035714
+            ],
+            "mcnemar": {
+              "n_problems": 56,
+              "rescues": 2,
+              "regressions": 10,
+              "net": -8,
+              "mcnemar_p": 0.038574
+            }
+          }
+        }
+      },
+      "base_fp32": {
+        "overall": {
+          "n_problems": 130,
+          "k_a": 4.0,
+          "k_b": 4.0,
+          "avg_a": 0.175,
+          "avg_b": 0.032692,
+          "delta_avg": -0.142308,
+          "perm_p": 5e-05,
+          "ci95": [
+            -0.182692,
+            -0.101923
+          ],
+          "pass_k_a": 0.384615,
+          "pass_k_b": 0.130769,
+          "delta_pass_k": -0.253846,
+          "pass_k_perm_p": 5e-05,
+          "pass_k_ci95": [
+            -0.338462,
+            -0.169231
+          ],
+          "mcnemar": {
+            "n_problems": 130,
+            "rescues": 3,
+            "regressions": 36,
+            "net": -33,
+            "mcnemar_p": 0.0
+          }
+        },
+        "by_source": {
+          "JSON-ToolCall": {
+            "n_problems": 24,
+            "k_a": 4.0,
+            "k_b": 4.0,
+            "avg_a": 0.052083,
+            "avg_b": 0.03125,
+            "delta_avg": -0.020833,
+            "perm_p": 0.692215,
+            "ci95": [
+              -0.072917,
+              0.03125
+            ],
+            "pass_k_a": 0.208333,
+            "pass_k_b": 0.125,
+            "delta_pass_k": -0.083333,
+            "pass_k_perm_p": 0.685466,
+            "pass_k_ci95": [
+              -0.291667,
+              0.125
+            ],
+            "mcnemar": {
+              "n_problems": 24,
+              "rescues": 2,
+              "regressions": 4,
+              "net": -2,
+              "mcnemar_p": 0.6875
+            }
+          },
+          "MATH-500": {
+            "n_problems": 50,
+            "k_a": 4.0,
+            "k_b": 4.0,
+            "avg_a": 0.33,
+            "avg_b": 0.05,
+            "delta_avg": -0.28,
+            "perm_p": 5e-05,
+            "ci95": [
+              -0.36,
+              -0.205
+            ],
+            "pass_k_a": 0.64,
+            "pass_k_b": 0.2,
+            "delta_pass_k": -0.44,
+            "pass_k_perm_p": 5e-05,
+            "pass_k_ci95": [
+              -0.58,
+              -0.3
+            ],
+            "mcnemar": {
+              "n_problems": 50,
+              "rescues": 0,
+              "regressions": 22,
+              "net": -22,
+              "mcnemar_p": 0.0
+            }
+          },
+          "UGPhysics-QM": {
+            "n_problems": 56,
+            "k_a": 4.0,
+            "k_b": 4.0,
+            "avg_a": 0.089286,
+            "avg_b": 0.017857,
+            "delta_avg": -0.071429,
+            "perm_p": 0.0023,
+            "ci95": [
+              -0.116071,
+              -0.03125
+            ],
+            "pass_k_a": 0.232143,
+            "pass_k_b": 0.071429,
+            "delta_pass_k": -0.160714,
+            "pass_k_perm_p": 0.012049,
+            "pass_k_ci95": [
+              -0.267857,
+              -0.053571
+            ],
+            "mcnemar": {
+              "n_problems": 56,
+              "rescues": 1,
+              "regressions": 10,
+              "net": -9,
+              "mcnemar_p": 0.011719
+            }
+          }
+        }
+      },
+      "drop_top_16": {
+        "overall": {
+          "n_problems": 130,
+          "k_a": 4.0,
+          "k_b": 4.0,
+          "avg_a": 0.175,
+          "avg_b": 0.053846,
+          "delta_avg": -0.121154,
+          "perm_p": 5e-05,
+          "ci95": [
+            -0.159615,
+            -0.082692
+          ],
+          "pass_k_a": 0.384615,
+          "pass_k_b": 0.184615,
+          "delta_pass_k": -0.2,
+          "pass_k_perm_p": 5e-05,
+          "pass_k_ci95": [
+            -0.284615,
+            -0.115385
+          ],
+          "mcnemar": {
+            "n_problems": 130,
+            "rescues": 5,
+            "regressions": 31,
+            "net": -26,
+            "mcnemar_p": 1.3e-05
+          }
+        },
+        "by_source": {
+          "JSON-ToolCall": {
+            "n_problems": 24,
+            "k_a": 4.0,
+            "k_b": 4.0,
+            "avg_a": 0.052083,
+            "avg_b": 0.03125,
+            "delta_avg": -0.020833,
+            "perm_p": 0.690865,
+            "ci95": [
+              -0.072917,
+              0.03125
+            ],
+            "pass_k_a": 0.208333,
+            "pass_k_b": 0.125,
+            "delta_pass_k": -0.083333,
+            "pass_k_perm_p": 0.681666,
+            "pass_k_ci95": [
+              -0.291667,
+              0.125
+            ],
+            "mcnemar": {
+              "n_problems": 24,
+              "rescues": 2,
+              "regressions": 4,
+              "net": -2,
+              "mcnemar_p": 0.6875
+            }
+          },
+          "MATH-500": {
+            "n_problems": 50,
+            "k_a": 4.0,
+            "k_b": 4.0,
+            "avg_a": 0.33,
+            "avg_b": 0.085,
+            "delta_avg": -0.245,
+            "perm_p": 5e-05,
+            "ci95": [
+              -0.32,
+              -0.17
+            ],
+            "pass_k_a": 0.64,
+            "pass_k_b": 0.28,
+            "delta_pass_k": -0.36,
+            "pass_k_perm_p": 5e-05,
+            "pass_k_ci95": [
+              -0.5,
+              -0.24
+            ],
+            "mcnemar": {
+              "n_problems": 50,
+              "rescues": 0,
+              "regressions": 18,
+              "net": -18,
+              "mcnemar_p": 8e-06
+            }
+          },
+          "UGPhysics-QM": {
+            "n_problems": 56,
+            "k_a": 4.0,
+            "k_b": 4.0,
+            "avg_a": 0.089286,
+            "avg_b": 0.035714,
+            "delta_avg": -0.053571,
+            "perm_p": 0.025999,
+            "ci95": [
+              -0.098214,
+              -0.013393
+            ],
+            "pass_k_a": 0.232143,
+            "pass_k_b": 0.125,
+            "delta_pass_k": -0.107143,
+            "pass_k_perm_p": 0.147793,
+            "pass_k_ci95": [
+              -0.232143,
+              0.0
+            ],
+            "mcnemar": {
+              "n_problems": 56,
+              "rescues": 3,
+              "regressions": 9,
+              "net": -6,
+              "mcnemar_p": 0.145996
+            }
+          }
+        }
+      },
+      "full_simplerl_ref": {
+        "overall": {
+          "n_problems": 130,
+          "k_a": 4.0,
+          "k_b": 4.0,
+          "avg_a": 0.175,
+          "avg_b": 0.196154,
+          "delta_avg": 0.021154,
+          "perm_p": 0.169942,
+          "ci95": [
+            -0.005769,
+            0.048077
+          ],
+          "pass_k_a": 0.384615,
+          "pass_k_b": 0.430769,
+          "delta_pass_k": 0.046154,
+          "pass_k_perm_p": 0.261237,
+          "pass_k_ci95": [
+            -0.023077,
+            0.107692
+          ],
+          "mcnemar": {
+            "n_problems": 130,
+            "rescues": 13,
+            "regressions": 7,
+            "net": 6,
+            "mcnemar_p": 0.263176
+          }
+        },
+        "by_source": {
+          "JSON-ToolCall": {
+            "n_problems": 24,
+            "k_a": 4.0,
+            "k_b": 4.0,
+            "avg_a": 0.052083,
+            "avg_b": 0.09375,
+            "delta_avg": 0.041667,
+            "perm_p": 0.222189,
+            "ci95": [
+              0.0,
+              0.09375
+            ],
+            "pass_k_a": 0.208333,
+            "pass_k_b": 0.333333,
+            "delta_pass_k": 0.125,
+            "pass_k_perm_p": 0.376931,
+            "pass_k_ci95": [
+              -0.041667,
+              0.291667
+            ],
+            "mcnemar": {
+              "n_problems": 24,
+              "rescues": 4,
+              "regressions": 1,
+              "net": 3,
+              "mcnemar_p": 0.375
+            }
+          },
+          "MATH-500": {
+            "n_problems": 50,
+            "k_a": 4.0,
+            "k_b": 4.0,
+            "avg_a": 0.33,
+            "avg_b": 0.325,
+            "delta_avg": -0.005,
+            "perm_p": 1.0,
+            "ci95": [
+              -0.055,
+              0.04
+            ],
+            "pass_k_a": 0.64,
+            "pass_k_b": 0.62,
+            "delta_pass_k": -0.02,
+            "pass_k_perm_p": 1.0,
+            "pass_k_ci95": [
+              -0.0805,
+              0.04
+            ],
+            "mcnemar": {
+              "n_problems": 50,
+              "rescues": 1,
+              "regressions": 2,
+              "net": -1,
+              "mcnemar_p": 1.0
+            }
+          },
+          "UGPhysics-QM": {
+            "n_problems": 56,
+            "k_a": 4.0,
+            "k_b": 4.0,
+            "avg_a": 0.089286,
+            "avg_b": 0.125,
+            "delta_avg": 0.035714,
+            "perm_p": 0.153092,
+            "ci95": [
+              -0.004576,
+              0.075893
+            ],
+            "pass_k_a": 0.232143,
+            "pass_k_b": 0.303571,
+            "delta_pass_k": 0.071429,
+            "pass_k_perm_p": 0.388031,
+            "pass_k_ci95": [
+              -0.053571,
+              0.196429
+            ],
+            "mcnemar": {
+              "n_problems": 56,
+              "rescues": 8,
+              "regressions": 4,
+              "net": 4,
+              "mcnemar_p": 0.387695
+            }
+          }
+        }
+      }
+    },
+    "vs_randctrl_mean": {
+      "base": {
+        "overall": {
+          "n_problems": 130,
+          "avg_a": 0.032692,
+          "avg_b": 0.026923,
+          "delta_avg": -0.005769,
+          "perm_p": 0.39698,
+          "ci95": [
+            -0.017949,
+            0.005769
+          ],
+          "pass_k_a": 0.125641,
+          "pass_k_b": 0.107692,
+          "delta_pass_k": -0.017949,
+          "pass_k_perm_p": 0.492925,
+          "pass_k_ci95": [
+            -0.061538,
+            0.025641
+          ]
+        },
+        "by_source": {
+          "JSON-ToolCall": {
+            "n_problems": 24,
+            "avg_a": 0.038194,
+            "avg_b": 0.03125,
+            "delta_avg": -0.006944,
+            "perm_p": 0.621369,
+            "ci95": [
+              -0.020833,
+              0.006944
+            ],
+            "pass_k_a": 0.152778,
+            "pass_k_b": 0.125,
+            "delta_pass_k": -0.027778,
+            "pass_k_perm_p": 0.621269,
+            "pass_k_ci95": [
+              -0.083333,
+              0.027778
+            ]
+          },
+          "MATH-500": {
+            "n_problems": 50,
+            "avg_a": 0.041667,
+            "avg_b": 0.035,
+            "delta_avg": -0.006667,
+            "perm_p": 0.634218,
+            "ci95": [
+              -0.026667,
+              0.011667
+            ],
+            "pass_k_a": 0.16,
+            "pass_k_b": 0.14,
+            "delta_pass_k": -0.02,
+            "pass_k_perm_p": 0.715214,
+            "pass_k_ci95": [
+              -0.093333,
+              0.046667
+            ]
+          },
+          "UGPhysics-QM": {
+            "n_problems": 56,
+            "avg_a": 0.022321,
+            "avg_b": 0.017857,
+            "delta_avg": -0.004464,
+            "perm_p": 0.775661,
+            "ci95": [
+              -0.02381,
+              0.014881
+            ],
+            "pass_k_a": 0.083333,
+            "pass_k_b": 0.071429,
+            "delta_pass_k": -0.011905,
+            "pass_k_perm_p": 0.879556,
+            "pass_k_ci95": [
+              -0.083333,
+              0.065476
+            ]
+          }
+        }
+      },
+      "band_0_4": {
+        "overall": {
+          "n_problems": 130,
+          "avg_a": 0.032692,
+          "avg_b": 0.169231,
+          "delta_avg": 0.136538,
+          "perm_p": 5e-05,
+          "ci95": [
+            0.098718,
+            0.175657
+          ],
+          "pass_k_a": 0.125641,
+          "pass_k_b": 0.423077,
+          "delta_pass_k": 0.297436,
+          "pass_k_perm_p": 5e-05,
+          "pass_k_ci95": [
+            0.217949,
+            0.379487
+          ]
+        },
+        "by_source": {
+          "JSON-ToolCall": {
+            "n_problems": 24,
+            "avg_a": 0.038194,
+            "avg_b": 0.072917,
+            "delta_avg": 0.034722,
+            "perm_p": 0.19589,
+            "ci95": [
+              -0.006944,
+              0.079861
+            ],
+            "pass_k_a": 0.152778,
+            "pass_k_b": 0.291667,
+            "delta_pass_k": 0.138889,
+            "pass_k_perm_p": 0.19419,
+            "pass_k_ci95": [
+              -0.027778,
+              0.319444
+            ]
+          },
+          "MATH-500": {
+            "n_problems": 50,
+            "avg_a": 0.041667,
+            "avg_b": 0.315,
+            "delta_avg": 0.273333,
+            "perm_p": 5e-05,
+            "ci95": [
+              0.203333,
+              0.341667
+            ],
+            "pass_k_a": 0.16,
+            "pass_k_b": 0.68,
+            "delta_pass_k": 0.52,
+            "pass_k_perm_p": 5e-05,
+            "pass_k_ci95": [
+              0.386667,
+              0.64
+            ]
+          },
+          "UGPhysics-QM": {
+            "n_problems": 56,
+            "avg_a": 0.022321,
+            "avg_b": 0.080357,
+            "delta_avg": 0.058036,
+            "perm_p": 0.00835,
+            "ci95": [
+              0.019345,
+              0.102679
+            ],
+            "pass_k_a": 0.083333,
+            "pass_k_b": 0.25,
+            "delta_pass_k": 0.166667,
+            "pass_k_perm_p": 0.00855,
+            "pass_k_ci95": [
+              0.053571,
+              0.285714
+            ]
+          }
+        }
+      },
+      "band_4_16": {
+        "overall": {
+          "n_problems": 130,
+          "avg_a": 0.032692,
+          "avg_b": 0.040385,
+          "delta_avg": 0.007692,
+          "perm_p": 0.224939,
+          "ci95": [
+            -0.003205,
+            0.019872
+          ],
+          "pass_k_a": 0.125641,
+          "pass_k_b": 0.146154,
+          "delta_pass_k": 0.020513,
+          "pass_k_perm_p": 0.39268,
+          "pass_k_ci95": [
+            -0.017949,
+            0.061538
+          ]
+        },
+        "by_source": {
+          "JSON-ToolCall": {
+            "n_problems": 24,
+            "avg_a": 0.038194,
+            "avg_b": 0.03125,
+            "delta_avg": -0.006944,
+            "perm_p": 0.621269,
+            "ci95": [
+              -0.020833,
+              0.006944
+            ],
+            "pass_k_a": 0.152778,
+            "pass_k_b": 0.125,
+            "delta_pass_k": -0.027778,
+            "pass_k_perm_p": 0.628419,
+            "pass_k_ci95": [
+              -0.083333,
+              0.027778
+            ]
+          },
+          "MATH-500": {
+            "n_problems": 50,
+            "avg_a": 0.041667,
+            "avg_b": 0.065,
+            "delta_avg": 0.023333,
+            "perm_p": 0.067147,
+            "ci95": [
+              0.001667,
+              0.048333
+            ],
+            "pass_k_a": 0.16,
+            "pass_k_b": 0.22,
+            "delta_pass_k": 0.06,
+            "pass_k_perm_p": 0.171041,
+            "pass_k_ci95": [
+              -0.013333,
+              0.133333
+            ]
+          },
+          "UGPhysics-QM": {
+            "n_problems": 56,
+            "avg_a": 0.022321,
+            "avg_b": 0.022321,
+            "delta_avg": 0.0,
+            "perm_p": 1.0,
+            "ci95": [
+              -0.013393,
+              0.016369
+            ],
+            "pass_k_a": 0.083333,
+            "pass_k_b": 0.089286,
+            "delta_pass_k": 0.005952,
+            "pass_k_perm_p": 1.0,
+            "pass_k_ci95": [
+              -0.047619,
+              0.071429
+            ]
+          }
+        }
+      },
+      "band_16_32": {
+        "overall": {
+          "n_problems": 130,
+          "avg_a": 0.032692,
+          "avg_b": 0.038462,
+          "delta_avg": 0.005769,
+          "perm_p": 0.39233,
+          "ci95": [
+            -0.005128,
+            0.017308
+          ],
+          "pass_k_a": 0.125641,
+          "pass_k_b": 0.146154,
+          "delta_pass_k": 0.020513,
+          "pass_k_perm_p": 0.442828,
+          "pass_k_ci95": [
+            -0.023077,
+            0.066667
+          ]
+        },
+        "by_source": {
+          "JSON-ToolCall": {
+            "n_problems": 24,
+            "avg_a": 0.038194,
+            "avg_b": 0.03125,
+            "delta_avg": -0.006944,
+            "perm_p": 0.628669,
+            "ci95": [
+              -0.020833,
+              0.006944
+            ],
+            "pass_k_a": 0.152778,
+            "pass_k_b": 0.125,
+            "delta_pass_k": -0.027778,
+            "pass_k_perm_p": 0.617319,
+            "pass_k_ci95": [
+              -0.083333,
+              0.027778
+            ]
+          },
+          "MATH-500": {
+            "n_problems": 50,
+            "avg_a": 0.041667,
+            "avg_b": 0.055,
+            "delta_avg": 0.013333,
+            "perm_p": 0.312334,
+            "ci95": [
+              -0.008333,
+              0.035042
+            ],
+            "pass_k_a": 0.16,
+            "pass_k_b": 0.2,
+            "delta_pass_k": 0.04,
+            "pass_k_perm_p": 0.455777,
+            "pass_k_ci95": [
+              -0.04,
+              0.126667
+            ]
+          },
+          "UGPhysics-QM": {
+            "n_problems": 56,
+            "avg_a": 0.022321,
+            "avg_b": 0.026786,
+            "delta_avg": 0.004464,
+            "perm_p": 0.743163,
+            "ci95": [
+              -0.011905,
+              0.02381
+            ],
+            "pass_k_a": 0.083333,
+            "pass_k_b": 0.107143,
+            "delta_pass_k": 0.02381,
+            "pass_k_perm_p": 0.636568,
+            "pass_k_ci95": [
+              -0.041667,
+              0.10119
+            ]
+          }
+        }
+      },
+      "band_32_64": {
+        "overall": {
+          "n_problems": 130,
+          "avg_a": 0.032692,
+          "avg_b": 0.042308,
+          "delta_avg": 0.009615,
+          "perm_p": 0.156142,
+          "ci95": [
+            -0.001923,
+            0.022436
+          ],
+          "pass_k_a": 0.125641,
+          "pass_k_b": 0.161538,
+          "delta_pass_k": 0.035897,
+          "pass_k_perm_p": 0.178741,
+          "pass_k_ci95": [
+            -0.010256,
+            0.084615
+          ]
+        },
+        "by_source": {
+          "JSON-ToolCall": {
+            "n_problems": 24,
+            "avg_a": 0.038194,
+            "avg_b": 0.041667,
+            "delta_avg": 0.003472,
+            "perm_p": 1.0,
+            "ci95": [
+              -0.017361,
+              0.03125
+            ],
+            "pass_k_a": 0.152778,
+            "pass_k_b": 0.166667,
+            "delta_pass_k": 0.013889,
+            "pass_k_perm_p": 1.0,
+            "pass_k_ci95": [
+              -0.069444,
+              0.125
+            ]
+          },
+          "MATH-500": {
+            "n_problems": 50,
+            "avg_a": 0.041667,
+            "avg_b": 0.05,
+            "delta_avg": 0.008333,
+            "perm_p": 0.522074,
+            "ci95": [
+              -0.011667,
+              0.028333
+            ],
+            "pass_k_a": 0.16,
+            "pass_k_b": 0.18,
+            "delta_pass_k": 0.02,
+            "pass_k_perm_p": 0.740563,
+            "pass_k_ci95": [
+              -0.053333,
+              0.093333
+            ]
+          },
+          "UGPhysics-QM": {
+            "n_problems": 56,
+            "avg_a": 0.022321,
+            "avg_b": 0.035714,
+            "delta_avg": 0.013393,
+            "perm_p": 0.255737,
+            "ci95": [
+              -0.004464,
+              0.032738
+            ],
+            "pass_k_a": 0.083333,
+            "pass_k_b": 0.142857,
+            "delta_pass_k": 0.059524,
+            "pass_k_perm_p": 0.20129,
+            "pass_k_ci95": [
+              -0.011905,
+              0.142857
+            ]
+          }
+        }
+      },
+      "top_16": {
+        "overall": {
+          "n_problems": 130,
+          "avg_a": 0.032692,
+          "avg_b": 0.175,
+          "delta_avg": 0.142308,
+          "perm_p": 5e-05,
+          "ci95": [
+            0.103846,
+            0.183974
+          ],
+          "pass_k_a": 0.125641,
+          "pass_k_b": 0.384615,
+          "delta_pass_k": 0.258974,
+          "pass_k_perm_p": 5e-05,
+          "pass_k_ci95": [
+            0.184615,
+            0.333397
+          ]
+        },
+        "by_source": {
+          "JSON-ToolCall": {
+            "n_problems": 24,
+            "avg_a": 0.038194,
+            "avg_b": 0.052083,
+            "delta_avg": 0.013889,
+            "perm_p": 0.59507,
+            "ci95": [
+              -0.020833,
+              0.052083
+            ],
+            "pass_k_a": 0.152778,
+            "pass_k_b": 0.208333,
+            "delta_pass_k": 0.055556,
+            "pass_k_perm_p": 0.59112,
+            "pass_k_ci95": [
+              -0.069444,
+              0.208333
+            ]
+          },
+          "MATH-500": {
+            "n_problems": 50,
+            "avg_a": 0.041667,
+            "avg_b": 0.33,
+            "delta_avg": 0.288333,
+            "perm_p": 5e-05,
+            "ci95": [
+              0.211667,
+              0.368333
+            ],
+            "pass_k_a": 0.16,
+            "pass_k_b": 0.64,
+            "delta_pass_k": 0.48,
+            "pass_k_perm_p": 5e-05,
+            "pass_k_ci95": [
+              0.353333,
+              0.606667
+            ]
+          },
+          "UGPhysics-QM": {
+            "n_problems": 56,
+            "avg_a": 0.022321,
+            "avg_b": 0.089286,
+            "delta_avg": 0.066964,
+            "perm_p": 0.0013,
+            "ci95": [
+              0.029762,
+              0.108631
+            ],
+            "pass_k_a": 0.083333,
+            "pass_k_b": 0.232143,
+            "delta_pass_k": 0.14881,
+            "pass_k_perm_p": 0.0047,
+            "pass_k_ci95": [
+              0.053571,
+              0.25
+            ]
+          }
+        }
+      },
+      "randctrl_r16_s3407": {
+        "overall": {
+          "n_problems": 130,
+          "avg_a": 0.032692,
+          "avg_b": 0.038462,
+          "delta_avg": 0.005769,
+          "perm_p": 0.221489,
+          "ci95": [
+            -0.001923,
+            0.014103
+          ],
+          "pass_k_a": 0.125641,
+          "pass_k_b": 0.138462,
+          "delta_pass_k": 0.012821,
+          "pass_k_perm_p": 0.480126,
+          "pass_k_ci95": [
+            -0.015385,
+            0.041026
+          ]
+        },
+        "by_source": {
+          "JSON-ToolCall": {
+            "n_problems": 24,
+            "avg_a": 0.038194,
+            "avg_b": 0.03125,
+            "delta_avg": -0.006944,
+            "perm_p": 0.631918,
+            "ci95": [
+              -0.020833,
+              0.006944
+            ],
+            "pass_k_a": 0.152778,
+            "pass_k_b": 0.125,
+            "delta_pass_k": -0.027778,
+            "pass_k_perm_p": 0.623969,
+            "pass_k_ci95": [
+              -0.083333,
+              0.027778
+            ]
+          },
+          "MATH-500": {
+            "n_problems": 50,
+            "avg_a": 0.041667,
+            "avg_b": 0.05,
+            "delta_avg": 0.008333,
+            "perm_p": 0.370531,
+            "ci95": [
+              -0.005,
+              0.021667
+            ],
+            "pass_k_a": 0.16,
+            "pass_k_b": 0.18,
+            "delta_pass_k": 0.02,
+            "pass_k_perm_p": 0.622519,
+            "pass_k_ci95": [
+              -0.026667,
+              0.073333
+            ]
+          },
+          "UGPhysics-QM": {
+            "n_problems": 56,
+            "avg_a": 0.022321,
+            "avg_b": 0.03125,
+            "delta_avg": 0.008929,
+            "perm_p": 0.282186,
+            "ci95": [
+              -0.002976,
+              0.022359
+            ],
+            "pass_k_a": 0.083333,
+            "pass_k_b": 0.107143,
+            "delta_pass_k": 0.02381,
+            "pass_k_perm_p": 0.410479,
+            "pass_k_ci95": [
+              -0.011905,
+              0.065476
+            ]
+          }
+        }
+      },
+      "randctrl_r16_s42": {
+        "overall": {
+          "n_problems": 130,
+          "avg_a": 0.032692,
+          "avg_b": 0.030769,
+          "delta_avg": -0.001923,
+          "perm_p": 0.724164,
+          "ci95": [
+            -0.008974,
+            0.005128
+          ],
+          "pass_k_a": 0.125641,
+          "pass_k_b": 0.123077,
+          "delta_pass_k": -0.002564,
+          "pass_k_perm_p": 1.0,
+          "pass_k_ci95": [
+            -0.030769,
+            0.025641
+          ]
+        },
+        "by_source": {
+          "JSON-ToolCall": {
+            "n_problems": 24,
+            "avg_a": 0.038194,
+            "avg_b": 0.041667,
+            "delta_avg": 0.003472,
+            "perm_p": 1.0,
+            "ci95": [
+              -0.013889,
+              0.024306
+            ],
+            "pass_k_a": 0.152778,
+            "pass_k_b": 0.166667,
+            "delta_pass_k": 0.013889,
+            "pass_k_perm_p": 1.0,
+            "pass_k_ci95": [
+              -0.055556,
+              0.083333
+            ]
+          },
+          "MATH-500": {
+            "n_problems": 50,
+            "avg_a": 0.041667,
+            "avg_b": 0.045,
+            "delta_avg": 0.003333,
+            "perm_p": 0.80816,
+            "ci95": [
+              -0.01,
+              0.016667
+            ],
+            "pass_k_a": 0.16,
+            "pass_k_b": 0.18,
+            "delta_pass_k": 0.02,
+            "pass_k_perm_p": 0.617769,
+            "pass_k_ci95": [
+              -0.033333,
+              0.073333
+            ]
+          },
+          "UGPhysics-QM": {
+            "n_problems": 56,
+            "avg_a": 0.022321,
+            "avg_b": 0.013393,
+            "delta_avg": -0.008929,
+            "perm_p": 0.062197,
+            "ci95": [
+              -0.017857,
+              -0.001488
+            ],
+            "pass_k_a": 0.083333,
+            "pass_k_b": 0.053571,
+            "delta_pass_k": -0.029762,
+            "pass_k_perm_p": 0.189891,
+            "pass_k_ci95": [
+              -0.065476,
+              0.0
+            ]
+          }
+        }
+      },
+      "randctrl_r16_s1337": {
+        "overall": {
+          "n_problems": 130,
+          "avg_a": 0.032692,
+          "avg_b": 0.028846,
+          "delta_avg": -0.003846,
+          "perm_p": 0.515624,
+          "ci95": [
+            -0.013462,
+            0.005769
+          ],
+          "pass_k_a": 0.125641,
+          "pass_k_b": 0.115385,
+          "delta_pass_k": -0.010256,
+          "pass_k_perm_p": 0.683466,
+          "pass_k_ci95": [
+            -0.046154,
+            0.025641
+          ]
+        },
+        "by_source": {
+          "JSON-ToolCall": {
+            "n_problems": 24,
+            "avg_a": 0.038194,
+            "avg_b": 0.041667,
+            "delta_avg": 0.003472,
+            "perm_p": 1.0,
+            "ci95": [
+              -0.020833,
+              0.027778
+            ],
+            "pass_k_a": 0.152778,
+            "pass_k_b": 0.166667,
+            "delta_pass_k": 0.013889,
+            "pass_k_perm_p": 1.0,
+            "pass_k_ci95": [
+              -0.083333,
+              0.111111
+            ]
+          },
+          "MATH-500": {
+            "n_problems": 50,
+            "avg_a": 0.041667,
+            "avg_b": 0.03,
+            "delta_avg": -0.011667,
+            "perm_p": 0.237488,
+            "ci95": [
+              -0.026667,
+              0.003333
+            ],
+            "pass_k_a": 0.16,
+            "pass_k_b": 0.12,
+            "delta_pass_k": -0.04,
+            "pass_k_perm_p": 0.313384,
+            "pass_k_ci95": [
+              -0.106667,
+              0.02
+            ]
+          },
+          "UGPhysics-QM": {
+            "n_problems": 56,
+            "avg_a": 0.022321,
+            "avg_b": 0.022321,
+            "delta_avg": 0.0,
+            "perm_p": 1.0,
+            "ci95": [
+              -0.013393,
+              0.011905
+            ],
+            "pass_k_a": 0.083333,
+            "pass_k_b": 0.089286,
+            "delta_pass_k": 0.005952,
+            "pass_k_perm_p": 1.0,
+            "pass_k_ci95": [
+              -0.035863,
+              0.053571
+            ]
+          }
+        }
+      },
+      "base_fp32": {
+        "overall": {
+          "n_problems": 130,
+          "avg_a": 0.032692,
+          "avg_b": 0.032692,
+          "delta_avg": 0.0,
+          "perm_p": 1.0,
+          "ci95": [
+            -0.011538,
+            0.012179
+          ],
+          "pass_k_a": 0.125641,
+          "pass_k_b": 0.130769,
+          "delta_pass_k": 0.005128,
+          "pass_k_perm_p": 0.919204,
+          "pass_k_ci95": [
+            -0.04359,
+            0.05641
+          ]
+        },
+        "by_source": {
+          "JSON-ToolCall": {
+            "n_problems": 24,
+            "avg_a": 0.038194,
+            "avg_b": 0.03125,
+            "delta_avg": -0.006944,
+            "perm_p": 0.813809,
+            "ci95": [
+              -0.038194,
+              0.024306
+            ],
+            "pass_k_a": 0.152778,
+            "pass_k_b": 0.125,
+            "delta_pass_k": -0.027778,
+            "pass_k_perm_p": 0.810659,
+            "pass_k_ci95": [
+              -0.152778,
+              0.097222
+            ]
+          },
+          "MATH-500": {
+            "n_problems": 50,
+            "avg_a": 0.041667,
+            "avg_b": 0.05,
+            "delta_avg": 0.008333,
+            "perm_p": 0.550272,
+            "ci95": [
+              -0.013333,
+              0.03
+            ],
+            "pass_k_a": 0.16,
+            "pass_k_b": 0.2,
+            "delta_pass_k": 0.04,
+            "pass_k_perm_p": 0.454777,
+            "pass_k_ci95": [
+              -0.04,
+              0.126667
+            ]
+          },
+          "UGPhysics-QM": {
+            "n_problems": 56,
+            "avg_a": 0.022321,
+            "avg_b": 0.017857,
+            "delta_avg": -0.004464,
+            "perm_p": 0.715964,
+            "ci95": [
+              -0.019345,
+              0.011905
+            ],
+            "pass_k_a": 0.083333,
+            "pass_k_b": 0.071429,
+            "delta_pass_k": -0.011905,
+            "pass_k_perm_p": 0.858607,
+            "pass_k_ci95": [
+              -0.077381,
+              0.053571
+            ]
+          }
+        }
+      },
+      "drop_top_16": {
+        "overall": {
+          "n_problems": 130,
+          "avg_a": 0.032692,
+          "avg_b": 0.053846,
+          "delta_avg": 0.021154,
+          "perm_p": 0.024899,
+          "ci95": [
+            0.003846,
+            0.040385
+          ],
+          "pass_k_a": 0.125641,
+          "pass_k_b": 0.184615,
+          "delta_pass_k": 0.058974,
+          "pass_k_perm_p": 0.051247,
+          "pass_k_ci95": [
+            0.002564,
+            0.117949
+          ]
+        },
+        "by_source": {
+          "JSON-ToolCall": {
+            "n_problems": 24,
+            "avg_a": 0.038194,
+            "avg_b": 0.03125,
+            "delta_avg": -0.006944,
+            "perm_p": 0.813159,
+            "ci95": [
+              -0.038194,
+              0.024306
+            ],
+            "pass_k_a": 0.152778,
+            "pass_k_b": 0.125,
+            "delta_pass_k": -0.027778,
+            "pass_k_perm_p": 0.813059,
+            "pass_k_ci95": [
+              -0.152778,
+              0.097222
+            ]
+          },
+          "MATH-500": {
+            "n_problems": 50,
+            "avg_a": 0.041667,
+            "avg_b": 0.085,
+            "delta_avg": 0.043333,
+            "perm_p": 0.00995,
+            "ci95": [
+              0.013333,
+              0.078333
+            ],
+            "pass_k_a": 0.16,
+            "pass_k_b": 0.28,
+            "delta_pass_k": 0.12,
+            "pass_k_perm_p": 0.022649,
+            "pass_k_ci95": [
+              0.026667,
+              0.226667
+            ]
+          },
+          "UGPhysics-QM": {
+            "n_problems": 56,
+            "avg_a": 0.022321,
+            "avg_b": 0.035714,
+            "delta_avg": 0.013393,
+            "perm_p": 0.39473,
+            "ci95": [
+              -0.010417,
+              0.041667
+            ],
+            "pass_k_a": 0.083333,
+            "pass_k_b": 0.125,
+            "delta_pass_k": 0.041667,
+            "pass_k_perm_p": 0.411079,
+            "pass_k_ci95": [
+              -0.041667,
+              0.130952
+            ]
+          }
+        }
+      },
+      "full_simplerl_ref": {
+        "overall": {
+          "n_problems": 130,
+          "avg_a": 0.032692,
+          "avg_b": 0.196154,
+          "delta_avg": 0.163462,
+          "perm_p": 5e-05,
+          "ci95": [
+            0.122436,
+            0.205769
+          ],
+          "pass_k_a": 0.125641,
+          "pass_k_b": 0.430769,
+          "delta_pass_k": 0.305128,
+          "pass_k_perm_p": 5e-05,
+          "pass_k_ci95": [
+            0.223077,
+            0.389744
+          ]
+        },
+        "by_source": {
+          "JSON-ToolCall": {
+            "n_problems": 24,
+            "avg_a": 0.038194,
+            "avg_b": 0.09375,
+            "delta_avg": 0.055556,
+            "perm_p": 0.129944,
+            "ci95": [
+              -0.006944,
+              0.118056
+            ],
+            "pass_k_a": 0.152778,
+            "pass_k_b": 0.333333,
+            "delta_pass_k": 0.180556,
+            "pass_k_perm_p": 0.163792,
+            "pass_k_ci95": [
+              -0.027778,
+              0.402778
+            ]
+          },
+          "MATH-500": {
+            "n_problems": 50,
+            "avg_a": 0.041667,
+            "avg_b": 0.325,
+            "delta_avg": 0.283333,
+            "perm_p": 5e-05,
+            "ci95": [
+              0.209958,
+              0.361667
+            ],
+            "pass_k_a": 0.16,
+            "pass_k_b": 0.62,
+            "delta_pass_k": 0.46,
+            "pass_k_perm_p": 5e-05,
+            "pass_k_ci95": [
+              0.34,
+              0.586667
+            ]
+          },
+          "UGPhysics-QM": {
+            "n_problems": 56,
+            "avg_a": 0.022321,
+            "avg_b": 0.125,
+            "delta_avg": 0.102679,
+            "perm_p": 0.00025,
+            "ci95": [
+              0.052083,
+              0.160714
+            ],
+            "pass_k_a": 0.083333,
+            "pass_k_b": 0.303571,
+            "delta_pass_k": 0.220238,
+            "pass_k_perm_p": 0.0014,
+            "pass_k_ci95": [
+              0.106994,
+              0.345238
+            ]
+          }
+        }
+      }
+    },
+    "key_contrasts": {
+      "drop_top_16_vs_base": {
+        "overall": {
+          "n_problems": 130,
+          "k_a": 4.0,
+          "k_b": 4.0,
+          "avg_a": 0.026923,
+          "avg_b": 0.053846,
+          "delta_avg": 0.026923,
+          "perm_p": 0.00295,
+          "ci95": [
+            0.011538,
+            0.044231
+          ],
+          "pass_k_a": 0.107692,
+          "pass_k_b": 0.184615,
+          "delta_pass_k": 0.076923,
+          "pass_k_perm_p": 0.013849,
+          "pass_k_ci95": [
+            0.023077,
+            0.130769
+          ],
+          "mcnemar": {
+            "n_problems": 130,
+            "rescues": 12,
+            "regressions": 2,
+            "net": 10,
+            "mcnemar_p": 0.012939
+          }
+        },
+        "by_source": {
+          "JSON-ToolCall": {
+            "n_problems": 24,
+            "k_a": 4.0,
+            "k_b": 4.0,
+            "avg_a": 0.03125,
+            "avg_b": 0.03125,
+            "delta_avg": 0.0,
+            "perm_p": 1.0,
+            "ci95": [
+              -0.03125,
+              0.03125
+            ],
+            "pass_k_a": 0.125,
+            "pass_k_b": 0.125,
+            "delta_pass_k": 0.0,
+            "pass_k_perm_p": 1.0,
+            "pass_k_ci95": [
+              -0.125,
+              0.125
+            ],
+            "mcnemar": {
+              "n_problems": 24,
+              "rescues": 1,
+              "regressions": 1,
+              "net": 0,
+              "mcnemar_p": 1.0
+            }
+          },
+          "MATH-500": {
+            "n_problems": 50,
+            "k_a": 4.0,
+            "k_b": 4.0,
+            "avg_a": 0.035,
+            "avg_b": 0.085,
+            "delta_avg": 0.05,
+            "perm_p": 0.017999,
+            "ci95": [
+              0.015,
+              0.09
+            ],
+            "pass_k_a": 0.14,
+            "pass_k_b": 0.28,
+            "delta_pass_k": 0.14,
+            "pass_k_perm_p": 0.040498,
+            "pass_k_ci95": [
+              0.04,
+              0.26
+            ],
+            "mcnemar": {
+              "n_problems": 50,
+              "rescues": 8,
+              "regressions": 1,
+              "net": 7,
+              "mcnemar_p": 0.039062
+            }
+          },
+          "UGPhysics-QM": {
+            "n_problems": 56,
+            "k_a": 4.0,
+            "k_b": 4.0,
+            "avg_a": 0.017857,
+            "avg_b": 0.035714,
+            "delta_avg": 0.017857,
+            "perm_p": 0.123744,
+            "ci95": [
+              0.004464,
+              0.035714
+            ],
+            "pass_k_a": 0.071429,
+            "pass_k_b": 0.125,
+            "delta_pass_k": 0.053571,
+            "pass_k_perm_p": 0.250387,
+            "pass_k_ci95": [
+              0.0,
+              0.125
+            ],
+            "mcnemar": {
+              "n_problems": 56,
+              "rescues": 3,
+              "regressions": 0,
+              "net": 3,
+              "mcnemar_p": 0.25
+            }
+          }
+        }
+      },
+      "drop_top_16_vs_full_simplerl_ref": {
+        "overall": {
+          "n_problems": 130,
+          "k_a": 4.0,
+          "k_b": 4.0,
+          "avg_a": 0.196154,
+          "avg_b": 0.053846,
+          "delta_avg": -0.142308,
+          "perm_p": 5e-05,
+          "ci95": [
+            -0.182692,
+            -0.103846
+          ],
+          "pass_k_a": 0.430769,
+          "pass_k_b": 0.184615,
+          "delta_pass_k": -0.246154,
+          "pass_k_perm_p": 5e-05,
+          "pass_k_ci95": [
+            -0.330769,
+            -0.161538
+          ],
+          "mcnemar": {
+            "n_problems": 130,
+            "rescues": 4,
+            "regressions": 36,
+            "net": -32,
+            "mcnemar_p": 0.0
+          }
+        },
+        "by_source": {
+          "JSON-ToolCall": {
+            "n_problems": 24,
+            "k_a": 4.0,
+            "k_b": 4.0,
+            "avg_a": 0.09375,
+            "avg_b": 0.03125,
+            "delta_avg": -0.0625,
+            "perm_p": 0.150642,
+            "ci95": [
+              -0.125,
+              0.0
+            ],
+            "pass_k_a": 0.333333,
+            "pass_k_b": 0.125,
+            "delta_pass_k": -0.208333,
+            "pass_k_perm_p": 0.183241,
+            "pass_k_ci95": [
+              -0.458333,
+              0.041667
+            ],
+            "mcnemar": {
+              "n_problems": 24,
+              "rescues": 2,
+              "regressions": 7,
+              "net": -5,
+              "mcnemar_p": 0.179688
+            }
+          },
+          "MATH-500": {
+            "n_problems": 50,
+            "k_a": 4.0,
+            "k_b": 4.0,
+            "avg_a": 0.325,
+            "avg_b": 0.085,
+            "delta_avg": -0.24,
+            "perm_p": 5e-05,
+            "ci95": [
+              -0.315,
+              -0.165
+            ],
+            "pass_k_a": 0.62,
+            "pass_k_b": 0.28,
+            "delta_pass_k": -0.34,
+            "pass_k_perm_p": 0.0002,
+            "pass_k_ci95": [
+              -0.48,
+              -0.2
+            ],
+            "mcnemar": {
+              "n_problems": 50,
+              "rescues": 1,
+              "regressions": 18,
+              "net": -17,
+              "mcnemar_p": 7.6e-05
+            }
+          },
+          "UGPhysics-QM": {
+            "n_problems": 56,
+            "k_a": 4.0,
+            "k_b": 4.0,
+            "avg_a": 0.125,
+            "avg_b": 0.035714,
+            "delta_avg": -0.089286,
+            "perm_p": 0.0006,
+            "ci95": [
+              -0.138393,
+              -0.044643
+            ],
+            "pass_k_a": 0.303571,
+            "pass_k_b": 0.125,
+            "delta_pass_k": -0.178571,
+            "pass_k_perm_p": 0.00585,
+            "pass_k_ci95": [
+              -0.285714,
+              -0.071429
+            ],
+            "mcnemar": {
+              "n_problems": 56,
+              "rescues": 1,
+              "regressions": 11,
+              "net": -10,
+              "mcnemar_p": 0.006348
+            }
+          }
+        }
+      },
+      "top_16_vs_drop_top_16": {
+        "overall": {
+          "n_problems": 130,
+          "k_a": 4.0,
+          "k_b": 4.0,
+          "avg_a": 0.053846,
+          "avg_b": 0.175,
+          "delta_avg": 0.121154,
+          "perm_p": 5e-05,
+          "ci95": [
+            0.084615,
+            0.159615
+          ],
+          "pass_k_a": 0.184615,
+          "pass_k_b": 0.384615,
+          "delta_pass_k": 0.2,
+          "pass_k_perm_p": 5e-05,
+          "pass_k_ci95": [
+            0.115385,
+            0.284615
+          ],
+          "mcnemar": {
+            "n_problems": 130,
+            "rescues": 31,
+            "regressions": 5,
+            "net": 26,
+            "mcnemar_p": 1.3e-05
+          }
+        },
+        "by_source": {
+          "JSON-ToolCall": {
+            "n_problems": 24,
+            "k_a": 4.0,
+            "k_b": 4.0,
+            "avg_a": 0.03125,
+            "avg_b": 0.052083,
+            "delta_avg": 0.020833,
+            "perm_p": 0.688766,
+            "ci95": [
+              -0.03125,
+              0.072917
+            ],
+            "pass_k_a": 0.125,
+            "pass_k_b": 0.208333,
+            "delta_pass_k": 0.083333,
+            "pass_k_perm_p": 0.684966,
+            "pass_k_ci95": [
+              -0.125,
+              0.291667
+            ],
+            "mcnemar": {
+              "n_problems": 24,
+              "rescues": 4,
+              "regressions": 2,
+              "net": 2,
+              "mcnemar_p": 0.6875
+            }
+          },
+          "MATH-500": {
+            "n_problems": 50,
+            "k_a": 4.0,
+            "k_b": 4.0,
+            "avg_a": 0.085,
+            "avg_b": 0.33,
+            "delta_avg": 0.245,
+            "perm_p": 5e-05,
+            "ci95": [
+              0.175,
+              0.325
+            ],
+            "pass_k_a": 0.28,
+            "pass_k_b": 0.64,
+            "delta_pass_k": 0.36,
+            "pass_k_perm_p": 5e-05,
+            "pass_k_ci95": [
+              0.22,
+              0.5
+            ],
+            "mcnemar": {
+              "n_problems": 50,
+              "rescues": 18,
+              "regressions": 0,
+              "net": 18,
+              "mcnemar_p": 8e-06
+            }
+          },
+          "UGPhysics-QM": {
+            "n_problems": 56,
+            "k_a": 4.0,
+            "k_b": 4.0,
+            "avg_a": 0.035714,
+            "avg_b": 0.089286,
+            "delta_avg": 0.053571,
+            "perm_p": 0.028099,
+            "ci95": [
+              0.013393,
+              0.098214
+            ],
+            "pass_k_a": 0.125,
+            "pass_k_b": 0.232143,
+            "delta_pass_k": 0.107143,
+            "pass_k_perm_p": 0.143693,
+            "pass_k_ci95": [
+              -0.017857,
+              0.232143
+            ],
+            "mcnemar": {
+              "n_problems": 56,
+              "rescues": 9,
+              "regressions": 3,
+              "net": 6,
+              "mcnemar_p": 0.145996
+            }
+          }
+        }
+      },
+      "top_16_vs_randctrl_mean": {
+        "overall": {
+          "n_problems": 130,
+          "avg_a": 0.032692,
+          "avg_b": 0.175,
+          "delta_avg": 0.142308,
+          "perm_p": 5e-05,
+          "ci95": [
+            0.103846,
+            0.183974
+          ],
+          "pass_k_a": 0.125641,
+          "pass_k_b": 0.384615,
+          "delta_pass_k": 0.258974,
+          "pass_k_perm_p": 5e-05,
+          "pass_k_ci95": [
+            0.184615,
+            0.333397
+          ]
+        },
+        "by_source": {
+          "JSON-ToolCall": {
+            "n_problems": 24,
+            "avg_a": 0.038194,
+            "avg_b": 0.052083,
+            "delta_avg": 0.013889,
+            "perm_p": 0.59507,
+            "ci95": [
+              -0.020833,
+              0.052083
+            ],
+            "pass_k_a": 0.152778,
+            "pass_k_b": 0.208333,
+            "delta_pass_k": 0.055556,
+            "pass_k_perm_p": 0.59112,
+            "pass_k_ci95": [
+              -0.069444,
+              0.208333
+            ]
+          },
+          "MATH-500": {
+            "n_problems": 50,
+            "avg_a": 0.041667,
+            "avg_b": 0.33,
+            "delta_avg": 0.288333,
+            "perm_p": 5e-05,
+            "ci95": [
+              0.211667,
+              0.368333
+            ],
+            "pass_k_a": 0.16,
+            "pass_k_b": 0.64,
+            "delta_pass_k": 0.48,
+            "pass_k_perm_p": 5e-05,
+            "pass_k_ci95": [
+              0.353333,
+              0.606667
+            ]
+          },
+          "UGPhysics-QM": {
+            "n_problems": 56,
+            "avg_a": 0.022321,
+            "avg_b": 0.089286,
+            "delta_avg": 0.066964,
+            "perm_p": 0.0013,
+            "ci95": [
+              0.029762,
+              0.108631
+            ],
+            "pass_k_a": 0.083333,
+            "pass_k_b": 0.232143,
+            "delta_pass_k": 0.14881,
+            "pass_k_perm_p": 0.0047,
+            "pass_k_ci95": [
+              0.053571,
+              0.25
+            ]
+          }
+        }
+      },
+      "base_vs_base_fp32": {
+        "overall": {
+          "n_problems": 130,
+          "k_a": 4.0,
+          "k_b": 4.0,
+          "avg_a": 0.032692,
+          "avg_b": 0.026923,
+          "delta_avg": -0.005769,
+          "perm_p": 0.548423,
+          "ci95": [
+            -0.019231,
+            0.005769
+          ],
+          "pass_k_a": 0.130769,
+          "pass_k_b": 0.107692,
+          "delta_pass_k": -0.023077,
+          "pass_k_perm_p": 0.550172,
+          "pass_k_ci95": [
+            -0.076923,
+            0.023077
+          ],
+          "mcnemar": {
+            "n_problems": 130,
+            "rescues": 4,
+            "regressions": 7,
+            "net": -3,
+            "mcnemar_p": 0.548828
+          }
+        },
+        "by_source": {
+          "JSON-ToolCall": {
+            "n_problems": 24,
+            "k_a": 4.0,
+            "k_b": 4.0,
+            "avg_a": 0.03125,
+            "avg_b": 0.03125,
+            "delta_avg": 0.0,
+            "perm_p": 1.0,
+            "ci95": [
+              -0.03125,
+              0.03125
+            ],
+            "pass_k_a": 0.125,
+            "pass_k_b": 0.125,
+            "delta_pass_k": 0.0,
+            "pass_k_perm_p": 1.0,
+            "pass_k_ci95": [
+              -0.125,
+              0.125
+            ],
+            "mcnemar": {
+              "n_problems": 24,
+              "rescues": 1,
+              "regressions": 1,
+              "net": 0,
+              "mcnemar_p": 1.0
+            }
+          },
+          "MATH-500": {
+            "n_problems": 50,
+            "k_a": 4.0,
+            "k_b": 4.0,
+            "avg_a": 0.05,
+            "avg_b": 0.035,
+            "delta_avg": -0.015,
+            "perm_p": 0.461277,
+            "ci95": [
+              -0.04,
+              0.01
+            ],
+            "pass_k_a": 0.2,
+            "pass_k_b": 0.14,
+            "delta_pass_k": -0.06,
+            "pass_k_perm_p": 0.447178,
+            "pass_k_ci95": [
+              -0.16,
+              0.04
+            ],
+            "mcnemar": {
+              "n_problems": 50,
+              "rescues": 2,
+              "regressions": 5,
+              "net": -3,
+              "mcnemar_p": 0.453125
+            }
+          },
+          "UGPhysics-QM": {
+            "n_problems": 56,
+            "k_a": 4.0,
+            "k_b": 4.0,
+            "avg_a": 0.017857,
+            "avg_b": 0.017857,
+            "delta_avg": 0.0,
+            "perm_p": 1.0,
+            "ci95": [
+              -0.013393,
+              0.013393
+            ],
+            "pass_k_a": 0.071429,
+            "pass_k_b": 0.071429,
+            "delta_pass_k": 0.0,
+            "pass_k_perm_p": 1.0,
+            "pass_k_ci95": [
+              -0.053571,
+              0.053571
+            ],
+            "mcnemar": {
+              "n_problems": 56,
+              "rescues": 1,
+              "regressions": 1,
+              "net": 0,
+              "mcnemar_p": 1.0
+            }
+          }
+        }
+      },
+      "drop_top_16_vs_base_fp32": {
+        "overall": {
+          "n_problems": 130,
+          "k_a": 4.0,
+          "k_b": 4.0,
+          "avg_a": 0.032692,
+          "avg_b": 0.053846,
+          "delta_avg": 0.021154,
+          "perm_p": 0.0037,
+          "ci95": [
+            0.007692,
+            0.036538
+          ],
+          "pass_k_a": 0.130769,
+          "pass_k_b": 0.184615,
+          "delta_pass_k": 0.053846,
+          "pass_k_perm_p": 0.015049,
+          "pass_k_ci95": [
+            0.023077,
+            0.1
+          ],
+          "mcnemar": {
+            "n_problems": 130,
+            "rescues": 7,
+            "regressions": 0,
+            "net": 7,
+            "mcnemar_p": 0.015625
+          }
+        },
+        "by_source": {
+          "JSON-ToolCall": {
+            "n_problems": 24,
+            "k_a": 4.0,
+            "k_b": 4.0,
+            "avg_a": 0.03125,
+            "avg_b": 0.03125,
+            "delta_avg": 0.0,
+            "perm_p": 1.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "pass_k_a": 0.125,
+            "pass_k_b": 0.125,
+            "delta_pass_k": 0.0,
+            "pass_k_perm_p": 1.0,
+            "pass_k_ci95": [
+              0.0,
+              0.0
+            ],
+            "mcnemar": {
+              "n_problems": 24,
+              "rescues": 0,
+              "regressions": 0,
+              "net": 0,
+              "mcnemar_p": 1.0
+            }
+          },
+          "MATH-500": {
+            "n_problems": 50,
+            "k_a": 4.0,
+            "k_b": 4.0,
+            "avg_a": 0.05,
+            "avg_b": 0.085,
+            "delta_avg": 0.035,
+            "perm_p": 0.031548,
+            "ci95": [
+              0.01,
+              0.065
+            ],
+            "pass_k_a": 0.2,
+            "pass_k_b": 0.28,
+            "delta_pass_k": 0.08,
+            "pass_k_perm_p": 0.124294,
+            "pass_k_ci95": [
+              0.02,
+              0.16
+            ],
+            "mcnemar": {
+              "n_problems": 50,
+              "rescues": 4,
+              "regressions": 0,
+              "net": 4,
+              "mcnemar_p": 0.125
+            }
+          },
+          "UGPhysics-QM": {
+            "n_problems": 56,
+            "k_a": 4.0,
+            "k_b": 4.0,
+            "avg_a": 0.017857,
+            "avg_b": 0.035714,
+            "delta_avg": 0.017857,
+            "perm_p": 0.250937,
+            "ci95": [
+              0.0,
+              0.040179
+            ],
+            "pass_k_a": 0.071429,
+            "pass_k_b": 0.125,
+            "delta_pass_k": 0.053571,
+            "pass_k_perm_p": 0.250287,
+            "pass_k_ci95": [
+              0.0,
+              0.125
+            ],
+            "mcnemar": {
+              "n_problems": 56,
+              "rescues": 3,
+              "regressions": 0,
+              "net": 3,
+              "mcnemar_p": 0.25
+            }
+          }
+        }
+      },
+      "full_simplerl_ref_vs_base_fp32": {
+        "overall": {
+          "n_problems": 130,
+          "k_a": 4.0,
+          "k_b": 4.0,
+          "avg_a": 0.032692,
+          "avg_b": 0.196154,
+          "delta_avg": 0.163462,
+          "perm_p": 5e-05,
+          "ci95": [
+            0.123077,
+            0.205769
+          ],
+          "pass_k_a": 0.130769,
+          "pass_k_b": 0.430769,
+          "delta_pass_k": 0.3,
+          "pass_k_perm_p": 5e-05,
+          "pass_k_ci95": [
+            0.215385,
+            0.392308
+          ],
+          "mcnemar": {
+            "n_problems": 130,
+            "rescues": 42,
+            "regressions": 3,
+            "net": 39,
+            "mcnemar_p": 0.0
+          }
+        },
+        "by_source": {
+          "JSON-ToolCall": {
+            "n_problems": 24,
+            "k_a": 4.0,
+            "k_b": 4.0,
+            "avg_a": 0.03125,
+            "avg_b": 0.09375,
+            "delta_avg": 0.0625,
+            "perm_p": 0.144543,
+            "ci95": [
+              0.0,
+              0.135417
+            ],
+            "pass_k_a": 0.125,
+            "pass_k_b": 0.333333,
+            "delta_pass_k": 0.208333,
+            "pass_k_perm_p": 0.180441,
+            "pass_k_ci95": [
+              -0.041667,
+              0.458333
+            ],
+            "mcnemar": {
+              "n_problems": 24,
+              "rescues": 7,
+              "regressions": 2,
+              "net": 5,
+              "mcnemar_p": 0.179688
+            }
+          },
+          "MATH-500": {
+            "n_problems": 50,
+            "k_a": 4.0,
+            "k_b": 4.0,
+            "avg_a": 0.05,
+            "avg_b": 0.325,
+            "delta_avg": 0.275,
+            "perm_p": 5e-05,
+            "ci95": [
+              0.2,
+              0.355
+            ],
+            "pass_k_a": 0.2,
+            "pass_k_b": 0.62,
+            "delta_pass_k": 0.42,
+            "pass_k_perm_p": 5e-05,
+            "pass_k_ci95": [
+              0.28,
+              0.56
+            ],
+            "mcnemar": {
+              "n_problems": 50,
+              "rescues": 21,
+              "regressions": 0,
+              "net": 21,
+              "mcnemar_p": 1e-06
+            }
+          },
+          "UGPhysics-QM": {
+            "n_problems": 56,
+            "k_a": 4.0,
+            "k_b": 4.0,
+            "avg_a": 0.017857,
+            "avg_b": 0.125,
+            "delta_avg": 0.107143,
+            "perm_p": 0.00015,
+            "ci95": [
+              0.058036,
+              0.160714
+            ],
+            "pass_k_a": 0.071429,
+            "pass_k_b": 0.303571,
+            "delta_pass_k": 0.232143,
+            "pass_k_perm_p": 0.00125,
+            "pass_k_ci95": [
+              0.107143,
+              0.357143
+            ],
+            "mcnemar": {
+              "n_problems": 56,
+              "rescues": 14,
+              "regressions": 1,
+              "net": 13,
+              "mcnemar_p": 0.000977
+            }
+          }
+        }
+      }
+    }
+  }
+}

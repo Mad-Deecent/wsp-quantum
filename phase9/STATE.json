@@ -1,0 +1,161 @@
+{
+  "project": "wsp-evolve",
+  "created_at": "2026-12-26T18:58:00-08:00",
+  "updated_at": "2026-12-27T02:10:00-08:00",
+  "north_star": "Zero-training hot-swappable weight-space LoRA cartridges + multi-family OpenEvolve search for multi-turn agentic & reasoning reliability on tiny compute (1.5B-7B).",
+  "gateway": {
+    "base_url": "http://localhost:8000/v1",
+    "auth": "none",
+    "models": {
+      "primary_local_agent": {"id": "muse-glimmer-1-5-30b", "reasoning_effort": "high"},
+      "secondary_local_mutator": {"id": "qwen4-35b-a3b", "reasoning_effort": "low"},
+      "embeddings": {"id": "qwen-3-embed"}
+    }
+  },
+  "datasets_md5_locked": {
+    "dev_suite.jsonl": {
+      "n": 154,
+      "md5": "98b05100d113e8c2c456bdc58b870980",
+      "breakdown": {"MATH-500": 25, "UGPhysics-QM": 28, "GPQA-Diamond": 50, "HumanEval": 20, "IFEval": 19, "JSON-ToolCall": 12}
+    },
+    "private_holdout.jsonl": {
+      "n": 179,
+      "md5": "47f29820e58ecdf9f3661272e7780e96",
+      "breakdown": {"MATH-500": 25, "UGPhysics-QM": 28, "GPQA-Diamond": 74, "HumanEval": 20, "IFEval": 20, "JSON-ToolCall": 12},
+      "isolation_rule": "NEVER opened by OpenEvolve mutators or dev selection; evaluated once after top-3 dev T=0.6 k=4 rerank locks single oe_champion."
+    },
+    "band_sweep_130.jsonl": {
+      "n": 130,
+      "md5": "4668e1aae11408a49a228cb973b0ce27",
+      "breakdown": {"MATH-500": 50, "UGPhysics-QM": 56, "JSON-ToolCall": 24},
+      "isolation_note": "Used exclusively for Slice 1 fixed-arm disjoint-band & boundary falsification; per-item Slice 1 errors must NEVER inform Slice 2 prompts."
+    }
+  },
+  "preregistered_holdout_acceptance": {
+    "primary_candidate": "Single oe_champion locked via top-3 dev_suite T=0.6 k=4 rerank prior to holdout.",
+    "primary_mode": "sampled_T0.6_k4 (avg@4, 20000-draw paired problem-cluster sign-flip permutation + 95% bootstrap CI)",
+    "endpoints": {
+      "macro_stem": "mean(MATH-500, UGPhysics-QM, GPQA-Diamond)",
+      "macro_ood": "mean(HumanEval, IFEval, JSON-ToolCall)",
+      "solved_stem_median_tokens": "median generated tokens on passed==True STEM items"
+    },
+    "required_gates_all_four": [
+      "1_integrity_gate: error_count == 0 across all 179 x 4 = 716 generations per arm",
+      "2_mechanism_gate: oe_champion beats BOTH base_r1_distill_1.5b AND pooled 3-seed spectrum-matched randctrl_mean on macro_stem avg@4 at Holm-Bonferroni p < 0.025 (95% CI lower > 0)",
+      "3_north_star_gate: vs uniform_nemotron_r16 -> beats on macro_stem (p < 0.05) OR (non-inferior macro_stem CI_low > -0.03 AND beats on macro_ood p < 0.05 AND >=15% fewer solved-STEM tokens p < 0.01); vs wsp_quantum_seed_compose_r2 -> strict gain (p < 0.05) on >=1 of {macro_stem, macro_ood, solved_stem_tokens} with non-inferiority (CI_low > -0.03) on the other two",
+      "4_guardrail_gate: macro_ood >= base - 0.03, each of {HumanEval, IFEval, JSON-ToolCall} >= base - 0.05, hit_max_tokens <= base + 0.05, looping_rate <= base + 0.03"
+    ]
+  },
+  "censuses": {
+    "qwen25_15b_to_simplerlzoo": {"training_type": "pure_rl_grpo", "mean_rel_fro": 0.000495, "embed_mean_rel_fro": 0.000143, "lm_head_mean_rel_fro": 0.0, "norm_mean_rel_fro": 0.000017, "mean_stable_rank": 3.71, "mean_top4_energy": 0.5290, "mean_top16_energy": 0.7025, "mean_top64_energy": 0.8214, "basis_cache": "work/bases/qwen25_15b_to_simplerlzoo_r64"},
+    "qwen25_15b_to_orz": {"training_type": "pure_rl_zero", "mean_rel_fro": 0.000520, "embed_mean_rel_fro": 0.000100, "lm_head_mean_rel_fro": 0.0, "norm_mean_rel_fro": 0.000001, "mean_stable_rank": 12.52, "mean_top4_energy": 0.1828, "mean_top16_energy": 0.2819, "mean_top64_energy": 0.4216, "basis_cache": "work/bases/qwen25_15b_to_orz_r64"},
+    "r1distill_15b_to_deepscaler": {"training_type": "pure_rl_math", "mean_rel_fro": 0.001229, "embed_mean_rel_fro": 0.000593, "lm_head_mean_rel_fro": 0.000671, "norm_mean_rel_fro": 0.000085, "mean_stable_rank": 11.02, "mean_top4_energy": 0.2329, "mean_top16_energy": 0.3616, "mean_top64_energy": 0.5575, "basis_cache": "work/bases/r1distill_15b_to_deepscaler_r64"},
+    "r1distill_15b_to_dler": {"training_type": "pure_rl_concise", "mean_rel_fro": 0.002014, "embed_mean_rel_fro": 0.001054, "lm_head_mean_rel_fro": 0.001284, "norm_mean_rel_fro": 0.000024, "mean_stable_rank": 16.65, "mean_top4_energy": 0.1667, "mean_top16_energy": 0.2635, "mean_top64_energy": 0.4256, "basis_cache": "work/bases/r1distill_15b_to_dler_r64"},
+    "r1distill_15b_to_nemotron": {"training_type": "pure_rl_prorl", "mean_rel_fro": 0.004542, "embed_mean_rel_fro": 0.004046, "lm_head_mean_rel_fro": 0.004442, "norm_mean_rel_fro": 0.000095, "mean_stable_rank": 20.90, "mean_top4_energy": 0.1311, "mean_top16_energy": 0.2423, "mean_top64_energy": 0.4380, "basis_cache": "work/bases/r1distill_15b_to_nemotron_r64"},
+    "qwen25_7b_to_simplerlzoo": {"training_type": "pure_rl_grpo", "mean_rel_fro": 0.000607, "embed_mean_rel_fro": 0.000197, "lm_head_mean_rel_fro": 0.000289, "norm_mean_rel_fro": 0.000013, "mean_stable_rank": 9.32, "mean_top4_energy": 0.2535, "mean_top16_energy": 0.3954, "mean_top64_energy": 0.5615},
+    "qwen25_7b_to_orz": {"training_type": "pure_rl_zero", "mean_rel_fro": 0.001466, "embed_mean_rel_fro": 0.000388, "lm_head_mean_rel_fro": 0.000629, "norm_mean_rel_fro": 0.000002, "mean_stable_rank": 19.56, "mean_top4_energy": 0.1266, "mean_top16_energy": 0.2113, "mean_top64_energy": 0.3377},
+    "nanbeige_dense_2510_to_2511": {"training_type": "teacher_kd_plus_rl", "mean_rel_fro": 0.090397, "embed_mean_rel_fro": 0.098612, "lm_head_mean_rel_fro": 0.108421, "norm_mean_rel_fro": 0.003637, "mean_stable_rank": 282.90, "mean_top4_energy": 0.0161, "mean_top16_energy": 0.0488, "mean_top64_energy": 0.1548, "basis_cache": "work/bases/nanbeige_dense_2510_to_2511_r64"},
+    "nanbeige_loop_42_to_43": {"training_type": "opd_33b_plus_512k_pretrain_plus_rl", "mean_rel_fro": 0.405389, "embed_mean_rel_fro": 0.450785, "lm_head_mean_rel_fro": 0.455068, "norm_mean_rel_fro": 0.015762, "mean_stable_rank": 423.21, "mean_top4_energy": 0.0105, "mean_top16_energy": 0.0331, "mean_top64_energy": 0.1060, "basis_cache": "work/bases/nanbeige_loop_42_to_43_r64"}
+  },
+  "slice1_results": {
+    "qwen15_simplerl": {
+      "summary_path": "results/slice1_qwen15_simplerl_summary.json",
+      "n_arms": 12,
+      "n_problems": 130,
+      "k": 4,
+      "temperature": 0.6,
+      "max_tokens": 4096,
+      "base_bf16_avg4": 0.0269,
+      "base_fp32_avg4": 0.0327,
+      "randctrl_r16_mean_avg4": 0.0327,
+      "band_0_4_avg4": 0.1692,
+      "band_0_4_pass4": 0.4231,
+      "band_4_16_avg4": 0.0404,
+      "band_16_32_avg4": 0.0385,
+      "band_32_64_avg4": 0.0423,
+      "top_16_avg4": 0.1750,
+      "top_16_med_tokens": 1162.5,
+      "drop_top_16_fp32_avg4": 0.0538,
+      "drop_top_16_retained_fp32_lift_pct": 12.9,
+      "full_simplerl_ref_avg4": 0.1962,
+      "full_simplerl_ref_pass4": 0.4308,
+      "full_simplerl_ref_med_tokens": 1097.0,
+      "takeaway": "With mean_stable_rank=3.71, axes 0:4 capture 84.1% of the bf16 RL lift (avg@4 16.92% vs base 2.69%, p=5e-5); removing top_16 in fp32 drops avg@4 to 5.38% (retaining 12.9% of fp32 RL lift), contrasting with wider-spectrum Phase 8 redundancy in wsp-quantum."
+    },
+    "nanbeige3b_kd": {
+      "summary_path": "results/slice1_nanbeige3b_kd_summary.json",
+      "n_arms": 9,
+      "n_problems": 130,
+      "k": 4,
+      "temperature": 0.6,
+      "max_tokens": 6144,
+      "base_2510_avg4": 0.6288,
+      "base_2510_pass4": 0.7000,
+      "base_2510_med_tokens": 2751.0,
+      "top_16_avg4": 0.6288,
+      "top_64_avg4": 0.6404,
+      "randctrl_r64_mean_avg4": 0.6276,
+      "drop_top_64_avg4": 0.5769,
+      "full_proj2d_avg4": 0.5769,
+      "full_proj2d_med_tokens": 4125.0,
+      "full_2511_avg4": 0.6058,
+      "full_2511_pass4": 0.7000,
+      "full_2511_med_tokens": 3417.5,
+      "takeaway": "On a 282.9-axis KD+RL update with 9.86% embed and 10.84% lm_head shift, top_16/top_64 do not separate from random controls (p=1.0 / p=0.33 vs randctrl_mean), and transplanting 100% of 2D projections without the shifted embeddings/lm_head/norms (full_proj2d) drops accuracy below both base_2510 (-5.19 pp, p=0.0017) and full_2511 (-2.88 pp, p=0.0467). Note full_2511 itself did not beat base_2510 at the 6144-token budget (hit_max_tokens 0.3846 vs 0.3115)."
+    }
+  },
+  "slice2_results": {
+    "summary_path": "results/phase2_holdout_tournament.json",
+    "locked_selection_path": "work/oe_cache/locked_selection.json",
+    "champion_cid": "285b4278d66c",
+    "champion_recipe_name": "wsp_tapered_stem_dler_2_6_r8",
+    "champion_cartridge_bytes": 36981896,
+    "champion_rank": 16,
+    "dev_rerank_T0.6_k4": {
+      "base_macro_stem": 0.3192,
+      "base_eval_seconds": 529.78,
+      "seed_5339a48091cd_combined": 0.548502,
+      "seed_eval_seconds": 355.91,
+      "oe_champion_285b4278d66c_combined": 0.585426,
+      "oe_champion_eval_seconds": 294.13,
+      "mirages_filtered": ["ac9e2900704f (combined 0.528362 < seed)", "8f69f16dade7 (combined 0.516176 < seed)"]
+    },
+    "private_holdout_sampled_T0.6_k4": {
+      "n_items": 179,
+      "n_samples_per_arm": 716,
+      "n_errors_all_arms": 0,
+      "base_r1_distill_1.5b": {"macro_stem": 0.3217, "micro_stem": 0.2323, "macro_ood": 0.5556, "micro_ood": 0.5385, "humaneval": 0.6875, "ifeval": 0.3125, "json_tool": 0.6667, "solved_stem_med_tokens": 2773.0, "wall_seconds": 692.06},
+      "randctrl_mean_3seed": {"macro_stem": 0.3153, "micro_stem": 0.2218, "macro_ood": 0.5523, "micro_ood": 0.5369, "solved_stem_med_tokens": 2607.5},
+      "uniform_nemotron_r16": {"macro_stem": 0.4238, "micro_stem": 0.3740, "macro_ood": 0.6417, "micro_ood": 0.6250, "humaneval": 0.5250, "ifeval": 0.6500, "json_tool": 0.7500, "solved_stem_med_tokens": 3721.0, "wall_seconds": 755.24},
+      "wsp_quantum_seed_compose_r2": {"macro_stem": 0.4614, "micro_stem": 0.4075, "macro_ood": 0.5792, "micro_ood": 0.5817, "humaneval": 0.7000, "ifeval": 0.4750, "json_tool": 0.5625, "solved_stem_med_tokens": 2346.0, "wall_seconds": 407.77},
+      "oe_champion_285b4278d66c": {"macro_stem": 0.4536, "micro_stem": 0.4055, "macro_ood": 0.6500, "micro_ood": 0.6346, "humaneval": 0.7875, "ifeval": 0.4125, "json_tool": 0.7500, "solved_stem_med_tokens": 2052.5, "wall_seconds": 352.58},
+      "paired_contrasts_oe_champion": {
+        "vs_base": {"micro_stem_delta": 0.1732, "stem_ci95": [0.1161, 0.2323], "stem_p": 0.00005, "micro_ood_delta": 0.0962, "ood_p": 0.023349, "solved_stem_tok_rel_saving": 0.3381, "solved_stem_tok_p": 0.00005},
+        "vs_randctrl_mean": {"micro_stem_delta": 0.1837, "stem_ci95": [0.1273, 0.2408], "stem_p": 0.00005, "micro_ood_delta": 0.0978, "ood_p": 0.0037},
+        "vs_uniform_nemotron_r16": {"micro_stem_delta": 0.0315, "stem_ci95": [-0.0079, 0.0709], "stem_p": 0.140443, "humaneval_delta": 0.2625, "humaneval_p": 0.00135, "ifeval_delta": -0.2375, "ifeval_p": 0.0043, "solved_stem_med_tok_rel_saving": 0.4484, "solved_stem_mean_tok_rel_saving": 0.4798, "solved_stem_tok_p": 0.00005},
+        "vs_seed_compose_r2": {"micro_stem_delta": -0.0020, "stem_ci95": [-0.0374, 0.0315], "stem_p": 1.0, "micro_ood_delta": 0.0529, "ood_p": 0.147793, "json_tool_delta": 0.1875, "json_tool_p": 0.079246, "solved_stem_med_tok_rel_saving": 0.1251, "solved_stem_mean_tok_rel_saving": 0.1273, "solved_stem_tok_p": 0.00005}
+      },
+      "gate_audit": {
+        "script_holdout_tournament_py": {
+          "gate1_beats_base_and_ge_seed": false,
+          "gate1_reason": "Hardcoded strict point-estimate check micro_stem >= seed failed by -0.0020 (0.4055 vs 0.4075, p=1.0).",
+          "gate2_beats_uniform_nemotron_r16": true,
+          "gate3_beats_randctrl_mean_spectrum_matched": true,
+          "gate4_guardrails_intact": true,
+          "all_4_gates_passed": false
+        },
+        "preregistered_state_json_note": "Under STATE.json Gate 3, oe_champion beats randctrl_mean and base (p=5e-5), clears Gate 4 (all 6 guardrail checks True, whereas seed_compose_r2 fell -10.42 pp on JSON-ToolCall vs base), cuts solved-STEM tokens -12.7% mean vs seed (p=5e-5) and -48.0% mean vs uniform_nemotron_r16 (p=5e-5), while micro_stem CI lower vs seed is -0.0374 (slightly wider than -0.03 non-inferiority margin) and vs uniform_nemotron_r16 macro_ood was +0.83 pp (p=0.925 micro)."
+      }
+    }
+  },
+  "milestones": {
+    "step0_scaffold": "done",
+    "step0_pi_cli": "done",
+    "step0_wsp_patch_v2": "done",
+    "step1_9pair_census_and_bases": "done",
+    "step2_adversarial_audit_and_fixes": "done",
+    "phase1_slice1_band_and_boundary_eval": "done",
+    "phase2_slice2_openevolve_cartridge_search": "done",
+    "step3_final_docs_and_demo": "done"
+  }
+}
